@@ -6,7 +6,7 @@
 
 A bilingual, editorial portfolio for applied AI systems, software products, and creative work — designed and built with Next.js.
 
-[![Explore site](https://img.shields.io/badge/EXPLORE_THE_SITE-raulmermans.com-111827?style=for-the-badge&logo=vercel&logoColor=white)](https://www.raulmermans.com/en/)
+[![Explore site](https://img.shields.io/badge/EXPLORE_THE_SITE-raulmermans.com-111827?style=for-the-badge&logo=cloudflare&logoColor=white)](https://www.raulmermans.com/en/)
 [![Next.js](https://img.shields.io/badge/Next.js-16-000000?style=for-the-badge&logo=next.js)](https://nextjs.org/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 
@@ -24,7 +24,7 @@ A bilingual, editorial portfolio for applied AI systems, software products, and 
 
 | Experience | Engineering | Delivery |
 |:--|:--|:--|
-| Spanish / English routes, editorial case studies, photography and visual archive | Next.js 16, React 19, TypeScript, custom design system | Static export, CI verification, accessible end-to-end testing, SFTP deployment |
+| Spanish / English routes, editorial case studies, photography and visual archive | Next.js 16, React 19, TypeScript, custom design system | Static export, CI verification, accessible end-to-end testing, Cloudflare Pages deployment |
 
 This is the source behind my personal website. It is **a working portfolio system, not a starter template**: project narratives, localized content, responsive media, metadata, and deployment checks live in one repository.
 
