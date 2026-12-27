@@ -11,7 +11,7 @@ Before changing a public route or shared visual primitive:
 5. Run `npm run verify:experience-system`, `npm run lint:design-system`, and `npm run verify:route-registry`.
 6. Run the relevant Playwright rendered and visual-regression checks at desktop and mobile widths.
 
-Use `$living-architecture` for the home page structure or any interactive visualization, and `$evidence-verification` before publishing a claim, stage, result or CV fact. Work on a branch. Do not merge or deploy without explicit authorization.
+Use `$living-architecture` for the home page structure, the journeys, search or any interactive visualization, and `$evidence-verification` before publishing a claim, stage, result or CV fact. Work on a branch. Do not merge or deploy without explicit authorization.
 
 A frontend task is not complete based on source inspection alone. It needs rendered verification, mobile verification, UX/UI guard execution, and visual-regression execution appropriate to the affected route.
 

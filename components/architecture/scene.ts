@@ -79,6 +79,8 @@ const TONES: Record<Tone, Color> = {
 const TITANIUM = new Color(PALETTE.titanium)
 
 const MAX_PIXEL_RATIO = 2
+/** The canvas fills the screen, so large screens get a lower ratio and not more work. */
+const MAX_PIXELS = 4_600_000
 /** Full rate while the view or the pointer moves, half of it for the slow flow of information. */
 const INTERVAL = { moving: 1000 / 60, flowing: 1000 / 30 } as const
 const PACKET_SPEED = 0.95
@@ -502,7 +504,7 @@ export function createArchitectureScene(canvas: HTMLCanvasElement, { measure, on
   const resize = () => {
     if (!canvas.clientWidth) return
     rect = measure()
-    renderer.setPixelRatio(pixelRatio)
+    renderer.setPixelRatio(Math.min(pixelRatio, Math.sqrt(MAX_PIXELS / (canvas.clientWidth * canvas.clientHeight))))
     renderer.setSize(canvas.clientWidth, canvas.clientHeight, false)
     placeCamera()
     draw()

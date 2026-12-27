@@ -349,6 +349,7 @@
 
 .stageNote p { max-width: 34rem; margin: 0; }
 .motionToggle { flex: none; }
+.motionToggle[data-idle='true'] { visibility: hidden; }
 
 /* ---------- Ledger ---------- */
 .ledger {
@@ -619,7 +620,7 @@
 }
 
 /* Where labels reach the frame they interrupt its lines, as on a printed drawing. */
-@media (min-width: 600px) and (max-width: 1279px) {
+@media (min-width: 600px) and (max-width: 1599px) {
   .callout { padding-inline: 0.3rem; margin-inline: -0.3rem; background: var(--void); }
 }
 

@@ -90,7 +90,7 @@ export default function ArchitectureStage({ locale, view, onHover, onSelect, pos
       const anchor = structure.partAnchors[label.dataset.partLabel as keyof Structure['partAnchors']]
       if (!anchor) continue
       const [x, y] = locate(anchor, structure)
-      label.dataset.side = x > size * 0.74 ? 'end' : 'start'
+      label.dataset.side = x + (label.firstElementChild as HTMLElement).offsetWidth > size ? 'end' : 'start'
       label.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`
     }
   }, [])
@@ -304,11 +304,10 @@ export default function ArchitectureStage({ locale, view, onHover, onSelect, pos
         {card}
         <div className={styles.stageNote}>
           <p>{text.note}</p>
-          {webgl && (
-            <button type="button" className={styles.motionToggle} onClick={() => setPaused((value) => !value)}>
-              {paused ? text.play : text.pause}
-            </button>
-          )}
+          {/* Its place is kept, so that the note does not move when the scene arrives. */}
+          <button type="button" className={styles.motionToggle} data-idle={!webgl} onClick={() => setPaused((value) => !value)}>
+            {paused ? text.play : text.pause}
+          </button>
         </div>
       </div>
     </div>

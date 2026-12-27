@@ -44,7 +44,7 @@ The engineering challenge is to make an expressive, image-heavy experience work 
 
 ## Living Architecture
 
-The home page draws six disciplines as one building: infrastructure as the foundation, data above it, agents and automation joined by an approval gate, decisions on top, and reliability as the frame around every level. A single geometry (`lib/architecture/geometry.ts`) feeds a server-rendered SVG and an optional WebGL scene. All content is ordinary HTML and works without JavaScript, without WebGL and with reduced motion.
+The home page draws six disciplines as one building: infrastructure as the foundation, data above it, agents and automation joined by an approval gate, decisions on top, and reliability as the frame around every level. Visitors can enter a discipline, start from a business problem or open a system, and each state has its own address. Two journeys, one for a data record and one for an agent run, are calculated in the browser from synthetic data with tested code. A single geometry (`lib/architecture/geometry.ts`) feeds a server-rendered SVG and an optional WebGL scene. All content is ordinary HTML and works without JavaScript, without WebGL and with reduced motion.
 
 Projects appear with their real stage. Claims and their sources are listed in [docs/PROJECT_EVIDENCE.md](docs/PROJECT_EVIDENCE.md).
 

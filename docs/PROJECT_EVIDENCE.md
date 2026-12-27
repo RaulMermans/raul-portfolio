@@ -17,6 +17,21 @@ What the site may claim about each system, and where that claim comes from. Revi
 
 Screenshots in `public/images/systems/` are unmodified frames from the public repositories (converted to WebP). They show recorded test runs and synthetic data.
 
+## Roles and demonstrations
+
+The home page gives each system one sentence per domain (`roles`). Checked on 27 December 2026 against these sources:
+
+| Statement | Source |
+| --- | --- |
+| Cortex Aion lakehouse: 105,275 = 1,500 duplicates + 103,093 accepted + 682 quarantined, October 2026 | `docs/ACADEMIC_FOUNDATIONS.md`. Historical academic dataset, one execution, not part of the current application |
+| Cortex Aion agent cites only evidence retrieved by the application | `docs/SECURITY.md`, `docs/ARCHITECTURE.md` |
+| Applied AI Operations stops before writing, binds the approval to the exact content and runs it once | `docs/capabilities.md` |
+| Reeprov: 1 of 5 to 5 of 5 after branching | `docs/testing/S13-acceptance.md`, synthetic incident INC-2041 |
+| Virtual Insanity works in an isolated desktop | README: optional, offline, not general computer use |
+| IRIS, HALO Control, Open VS Code | `data/independent-systems.ts` and the public architecture repositories |
+
+The two journeys use fixtures written for this site. They illustrate the method and are not evidence for any system.
+
 ## CV
 
 Education, exchange, marketing team and commercial experience come from the About page. The Hugging Face certificate (22 December 2026) comes from the Virtual Insanity repository. The technology list names tools found in the repositories above. **Missing:** employment dates, employers and an official PDF. Do not infer them.

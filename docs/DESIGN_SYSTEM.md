@@ -40,8 +40,9 @@ Until step 4 is done, opening a technical case study from the dark index changes
 | `--titanium-soft`, `--titanium-muted` | #B4BDC8, #8D98A6 | Secondary and supporting text (AA on void) |
 | `--intelligence` | #779CCB | Information in motion, active domain. `-bright` for text and focus |
 | `--signal` | #75B5A1 | Checked, approved, released. `-bright` for text |
+| `--fault` | #C98A6B | Held, failed, stopped. `-bright` for text. Only for the state of information, never for form errors or emphasis |
 
-Blue and green carry meaning. Neither is decoration, and state is always also written or drawn. No gradients as branding, no glow, no additional accent.
+Blue, green and copper carry meaning. None is decoration, and state is always also written or drawn. No gradients as branding, no glow, no additional accent.
 
 ## Type
 
@@ -52,4 +53,6 @@ Geist for everything in the architecture theme and Geist Mono for versions and i
 - Shared gutters, spacing scale, 44px targets and square controls apply to both themes.
 - Rules separate rows. A framed surface holds a screenshot or nothing. Cards are not the default.
 - One primary button per decision group (`.ui-button--primary`).
-- Header: name, Back on interior routes, six destinations, language. Below 1000px the CV stays visible beside a Menu button that opens a native popover.
+- Header: name, Back on interior routes, six destinations, Search, language. Below 1000px the CV stays visible beside a Menu button that opens a native popover, and Search is its last entry.
+- Titanium fill marks the one thing the visitor has chosen: the active part, the followed record, a step number, the primary button.
+- The home stage is the only full-bleed element. Text beside it stands on the void, not on a panel.
