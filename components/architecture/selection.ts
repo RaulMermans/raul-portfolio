@@ -16,7 +16,7 @@ export type ExplorerState = {
 }
 
 export const INITIAL: ExplorerState = {
-  zone: 'hero', open: 'data', part: null, mission: ENGAGEMENTS[0].id, system: null, inspected: null,
+  zone: 'hero', open: 'data', part: null, mission: null, system: null, inspected: null,
 }
 
 export function selectionOf({ zone, open, part, mission, system, inspected }: ExplorerState): Selection {
