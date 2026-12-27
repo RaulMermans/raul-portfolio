@@ -57,9 +57,16 @@ Every reference image was captured again on the hosted Linux runner and compared
 
 - Home: new content and layout, in both languages and sizes.
 - CV: one changed sentence, the description of data engineering, which is shared with the home page.
-- All other pages: only the header, which now contains Search on wide screens.
+- All other pages on wide screens: only the header, which now contains Search.
+- All other pages at phone size: identical, pixel for pixel. Two pages differed by 2 of 255 brightness steps in one line of text. That is renderer noise, so their earlier images were kept.
 
 The comparison also showed that Chromium leaves everything below 16,384 pixels blank in a full-page capture, so the end of long phone pages had never been checked. Those pages now get a second reference image.
+
+## Tests
+
+The full browser suite runs on the hosted runner at desktop and phone size: behaviour, both languages, keyboard, addresses, accessibility rules, reduced motion, no WebGL, no JavaScript, and reference images. The hosted run of the commit that carries this report is the authority. A local run cannot pass the 16 image tests in `positioning-parity`, because its fonts differ.
+
+The suite found four faults in this sprint, all corrected in the product and not in the test: a chosen domain lost its place when panels moved the page, search could not be reopened at once with the keyboard, records jumped when touched, and the header lost its solid colour on pages without the structure.
 
 ## Critique
 
