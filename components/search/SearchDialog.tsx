@@ -30,6 +30,8 @@ export default function SearchDialog({ locale, onClose }: { locale: Locale; onCl
 
   const open = (href: string) => {
     dialog.current?.close()
+    // Without waiting for the close event, so that the keys can open it again at once.
+    onClose()
     const url = new URL(href, window.location.origin)
     if (url.hash && stripLocaleFromPath(url.pathname) === stripLocaleFromPath(window.location.pathname)) {
       // The explorer listens to the address, also when it is already there.

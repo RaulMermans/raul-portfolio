@@ -126,7 +126,9 @@ test.describe('living architecture', () => {
     await page.keyboard.press('Escape')
     await expect(stage(page)).not.toHaveAttribute('data-part')
     await expect(stage(page)).toHaveAttribute('data-framed', 'data')
-    await position.getByRole('button', { name: 'Whole system' }).click()
+    // On a phone the structure is out of sight here, so the key takes the last step as well.
+    if ((page.viewportSize()?.width ?? 0) < 1000) await page.keyboard.press('Escape')
+    else await position.getByRole('button', { name: 'Whole system' }).click()
     await expect(stage(page)).toHaveAttribute('data-focus', 'overview')
   })
 

@@ -205,6 +205,9 @@ function SystemCard({ system, locale, go, onClose }: { system: System; locale: L
   )
 }
 
+/** Milliseconds, a little longer than a smooth scroll to the chosen panel. */
+const HOLD = 1200
+
 const isStill = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 export default function ArchitectureExperience({ locale }: { locale: Locale }) {
@@ -226,6 +229,15 @@ export default function ArchitectureExperience({ locale }: { locale: Locale }) {
   }, [target])
   const view = useMemo(() => resolveView(selectionOf(state), hover), [state, hover])
 
+  // Panels that open and close move the page. For a moment after a choice, that movement must not replace the choice.
+  const held = useRef<{ until: number; id: string } | null>(null)
+  const middle = useRef<Zone>('hero')
+  const hold = useCallback((id: string) => { held.current = { until: performance.now() + HOLD, id } }, [])
+  const read = useCallback((zone: Zone) => {
+    // Leaving for the top of the page also leaves the system that was laid over the structure.
+    setState((current) => (current.zone === zone ? current : { ...current, zone, system: zone === 'hero' && window.innerWidth >= 1000 ? null : current.system }))
+  }, [])
+
   /** Every choice goes through here, whether it comes from a click, a key, a link or the address bar. */
   const apply = useCallback((address: Address, { scroll }: { scroll: boolean }) => {
     setHover(null)
@@ -236,12 +248,14 @@ export default function ArchitectureExperience({ locale }: { locale: Locale }) {
     }
     if (address.kind === 'mission') {
       setState((current) => ({ ...current, system: null, inspected: null, part: null, mission: address.mission, zone: 'services' }))
+      hold(`mission-${address.mission}`)
       if (scroll) setTarget({ id: `mission-${address.mission}` })
       return
     }
     setState((current) => ({ ...current, system: null, inspected: null, open: address.domain, part: address.part, zone: 'architecture' }))
+    hold(`domain-${address.domain}`)
     if (scroll) setTarget({ id: `domain-${address.domain}` })
-  }, [])
+  }, [hold])
 
   const record = (hash: string) => {
     if (window.location.hash !== hash) window.history.pushState(window.history.state, '', hash)
@@ -289,12 +303,21 @@ export default function ArchitectureExperience({ locale }: { locale: Locale }) {
   useEffect(() => {
     const element = root.current
     if (!element) return
+    let release = 0
     // The section that crosses the middle of the screen decides what the structure shows.
     const observer = new IntersectionObserver((entries) => {
       const entered = entries.find((entry) => entry.isIntersecting)
       const zone = (entered?.target as HTMLElement | undefined)?.dataset.zone as Zone | undefined
-      // Leaving for the top of the page also leaves the system that was laid over the structure.
-      if (zone) setState((current) => (current.zone === zone ? current : { ...current, zone, system: zone === 'hero' && window.innerWidth >= 1000 ? null : current.system }))
+      if (!zone) return
+      middle.current = zone
+      const wait = held.current ? held.current.until - performance.now() : 0
+      if (wait <= 0) return read(zone)
+      window.clearTimeout(release)
+      release = window.setTimeout(() => {
+        const box = document.getElementById(held.current!.id)?.getBoundingClientRect()
+        // Still on screen: the choice stands until the visitor scrolls on.
+        if (!box || box.bottom < 0 || box.top > window.innerHeight) read(middle.current)
+      }, wait)
     }, { rootMargin: '-50% 0px -50% 0px' })
     element.querySelectorAll('[data-zone]').forEach((section) => observer.observe(section))
     const onHash = () => {
@@ -306,9 +329,10 @@ export default function ArchitectureExperience({ locale }: { locale: Locale }) {
     window.addEventListener('hashchange', onHash)
     return () => {
       observer.disconnect()
+      window.clearTimeout(release)
       window.removeEventListener('hashchange', onHash)
     }
-  }, [apply])
+  }, [apply, read])
 
   const located = state.system ? getSystem(state.system).name
     : view.framed ? getDomain(view.framed).name[locale]
@@ -376,6 +400,7 @@ export default function ArchitectureExperience({ locale }: { locale: Locale }) {
                 onClick={(event) => {
                   event.preventDefault()
                   const opening = state.open !== domain.id
+                  hold(`domain-${domain.id}`)
                   record(opening ? `#domain-${domain.id}` : '#architecture')
                   setState((current) => ({ ...current, zone: 'architecture', system: null, inspected: null, part: null, open: opening ? domain.id : null }))
                 }}
@@ -402,6 +427,7 @@ export default function ArchitectureExperience({ locale }: { locale: Locale }) {
                 onClick={(event) => {
                   event.preventDefault()
                   const opening = state.mission !== mission.id
+                  hold(`mission-${mission.id}`)
                   record(opening ? `#mission-${mission.id}` : '#services')
                   setState((current) => ({ ...current, zone: 'services', system: null, inspected: null, part: null, mission: opening ? mission.id : null }))
                 }}
