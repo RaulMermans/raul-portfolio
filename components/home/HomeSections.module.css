@@ -1,5 +1,5 @@
 .section.section {
-  width: min(100%, 100rem);
+  width: min(100%, 120rem);
   margin-inline: auto;
   padding: var(--section-block-padding) var(--section-inline-padding);
   min-height: 0;
