@@ -34,7 +34,7 @@ What was taken from them: one manipulable demonstration says more than a list of
 - The scene stays orthographic. Sizes remain comparable and the drawing remains an exact equivalent.
 - The scene is picked by ray against the solids, because the drawing cannot turn with it.
 - The canvas fills the screen under a pixel limit, and lines up with the text column through the stage it measures.
-- The header is 99.5% opaque. Behind a fully opaque bar, Chromium's software compositor cut the bottom of the canvas by the height of the bar.
+- The header is 99.5% opaque over the structure. Behind a fully opaque bar, Chromium's software compositor cut the bottom of the canvas by the height of the bar.
 - An old rule for touch screens removed `transform` from every touched element, which would have thrown labels and records out of place. It no longer applies inside the architecture theme.
 
 ## Performance
@@ -50,6 +50,16 @@ Measured in this order: Sprint 01.1, Sprint 02. Local headless Chromium with sof
 | Draw calls per second while off screen | 0 | 0 |
 
 These figures compare the two versions with each other. They do not predict a real device. With software rendering the larger canvas also keeps the processor busier than before (blocking time 0.6 s to 2.1 s on desktop). Graphics hardware does this work elsewhere, but that is an expectation and has not been measured. Budgets: [INTERACTION_STANDARDS](INTERACTION_STANDARDS.md).
+
+## Visual comparison
+
+Every reference image was captured again on the hosted Linux runner and compared with the version from Sprint 01.1 before it was accepted.
+
+- Home: new content and layout, in both languages and sizes.
+- CV: one changed sentence, the description of data engineering, which is shared with the home page.
+- All other pages: only the header, which now contains Search on wide screens.
+
+The comparison also showed that Chromium leaves everything below 16,384 pixels blank in a full-page capture, so the end of long phone pages had never been checked. Those pages now get a second reference image.
 
 ## Critique
 
