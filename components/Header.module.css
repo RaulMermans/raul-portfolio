@@ -11,6 +11,8 @@
   min-height: var(--header-height);
   padding-inline: var(--section-inline-padding);
   border-bottom: 1px solid transparent;
+  /* Not fully opaque. Behind an opaque bar, Chromium's software compositor cuts the same height off the bottom of the canvas. */
+  background: rgba(9, 11, 14, 0.995) !important;
   transition: transform var(--transition-base) var(--ease-out);
 }
 
@@ -54,6 +56,8 @@
 .nav a,
 .languageToggle a,
 .compactCv,
+.searchButton,
+.menuSearch,
 .menuButton {
   display: inline-flex;
   align-items: center;
@@ -84,6 +88,8 @@
 .languageToggle { display: flex; }
 .compactCv, .menuButton { color: var(--text-primary); }
 
+.searchButton,
+.menuSearch,
 .menuButton {
   padding: 0;
   border: 0;
@@ -118,6 +124,9 @@
   text-decoration: none;
 }
 
+.menuSearch { min-height: 4rem; color: var(--text-primary); font: 500 var(--text-lg)/1.1 var(--font-ui); letter-spacing: -0.035em; }
+.searchButton:hover { color: var(--accent); }
+
 .menu .menuButton {
   position: absolute;
   top: calc((var(--header-height) - var(--touch-min)) / 2);
@@ -128,6 +137,9 @@
   .nav { display: block; }
   .compactCv, .utilities > .menuButton { display: none; }
 }
+
+/* Narrow headers have no room for it. There, search is the last entry of the menu. */
+@media (max-width: 999px) { .searchButton { display: none; } }
 
 @media (max-width: 599px) {
   .headerBar { gap: var(--space-2); }

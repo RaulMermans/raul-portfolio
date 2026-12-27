@@ -1,36 +1,66 @@
 'use client'
 
+import Image from 'next/image'
 import Link from 'next/link'
-import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react'
-import { DOMAINS, STAGES, getDomain, getSystemHref, getSystemsForDomain } from '@/data/living-architecture'
-import { DOMAIN_IDS, type DomainId } from '@/lib/architecture/geometry'
-import { type Locale, localizePath } from '@/lib/i18n'
+import { type MouseEvent, type ReactNode, useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
+import {
+  DOMAINS,
+  ENGAGEMENTS,
+  FLAGSHIPS,
+  STAGES,
+  type Domain,
+  type Engagement,
+  type System,
+  domainsOf,
+  getDomain,
+  getSystem,
+  getSystemHref,
+  getSystemsForDomain,
+} from '@/data/living-architecture'
+import type { DomainId } from '@/lib/architecture/geometry'
+import { type Hit, resolveView } from '@/lib/architecture/view'
+import { type Locale, localizePath, switchLocalePath } from '@/lib/i18n'
 import ArchitectureDrawing from './ArchitectureDrawing'
 import ArchitectureStage from './ArchitectureStage'
+import { type Address, type ExplorerState, INITIAL, type Zone, formatAddress, parseAddress, selectionOf } from './selection'
 import styles from './Architecture.module.css'
 
 const copy = {
   en: {
-    identity: 'Raúl Mermans, Applied AI Engineer',
+    name: 'Raúl Mermans', role: 'Applied AI Engineer',
     title: 'Intelligence, engineered.',
     summary: 'I design and develop AI systems, data infrastructure and software that turn complex business challenges into practical solutions.',
     explore: 'Explore the architecture', cv: 'View CV', contact: 'Start a conversation',
     heading: 'Six disciplines, one structure',
     intro: 'An intelligent system is rarely one model. Infrastructure carries it, data feeds it, agents and workflows do the work, and a person decides. Reliability is the frame that holds every level.',
-    method: 'How it works', value: 'Why it matters', connections: 'Connected to', systems: 'Seen in', newTab: 'opens GitHub',
+    how: 'How it works', value: 'Why it matters', technologies: 'Built with', connections: 'Connected to', systems: 'Where to see it', newTab: 'opens GitHub',
+    path: 'Show its path', whole: 'Whole system', where: 'Position in the structure', close: 'Close', read: 'Read the full panel',
+    evidence: 'Evidence', limit: 'Limit', caseStudy: 'Read case study', repository: 'View repository',
+    missions: 'Start from a problem', missionsIntro: 'Choose the one that sounds like yours. The structure shows what it takes, in order, and which systems show how I approach it.',
+    needs: 'What it takes', shown: 'Systems that show the approach', discuss: 'Discuss this',
+    journeys: { data: 'Follow a record through it', agent: 'Follow an agent run through it' },
   },
   es: {
-    identity: 'Raúl Mermans, ingeniero de IA aplicada',
+    name: 'Raúl Mermans', role: 'Ingeniero de IA aplicada',
     title: 'Inteligencia, hecha ingeniería.',
     summary: 'Diseño y desarrollo sistemas de IA, infraestructura de datos y software que convierten retos de negocio complejos en soluciones prácticas.',
     explore: 'Explorar la arquitectura', cv: 'Ver CV', contact: 'Iniciar una conversación',
     heading: 'Seis disciplinas, una estructura',
     intro: 'Un sistema inteligente rara vez es un solo modelo. La infraestructura lo sostiene, los datos lo alimentan, los agentes y los flujos hacen el trabajo y una persona decide. La fiabilidad es el marco que sujeta cada nivel.',
-    method: 'Cómo funciona', value: 'Por qué importa', connections: 'Conecta con', systems: 'Aplicado en', newTab: 'abre GitHub',
+    how: 'Cómo funciona', value: 'Por qué importa', technologies: 'Construido con', connections: 'Conecta con', systems: 'Dónde verlo', newTab: 'abre GitHub',
+    path: 'Mostrar su recorrido', whole: 'Sistema completo', where: 'Posición en la estructura', close: 'Cerrar', read: 'Leer el panel completo',
+    evidence: 'Evidencia', limit: 'Límite', caseStudy: 'Leer caso de estudio', repository: 'Ver repositorio',
+    missions: 'Empieza por un problema', missionsIntro: 'Elige el que más se parezca al tuyo. La estructura muestra qué hace falta, en orden, y qué sistemas enseñan cómo lo abordo.',
+    needs: 'Qué hace falta', shown: 'Sistemas que muestran el enfoque', discuss: 'Hablar de esto',
+    journeys: { data: 'Seguir un registro por dentro', agent: 'Seguir la ejecución de un agente' },
   },
 } as const
 
-// Below this width the stage scrolls away from the ledger, so each open panel carries its own view.
+const JOURNEYS: Partial<Record<DomainId, 'data' | 'agent'>> = {
+  data: 'data', decision: 'data', agents: 'agent', automation: 'agent', reliability: 'agent',
+}
+
+// Below this width the stage scrolls away from the text, so each open panel carries its own view.
 const NARROW = '(max-width: 999px)'
 const subscribeNarrow = (notify: () => void) => {
   const query = window.matchMedia(NARROW)
@@ -38,52 +68,267 @@ const subscribeNarrow = (notify: () => void) => {
   return () => query.removeEventListener('change', notify)
 }
 
-const domainFromHash = (hash: string) => DOMAIN_IDS.find((id) => hash === `#domain-${id}`)
+type Go = (address: Address) => void
+
+/** A plain fragment link that the explorer answers without a page jump. */
+function AddressLink({ to, go, children, ...rest }: { to: Address; go: Go; children: ReactNode; className?: string; id?: string; 'aria-current'?: 'true' }) {
+  return (
+    <a href={formatAddress(to)} onClick={(event: MouseEvent) => { event.preventDefault(); go(to) }} {...rest}>{children}</a>
+  )
+}
+
+function SystemLink({ system, locale, children, className }: { system: System; locale: Locale; children: ReactNode; className?: string }) {
+  const { href, external } = getSystemHref(system)
+  return external
+    ? <a className={className} href={href} target="_blank" rel="noopener noreferrer">{children}<span className="visually-hidden"> ({copy[locale].newTab})</span></a>
+    : <Link className={className} href={localizePath(href, locale)}>{children}</Link>
+}
+
+function SystemRow({ system, role, locale, go, active }: { system: System; role: string; locale: Locale; go: Go; active: boolean }) {
+  return (
+    <li>
+      <div>
+        <SystemLink system={system} locale={locale}>{system.name}</SystemLink>
+        <span className={styles.systemStage}>{STAGES[system.stage][locale]}</span>
+      </div>
+      <p>{role}</p>
+      <AddressLink to={{ kind: 'system', system: system.id }} go={go} className={styles.pathLink} aria-current={active ? 'true' : undefined}>
+        {copy[locale].path}<span className="visually-hidden">: {system.name}</span>
+      </AddressLink>
+    </li>
+  )
+}
+
+function DomainPanel({ domain, locale, state, narrow, go }: { domain: Domain; locale: Locale; state: ExplorerState; narrow: boolean; go: Go }) {
+  const c = copy[locale]
+  const open = state.open === domain.id
+  const part = open ? state.part : null
+  const journey = JOURNEYS[domain.id]
+  return (
+    <div className={styles.panel}>
+      {narrow && open && (
+        <ArchitectureDrawing view={resolveView({ kind: 'domain', id: domain.id, part }, null)} className={styles.panelDrawing} />
+      )}
+      <h4>{c.how}</h4>
+      <p>{domain.method[locale]}</p>
+      <ol className={styles.parts}>
+        {domain.parts.map(({ id, name, text }) => (
+          <li key={id} data-active={part === id}>
+            <AddressLink id={`part-${domain.id}-${id}`} to={{ kind: 'domain', domain: domain.id, part: part === id ? null : id }} go={go} aria-current={part === id ? 'true' : undefined}>{name[locale]}</AddressLink>
+            <p>{text[locale]}</p>
+          </li>
+        ))}
+      </ol>
+      {journey && <p><a href={`#${journey}-journey`}>{c.journeys[journey]}</a></p>}
+      <h4>{c.value}</h4>
+      <p>{domain.value[locale]}</p>
+      <h4>{c.systems}</h4>
+      <ul className={styles.systems}>
+        {getSystemsForDomain(domain.id).map((system) => (
+          <SystemRow key={system.id} system={system} role={system.roles[domain.id]![locale]} locale={locale} go={go} active={state.system === system.id} />
+        ))}
+      </ul>
+      <h4>{c.connections}</h4>
+      <ul className={styles.connections}>
+        {domain.connections.map(({ to, text }) => (
+          <li key={to}>
+            <AddressLink to={{ kind: 'domain', domain: to, part: null }} go={go}>{getDomain(to).name[locale]}</AddressLink>{': '}{text[locale]}
+          </li>
+        ))}
+      </ul>
+      <h4>{c.technologies}</h4>
+      <p>{domain.technologies}</p>
+    </div>
+  )
+}
+
+function MissionPanel({ mission, locale, state, narrow, go }: { mission: Engagement; locale: Locale; state: ExplorerState; narrow: boolean; go: Go }) {
+  const c = copy[locale]
+  const route = mission.route.map(({ domain }) => domain)
+  return (
+    <div className={styles.panel}>
+      {narrow && state.mission === mission.id && (
+        <ArchitectureDrawing view={resolveView({ kind: 'route', id: mission.id, domains: route }, null)} className={`${styles.panelDrawing} ${styles.routeDrawing}`} />
+      )}
+      <p className={styles.response}>{mission.response[locale]}</p>
+      <h4>{c.needs}</h4>
+      <ol className={styles.route}>
+        {mission.route.map(({ domain, text }) => (
+          <li key={domain}>
+            <AddressLink to={{ kind: 'domain', domain, part: null }} go={go}>{getDomain(domain).name[locale]}</AddressLink>
+            <p>{text[locale]}</p>
+          </li>
+        ))}
+      </ol>
+      <h4>{c.shown}</h4>
+      <ul className={styles.systems}>
+        {mission.systems.map(getSystem).map((system) => (
+          <SystemRow key={system.id} system={system} role={system.summary[locale]} locale={locale} go={go} active={state.system === system.id} />
+        ))}
+      </ul>
+      <div className={styles.missionActions}>
+        <a className="ui-button" href="#contact">{c.discuss}</a>
+        <Link href={switchLocalePath(`/en${mission.service.href}`, locale)}>{mission.service.label[locale]}</Link>
+      </div>
+    </div>
+  )
+}
+
+/** A system laid over the structure: where it works, what proves it and where it stops. */
+function SystemCard({ system, locale, go, onClose }: { system: System; locale: Locale; go: Go; onClose: () => void }) {
+  const c = copy[locale]
+  const flagship = FLAGSHIPS.find((item) => item.system === system.id)
+  return (
+    <aside className={styles.card} data-stage-card aria-label={system.name}>
+      <header>
+        <h2>{system.name}</h2>
+        <span className={styles.systemStage}>{STAGES[system.stage][locale]}</span>
+        <button type="button" onClick={onClose}>{c.close}</button>
+      </header>
+      <p>{system.summary[locale]}</p>
+      <ol className={styles.route}>
+        {domainsOf(system).map((id) => (
+          <li key={id}>
+            <AddressLink to={{ kind: 'domain', domain: id, part: null }} go={go}>{getDomain(id).name[locale]}</AddressLink>
+            <p>{system.roles[id]![locale]}</p>
+          </li>
+        ))}
+      </ol>
+      {flagship && (
+        <dl>
+          <div><dt>{c.evidence}</dt><dd>{flagship.evidence[locale]}</dd></div>
+          <div><dt>{c.limit}</dt><dd>{flagship.limit[locale]}</dd></div>
+        </dl>
+      )}
+      <SystemLink system={system} locale={locale} className="ui-button">{system.caseStudy ? c.caseStudy : c.repository}</SystemLink>
+    </aside>
+  )
+}
+
+const isStill = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 export default function ArchitectureExperience({ locale }: { locale: Locale }) {
   const c = copy[locale]
-  const ledger = useRef<HTMLElement>(null)
-  const [open, setOpen] = useState<DomainId | null>('data')
+  const root = useRef<HTMLDivElement>(null)
+  const [state, setState] = useState<ExplorerState>(INITIAL)
   const [hover, setHover] = useState<DomainId | null>(null)
-  // The hero shows the whole structure. A domain takes focus once the reader reaches the ledger.
-  const [reading, setReading] = useState(false)
   const narrow = useSyncExternalStore(subscribeNarrow, () => window.matchMedia(NARROW).matches, () => false)
-  const focus = hover ?? (reading ? open : null)
-  // Only a deliberate choice moves the view. On narrow screens the panel has its own drawing.
-  const framed = reading && !narrow ? open : null
+  const latest = useRef(state)
+  useEffect(() => { latest.current = state }, [state])
+  // Scrolling waits until the panels have opened and closed, so that the target has its final position.
+  const [target, setTarget] = useState<{ id: string } | null>(null)
+  useEffect(() => {
+    if (!target) return
+    const frame = window.requestAnimationFrame(() => {
+      document.getElementById(target.id)?.scrollIntoView({ behavior: isStill() ? 'instant' : 'smooth', block: 'start' })
+    })
+    return () => window.cancelAnimationFrame(frame)
+  }, [target])
+  const view = useMemo(() => resolveView(selectionOf(state), hover), [state, hover])
 
-  const reveal = useCallback((id: DomainId) => {
-    setOpen(id)
+  /** Every choice goes through here, whether it comes from a click, a key, a link or the address bar. */
+  const apply = useCallback((address: Address, { scroll }: { scroll: boolean }) => {
     setHover(null)
-    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    // Wait for the panel to open so that the scroll target has its final position.
-    window.requestAnimationFrame(() => window.requestAnimationFrame(() => {
-      document.getElementById(`domain-${id}`)?.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' })
-    }))
+    if (address.kind === 'system') {
+      setState((current) => ({ ...current, system: address.system, inspected: null, part: null }))
+      if (scroll) setTarget({ id: window.matchMedia(NARROW).matches ? 'architecture-stage' : 'architecture' })
+      return
+    }
+    if (address.kind === 'mission') {
+      setState((current) => ({ ...current, system: null, inspected: null, part: null, mission: address.mission, zone: 'services' }))
+      if (scroll) setTarget({ id: `mission-${address.mission}` })
+      return
+    }
+    setState((current) => ({ ...current, system: null, inspected: null, open: address.domain, part: address.part, zone: 'architecture' }))
+    if (scroll) setTarget({ id: `domain-${address.domain}` })
   }, [])
 
-  useEffect(() => {
-    const section = ledger.current
-    if (!section) return
-    const observer = new IntersectionObserver(([entry]) => setReading(entry.isIntersecting), { rootMargin: '-45% 0px -20% 0px' })
-    observer.observe(section)
-    const onHash = () => {
-      const id = domainFromHash(window.location.hash)
-      if (id) reveal(id)
+  const record = (hash: string) => {
+    if (window.location.hash !== hash) window.history.pushState(window.history.state, '', hash)
+  }
+
+  const go = useCallback<Go>((address) => {
+    record(formatAddress(address))
+    // A part belongs to a panel that is already on screen, and so does the link to a system's path on a wide screen.
+    const wide = !window.matchMedia(NARROW).matches
+    const staysPut = (address.kind === 'domain' && address.part !== null) || (address.kind === 'system' && wide)
+    apply(address, { scroll: !staysPut && !(address.kind === 'domain' && document.getElementById(`domain-${address.domain}`)?.hasAttribute('open')) })
+  }, [apply])
+
+  const onStageSelect = useCallback(({ domain, part }: Hit) => {
+    if (window.matchMedia(NARROW).matches) {
+      // On a phone the first tap moves in, and the next ones read the parts, all in place.
+      setHover(null)
+      setState((current) => ({ ...current, system: null, inspected: domain, open: domain, part: current.inspected === domain ? part : null }))
+      return
     }
-    onHash()
+    const current = latest.current
+    const inside = current.open === domain && current.zone === 'architecture' && !current.system
+    const address: Address = { kind: 'domain', domain, part: inside ? part : null }
+    record(formatAddress(address))
+    apply(address, { scroll: !inside })
+  }, [apply])
+
+  /** One step back towards the whole. */
+  const stepOut = useCallback(() => {
+    setHover(null)
+    setState((current) => {
+      if (current.system) return { ...current, system: null }
+      if (current.part) return { ...current, part: null }
+      if (current.inspected) return { ...current, inspected: null }
+      return current.zone === 'services' ? { ...current, mission: null } : { ...current, open: null }
+    })
+    record('#architecture')
+  }, [])
+  const showWhole = () => {
+    setHover(null)
+    setState((current) => ({ ...current, system: null, part: null, inspected: null, open: current.zone === 'architecture' ? null : current.open, mission: current.zone === 'services' ? null : current.mission }))
+    record('#architecture')
+  }
+
+  useEffect(() => {
+    const element = root.current
+    if (!element) return
+    // The section that crosses the middle of the screen decides what the structure shows.
+    const observer = new IntersectionObserver((entries) => {
+      const entered = entries.find((entry) => entry.isIntersecting)
+      const zone = (entered?.target as HTMLElement | undefined)?.dataset.zone as Zone | undefined
+      // Leaving for the top of the page also leaves the system that was laid over the structure.
+      if (zone) setState((current) => (current.zone === zone ? current : { ...current, zone, system: zone === 'hero' && window.innerWidth >= 1000 ? null : current.system }))
+    }, { rootMargin: '-50% 0px -50% 0px' })
+    element.querySelectorAll('[data-zone]').forEach((section) => observer.observe(section))
+    const onHash = () => {
+      const address = parseAddress(window.location.hash)
+      if (address) apply(address, { scroll: true })
+      else setState((current) => ({ ...current, system: null, part: null, inspected: null }))
+    }
+    if (parseAddress(window.location.hash)) onHash()
     window.addEventListener('hashchange', onHash)
     return () => {
       observer.disconnect()
       window.removeEventListener('hashchange', onHash)
     }
-  }, [reveal])
+  }, [apply])
+
+  const located = state.system ? getSystem(state.system).name
+    : view.framed ? getDomain(view.framed).name[locale]
+      : view.route.length ? ENGAGEMENTS.find(({ id }) => id === view.key)?.goal[locale] : null
+  const partName = view.framed && view.part ? getDomain(view.framed).parts.find(({ id }) => id === view.part)?.name[locale] : null
+  const inspected = state.inspected && !state.system ? getDomain(state.inspected) : null
+  const inspectedPart = inspected?.parts.find(({ id }) => id === state.part)
 
   return (
-    <div className={styles.experience}>
-      <section className={styles.hero} aria-labelledby="hero-title">
+    <div
+      ref={root}
+      className={styles.experience}
+      onKeyDown={(event) => { if (event.key === 'Escape' && located) { event.preventDefault(); stepOut() } }}
+    >
+      <section className={styles.hero} data-zone="hero" aria-labelledby="hero-title">
         <h1 id="hero-title">
-          <span className={styles.identity}>{c.identity}</span>
+          <span className={styles.identity}>
+            <Image src="/images/about/portrait.webp" alt="" width={56} height={56} sizes="56px" priority />
+            <span>{c.name}<span className="visually-hidden">, </span><span className={styles.role}>{c.role}</span></span>
+          </span>
           <span className={styles.title}>{c.title}</span>
         </h1>
         <p className={styles.summary}>{c.summary}</p>
@@ -94,64 +339,78 @@ export default function ArchitectureExperience({ locale }: { locale: Locale }) {
         </div>
       </section>
 
-      <div className={styles.stageColumn}>
-        <ArchitectureStage locale={locale} focus={focus} framed={framed} onHover={setHover} onSelect={reveal} />
+      <div id="architecture-stage" className={styles.stageColumn} data-inspecting={state.system ? true : undefined}>
+        <ArchitectureStage
+          locale={locale}
+          view={view}
+          onHover={setHover}
+          onSelect={onStageSelect}
+          position={located && (
+            <nav className={styles.position} aria-label={c.where}>
+              <ol>
+                <li><button type="button" onClick={showWhole}>{c.whole}</button></li>
+                <li>{partName ? <button type="button" onClick={stepOut}>{located}</button> : <span aria-current="true">{located}</span>}</li>
+                {partName && <li><span aria-current="true">{partName}</span></li>}
+              </ol>
+            </nav>
+          )}
+          card={state.system
+            ? <SystemCard system={getSystem(state.system)} locale={locale} go={go} onClose={stepOut} />
+            : inspected && (
+              <aside className={styles.card} data-stage-card aria-label={inspected.name[locale]} aria-live="polite">
+                <h2>{inspectedPart?.name[locale] ?? inspected.name[locale]}</h2>
+                <p>{inspectedPart?.text[locale] ?? inspected.summary[locale]}</p>
+                <AddressLink to={{ kind: 'domain', domain: inspected.id, part: null }} go={(address) => { record(formatAddress(address)); apply(address, { scroll: true }) }}>{c.read}</AddressLink>
+              </aside>
+            )}
+        />
       </div>
 
-      <section id="architecture" ref={ledger} className={styles.ledger} aria-labelledby="architecture-title">
+      <section id="architecture" className={styles.ledger} data-zone="architecture" aria-labelledby="architecture-title">
         <h2 id="architecture-title">{c.heading}</h2>
         <p className={styles.ledgerIntro}>{c.intro}</p>
         <div className={styles.domains}>
           {DOMAINS.map((domain) => (
-            <details
-              key={domain.id}
-              id={`domain-${domain.id}`}
-              className={styles.domain}
-              open={open === domain.id}
-              onPointerEnter={(event) => event.pointerType === 'mouse' && setHover(domain.id)}
-              onPointerLeave={() => setHover(null)}
-            >
+            <details key={domain.id} id={`domain-${domain.id}`} className={styles.domain} open={state.open === domain.id}>
               <summary
                 onClick={(event) => {
                   event.preventDefault()
-                  setReading(true)
-                  setOpen((current) => (current === domain.id ? null : domain.id))
+                  const opening = state.open !== domain.id
+                  record(opening ? `#domain-${domain.id}` : '#architecture')
+                  setState((current) => ({ ...current, zone: 'architecture', system: null, inspected: null, part: null, open: opening ? domain.id : null }))
                 }}
-                onFocus={() => setReading(true)}
+                onFocus={() => setState((current) => (current.zone === 'architecture' ? current : { ...current, zone: 'architecture' }))}
+                onPointerEnter={(event) => event.pointerType === 'mouse' && setHover(domain.id)}
+                onPointerLeave={() => setHover(null)}
               >
                 <h3>{domain.name[locale]}</h3>
                 <p>{domain.summary[locale]}</p>
               </summary>
-              <div className={styles.panel}>
-                {narrow && open === domain.id && <ArchitectureDrawing focus={domain.id} framed={domain.id} opened={false} className={styles.panelDrawing} />}
-                <h4>{c.method}</h4>
-                <p>{domain.method[locale]}</p>
-                <h4>{c.value}</h4>
-                <p>{domain.value[locale]}</p>
-                <h4>{c.connections}</h4>
-                <ul className={styles.connections}>
-                  {domain.connections.map(({ to, text }) => (
-                    <li key={to}>
-                      <a href={`#domain-${to}`} onClick={(event) => { event.preventDefault(); reveal(to) }}>{getDomain(to).name[locale]}</a>
-                      {': '}{text[locale]}
-                    </li>
-                  ))}
-                </ul>
-                <h4>{c.systems}</h4>
-                <ul className={styles.systems}>
-                  {getSystemsForDomain(domain.id).map((system) => {
-                    const { href, external } = getSystemHref(system)
-                    return (
-                      <li key={system.id}>
-                        {external
-                          ? <a href={href} target="_blank" rel="noopener noreferrer">{system.name}<span className="visually-hidden"> ({c.newTab})</span></a>
-                          : <Link href={localizePath(href, locale)}>{system.name}</Link>}
-                        <span>{STAGES[system.stage][locale]}</span>
-                      </li>
-                    )
-                  })}
-                </ul>
-              </div>
+              <DomainPanel domain={domain} locale={locale} state={state} narrow={narrow} go={go} />
+            </details>
+          ))}
+        </div>
+      </section>
+
+      <section id="services" className={`${styles.ledger} ${styles.missions}`} data-zone="services" aria-labelledby="services-title">
+        <h2 id="services-title">{c.missions}</h2>
+        <p className={styles.ledgerIntro}>{c.missionsIntro}</p>
+        <div className={styles.domains}>
+          {ENGAGEMENTS.map((mission) => (
+            <details key={mission.id} id={`mission-${mission.id}`} className={styles.domain} open={state.mission === mission.id}>
+              <summary
+                onClick={(event) => {
+                  event.preventDefault()
+                  const opening = state.mission !== mission.id
+                  record(opening ? `#mission-${mission.id}` : '#services')
+                  setState((current) => ({ ...current, zone: 'services', system: null, inspected: null, part: null, mission: opening ? mission.id : null }))
+                }}
+                onFocus={() => setState((current) => (current.zone === 'services' ? current : { ...current, zone: 'services' }))}
+              >
+                <h3>{mission.goal[locale]}</h3>
+                <p>{mission.situation[locale]}</p>
+              </summary>
+              <MissionPanel mission={mission} locale={locale} state={state} narrow={narrow} go={go} />
             </details>
           ))}
         </div>

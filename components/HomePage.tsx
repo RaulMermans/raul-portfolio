@@ -1,9 +1,10 @@
 import { type Locale, localizePath } from '@/lib/i18n'
 import ArchitectureExperience from '@/components/architecture/ArchitectureExperience'
-import { ContactSection, EngagementsSection, PracticeSection, SelectedWork } from '@/components/home/HomeSections'
+import { ContactSection, PracticeSection, SelectedWork } from '@/components/home/HomeSections'
 import ErrorBoundary from '@/components/ErrorBoundary'
 import Footer from '@/components/Footer'
 import Header from '@/components/Header'
+import Journeys from '@/components/journeys/Journeys'
 import StructuredData from '@/components/StructuredData'
 import { absoluteRouteUrl } from '@/lib/metadata'
 
@@ -33,8 +34,8 @@ export default function Home({ locale = 'es' }: { locale?: Locale }) {
       <main id="main-content" className="home-editorial" data-theme="architecture">
         <StructuredData type="WebPage" data={{ '@id': `${url}#webpage`, name: title, description, url, inLanguage }} />
         <ArchitectureExperience locale={locale} />
+        <Journeys locale={locale} />
         <SelectedWork locale={locale} />
-        <EngagementsSection locale={locale} />
         <PracticeSection locale={locale} />
         <ContactSection locale={locale} />
       </main>

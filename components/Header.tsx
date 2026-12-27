@@ -7,6 +7,7 @@ import { getSiteCopy } from '@/data/site-copy'
 import { getProjectExperience } from '@/data/portfolio-experience'
 import { type Locale, localizePath, stripLocaleFromPath, switchLocalePath } from '@/lib/i18n'
 import BackLink from './BackLink'
+import SearchButton from './search/SearchButton'
 import styles from './Header.module.css'
 
 interface HeaderProps {
@@ -31,6 +32,7 @@ export default function Header({ locale = 'en' }: HeaderProps) {
   const pathname = usePathname()
   const [hidden, setHidden] = useState(false)
   const menu = useRef<HTMLDivElement>(null)
+  const menuButton = useRef<HTMLButtonElement>(null)
   const copy = getSiteCopy(locale).header
   const activePath = pathname || localizePath('/', locale)
   const currentRoute = stripLocaleFromPath(activePath)
@@ -104,13 +106,15 @@ export default function Header({ locale = 'en' }: HeaderProps) {
 
       <div className={styles.utilities}>
         <Link href={localizePath('/cv', locale)} className={styles.compactCv}>CV</Link>
+        <SearchButton locale={locale} className={styles.searchButton} shortcut />
         {languages}
-        <button type="button" className={styles.menuButton} popoverTarget="site-menu">{copy.menuLabel}</button>
+        <button ref={menuButton} type="button" className={styles.menuButton} popoverTarget="site-menu">{copy.menuLabel}</button>
       </div>
 
       {/* A native popover: light dismiss, Escape and focus return come from the platform. */}
       <div id="site-menu" ref={menu} popover="auto" className={styles.menu} data-theme="architecture">
         <nav aria-label={copy.menuNavLabel}><ul>{links}</ul></nav>
+        <SearchButton locale={locale} className={styles.menuSearch} onOpen={() => menu.current?.hidePopover?.()} onClosed={() => menuButton.current?.focus()} />
         {languages}
         <button type="button" className={styles.menuButton} popoverTarget="site-menu" popoverTargetAction="hide">{copy.closeMenu}</button>
       </div>
