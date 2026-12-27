@@ -228,3 +228,35 @@ test.describe('navigation and CV', () => {
     })
   }
 })
+
+test.describe('details on the pages around it', () => {
+  test('no project name is cut off in the case study index', async ({ page }) => {
+    for (const path of ['/case-studies/', '/en/case-studies/']) {
+      await page.goto(path);
+      const titles = page.locator('.case-study-project-tile__title');
+      await expect(titles.first()).toBeVisible();
+      for (const width of [320, 390, 834, 1100, 1440]) {
+        await page.setViewportSize({ width, height: 900 });
+        const cut = await titles.evaluateAll((nodes) => nodes.filter((node) => {
+          const range = document.createRange();
+          range.selectNodeContents(node);
+          const tile = node.closest('.case-study-project-tile') as HTMLElement;
+          return range.getBoundingClientRect().right > tile.getBoundingClientRect().right + 1;
+        }).map((node) => node.textContent));
+        expect(cut, `${path} at ${width}px`).toEqual([]);
+      }
+    }
+  });
+
+  test('a service breadcrumb reads on one line', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('/en/services/product-prototypes/');
+    const middles = await page.getByRole('navigation', { name: 'Breadcrumb' }).locator('> *').evaluateAll((nodes) => nodes.map((node) => {
+      const range = document.createRange();
+      range.selectNodeContents(node);
+      const box = range.getBoundingClientRect();
+      return Math.round(box.top + box.height / 2);
+    }));
+    expect(Math.max(...middles) - Math.min(...middles)).toBeLessThanOrEqual(1);
+  });
+});

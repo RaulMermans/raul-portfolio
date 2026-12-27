@@ -213,6 +213,13 @@ main[data-theme='architecture'] :is(h3, h4, .case-study-project-tile__title, .ca
   font-weight: 500 !important;
 }
 
+/* The longest single-word project name has to fit beside its image. */
+main[data-theme='architecture'] .case-study-thumbnail-gallery .case-study-project-tile__title {
+  font-size: clamp(2.5rem, 5.4vw, 5.5rem);
+}
+
+main[data-theme='architecture'] .ui-page-intro__content > .ui-button { justify-self: start; }
+
 [data-theme='architecture'] .ui-button {
   border: var(--border-control);
   color: var(--text-primary);
