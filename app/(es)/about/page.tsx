@@ -79,7 +79,7 @@ export default function AboutPage() {
   return (
     <>
       <Header locale={locale} />
-      <main id="main-content" className={styles.page}>
+      <main id="main-content" className={styles.page} data-theme="architecture">
         <PortfolioIntro title={page.title} />
 
         <section className={styles.opening} aria-labelledby="about-opening-title">

@@ -27,8 +27,11 @@ for (const [locale, prefix] of [['en', '/en'], ['es', '']] as const) {
               mastheadText: getComputedStyle(masthead).color,
             }
           })
-          expect(surfaces.introBackground).toBe(surfaces.mastheadBackground)
-          expect(surfaces.introText).toBe(surfaces.mastheadText)
+          // The masthead is always dark. Technical shares its theme; Creative is still paper.
+          if (path.includes('technical')) {
+            expect(surfaces.introBackground).toBe(surfaces.mastheadBackground)
+            expect(surfaces.introText).toBe(surfaces.mastheadText)
+          }
           const offset = await intro.locator('h1').evaluate((heading) => {
             const bounds = heading.getBoundingClientRect()
             return Math.abs(bounds.left + bounds.width / 2 - innerWidth / 2)
@@ -37,27 +40,7 @@ for (const [locale, prefix] of [['en', '/en'], ['es', '']] as const) {
         }
         expect(await page.evaluate(() => document.documentElement.scrollWidth), path).toBeLessThanOrEqual(width)
         if (path === `${prefix}/`) {
-          const cards = await page.locator('#work a').evaluateAll((elements) => elements.map((element) => {
-            const bounds = element.getBoundingClientRect()
-            return { width: bounds.width, height: bounds.height, top: bounds.top }
-          }))
-          expect(cards).toHaveLength(3)
-          for (const card of cards) expect(Math.abs(card.width - card.height)).toBeLessThanOrEqual(1)
-          for (const card of cards.slice(1)) expect(Math.abs(cards[0].width - card.width)).toBeLessThanOrEqual(1)
-          for (const card of cards.slice(1)) expect(Math.abs(cards[0].top - card.top)).toBeLessThanOrEqual(1)
-          const strip = await page.locator('#work').evaluate((element) => ({
-            clientWidth: element.clientWidth,
-            scrollWidth: element.scrollWidth,
-            snap: getComputedStyle(element).scrollSnapType,
-          }))
-          if (width < 1024) {
-            expect(strip.scrollWidth).toBeGreaterThan(strip.clientWidth)
-            expect(strip.snap).toBe('x mandatory')
-            await expect(page.locator('#gateway-scroll-hint')).toBeVisible()
-          } else {
-            expect(strip.scrollWidth).toBeLessThanOrEqual(strip.clientWidth)
-            await expect(page.locator('#gateway-scroll-hint')).toBeHidden()
-          }
+          await expect(page.locator('[data-architecture-stage]')).toBeVisible()
         } else if (path.includes('technical')) {
           if (width < 768) await expect(page.locator('#technical-scroll-hint')).toBeVisible()
           else await expect(page.locator('#technical-scroll-hint')).toBeHidden()
@@ -70,7 +53,7 @@ for (const [locale, prefix] of [['en', '/en'], ['es', '']] as const) {
           return image.complete && image.naturalWidth === 0
         }).map((image) => (image as HTMLImageElement).src))
         expect(broken, path).toEqual([])
-        await page.screenshot({ path: testInfo.outputPath(`${locale}-${device}-${path.includes('technical') ? 'technical' : path.includes('creative') ? 'creative' : 'gateway'}.png`) })
+        await page.screenshot({ path: testInfo.outputPath(`${locale}-${device}-${path.includes('technical') ? 'technical' : path.includes('creative') ? 'creative' : 'home'}.png`) })
       }
       await page.goto(`${prefix}/technical/`, { waitUntil: 'domcontentloaded' })
       const technicalCount = PROJECT_EXPERIENCE.filter((project) => project.caseStudyCategory !== 'creative-work').length

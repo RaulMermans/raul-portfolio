@@ -626,3 +626,9 @@
     transition: none;
   }
 }
+
+/* In the architecture theme the inverse sections rise to graphite instead of flipping to a light slab. */
+:global([data-paper-tokens='remapped']) :is(.sprintSection, .processCard, .ctaSection, .proofCard:hover, .proofCard:focus-visible) {
+  --ink: var(--graphite);
+  --cream: var(--titanium);
+}

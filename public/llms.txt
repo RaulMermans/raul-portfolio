@@ -1,25 +1,31 @@
 # Raúl Mermans
 
-Raúl Mermans designs AI integrations for creative systems, brand workflows, and cultural execution, turning creative processes into structured systems with taste, control, and technical discipline.
+Raúl Mermans is an Applied AI Engineer in Madrid. He designs and develops AI systems, data infrastructure and software that turn complex business challenges into practical solutions.
 
-## Services
+- Home (English): https://www.raulmermans.com/en/
+- Inicio (español): https://www.raulmermans.com/
+- CV: https://www.raulmermans.com/en/cv/
+- Contact: https://www.raulmermans.com/en/#contact
 
-- AI integrations for creative systems: https://www.raulmermans.com/en/services/ai-integrations/
-- Creative automation and internal tools: https://www.raulmermans.com/en/services/creative-automation/
-- Brand intelligence systems: https://www.raulmermans.com/en/services/brand-systems/
-- AI product prototypes and internal tools: https://www.raulmermans.com/en/services/product-prototypes/
-- Servicios en español: https://www.raulmermans.com/#services
+## Disciplines
 
-## Selected case studies
+- Data Engineering: turning fragmented data into information people can rely on
+- Agentic AI: systems that reason, coordinate and use tools within defined boundaries
+- AI Infrastructure: the foundations that make intelligent systems run
+- AI Reliability: understanding why a system failed and proving that the fix holds
+- Automation: connecting software so people stop repeating the same work
+- Decision Intelligence: turning information into better commercial and operational decisions
 
-- AI Sports Campaign
-- Remoria
-- Raúl Mermans Portfolio
-- Website Audit Agent
-- DataBrief AI
-- Benchmark Intelligence Engine
+## Selected systems
 
-Case-study archive: https://www.raulmermans.com/en/case-studies/
-Contact: https://www.raulmermans.com/en/#contact
+- Reeprov (public beta): https://github.com/RaulMermans/reeprov
+- Cortex Aion (release candidate, synthetic demonstration data): https://github.com/RaulMermans/cortex-aion
+- Applied AI Operations (release candidate): https://github.com/RaulMermans/applied-ai-operations
+- Case-study archive, with the stage and limits of each project: https://www.raulmermans.com/en/case-studies/
 
-Preferred summary: Raúl Mermans builds applied AI integrations, internal creative tools, brand intelligence systems, and workflow prototypes for creative teams and brand-led projects.
+## Independent work
+
+- AI systems and applications: https://www.raulmermans.com/en/services/product-prototypes/
+- Integrations, automation and reliability: https://www.raulmermans.com/en/services/ai-integrations/
+- Data and business intelligence: https://www.raulmermans.com/en/services/creative-automation/
+- Internal software: https://www.raulmermans.com/en/services/web-development/

@@ -35,6 +35,13 @@ const requiredTokens = [
   '--section-inline-padding:',
   '--radius-button: 0;',
   '--touch-min: 44px;',
+  // Living Architecture theme
+  '--void: #090B0E;',
+  '--graphite: #171D25;',
+  '--titanium: #E1E5EA;',
+  '--intelligence: #779CCB;',
+  '--signal: #75B5A1;',
+  "[data-theme='architecture'] {",
 ]
 
 for (const token of requiredTokens) requireText(designSystem, token)
@@ -61,6 +68,15 @@ for (const fontAsset of [
 }
 requireText(siteDocument, '<html\n      lang={locale}\n      className=')
 forbidText(siteDocument, '<body className=')
+
+// The drawing and the WebGL scene must read one geometry, and the scene must stay a lazy import.
+requireText('components/architecture/scene.ts', "from '@/lib/architecture/geometry'")
+requireText('components/architecture/ArchitectureDrawing.tsx', "from '@/lib/architecture/geometry'")
+requireText('components/architecture/ArchitectureStage.tsx', "await import('./scene')")
+requireText('components/architecture/ArchitectureStage.tsx', 'prefers-reduced-motion: reduce')
+for (const shell of ['components/Header.tsx', 'components/Footer.tsx', 'components/HomePage.tsx', 'components/cv/CvPage.tsx']) {
+  requireText(shell, 'data-theme="architecture"')
+}
 
 const homepageHero = 'components/Hero.tsx'
 forbidText(homepageHero, 'reveal-delay')

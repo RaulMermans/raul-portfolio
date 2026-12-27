@@ -7,11 +7,10 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: var(--space-5);
   min-height: var(--header-height);
   padding-inline: var(--section-inline-padding);
-  background: var(--surface-page);
-  color: var(--text-primary);
-  border-bottom: var(--border-light);
+  border-bottom: 1px solid transparent;
   transition: transform var(--transition-base) var(--ease-out);
 }
 
@@ -24,39 +23,129 @@
   .headerBar { transition: none; }
 }
 
+.origin,
+.utilities { display: flex; align-items: center; gap: var(--space-4); }
+
 .logo {
   display: inline-flex;
   align-items: center;
   min-height: var(--touch-min);
   color: inherit;
-  font: 400 clamp(1.2rem, 6vw, var(--header-brand-size))/1 var(--font-title);
-  letter-spacing: -0.02em;
+  font: 500 1.0625rem/1 var(--font-ui);
+  letter-spacing: -0.025em;
   text-decoration: none;
   white-space: nowrap;
 }
 
-.languageToggle {
-  display: flex;
-  align-items: center;
-  gap: var(--space-5);
+.origin :global(.ui-back-link) {
+  color: var(--text-secondary);
+  font: 400 0.875rem/1 var(--font-ui);
+  letter-spacing: -0.005em;
+  text-transform: none;
+  white-space: nowrap;
 }
 
-.languageToggle a {
+.nav ul,
+.menu ul { margin: 0; padding: 0; list-style: none; }
+
+.nav { display: none; }
+.nav ul { display: flex; gap: clamp(0rem, 1vw, 1rem); }
+
+.nav a,
+.languageToggle a,
+.compactCv,
+.menuButton {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   min-width: var(--touch-min);
   min-height: var(--touch-min);
-  color: var(--text-muted);
-  font: var(--text-xs) var(--font-code);
-  letter-spacing: var(--tracking-wide);
+  color: var(--text-secondary);
+  font: 400 0.9375rem/1 var(--font-ui);
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.nav a { padding-inline: 0.75rem; }
+
+.nav a:hover,
+.languageToggle a:hover,
+.logo:hover { color: var(--accent); }
+
+.nav a[aria-current='page'],
+.languageToggleActive {
+  color: var(--text-primary) !important;
+  text-decoration: underline !important;
+  text-decoration-thickness: 1px !important;
+  text-underline-offset: 0.45em;
+}
+
+.languageToggle { display: flex; }
+.compactCv, .menuButton { color: var(--text-primary); }
+
+.menuButton {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.menu {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: var(--header-height) var(--section-inline-padding) var(--space-6);
+  border: 0;
+  background: var(--surface-page);
+  color: var(--text-primary);
+  overflow-y: auto;
+}
+
+.menu nav a {
+  display: flex;
+  align-items: center;
+  min-height: 4rem;
+  padding-inline: 0;
+  border-bottom: var(--border-light);
+  color: var(--text-primary);
+  font: 500 var(--text-lg)/1.1 var(--font-ui);
+  letter-spacing: -0.035em;
   text-decoration: none;
 }
 
-.languageToggleActive { color: inherit !important; border-bottom: 1px solid currentColor; }
-.logo:hover, .languageToggle a:hover { color: var(--accent); }
-.logo:focus-visible, .languageToggle a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.menu .menuButton {
+  position: absolute;
+  top: calc((var(--header-height) - var(--touch-min)) / 2);
+  right: var(--section-inline-padding);
+}
 
-@media (max-width: 360px) {
-  .languageToggle { gap: var(--space-3); }
+@media (min-width: 1000px) {
+  .nav { display: block; }
+  .compactCv, .utilities > .menuButton { display: none; }
+}
+
+@media (max-width: 599px) {
+  .headerBar { gap: var(--space-2); }
+  .origin, .utilities { gap: var(--space-2); }
+  .languageToggle a { min-width: 2rem; }
+  .compactCv { min-width: 2.25rem; }
+}
+
+@media (max-width: 420px) {
+  .logo { font-size: 1rem; }
+  /* The arrow keeps its accessible name; the word would push the menu off small screens. */
+  .origin :global(.ui-back-link) { justify-content: center; width: var(--touch-min); font-size: 0; gap: 0; }
+  .origin :global(.ui-back-link) span { font-size: 1.125rem; }
+}
+
+.menu .languageToggle { margin-top: var(--space-5); }
+
+/* Name, Back, CV and Menu fill the narrowest phones. Language moves into the menu. */
+@media (max-width: 389px) {
+  .utilities .languageToggle { display: none; }
 }

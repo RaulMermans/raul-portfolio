@@ -1,43 +1,44 @@
 import { type Locale, localizePath } from '@/lib/i18n'
-import PortfolioGateway from '@/components/PortfolioGateway'
+import ArchitectureExperience from '@/components/architecture/ArchitectureExperience'
+import { ContactSection, EngagementsSection, PracticeSection, SelectedWork } from '@/components/home/HomeSections'
 import ErrorBoundary from '@/components/ErrorBoundary'
+import Footer from '@/components/Footer'
+import Header from '@/components/Header'
 import StructuredData from '@/components/StructuredData'
 import { absoluteRouteUrl } from '@/lib/metadata'
 
-
-const homeCopy = {
+/** Page metadata and structured data read the same two sentences. */
+export const homeMetadata = {
   es: {
-    name: 'Raúl Mermans | Portfolio técnico y creativo',
+    title: 'Raúl Mermans | Ingeniero de IA aplicada',
     description:
-      'Conoce a Raúl Mermans y explora dos recorridos: sistemas, software y datos; fotografía, identidad y trabajo visual.',
+      'Raúl Mermans diseña y desarrolla sistemas de IA, infraestructura de datos y software para retos de negocio complejos. Arquitectura, proyectos, servicios y CV.',
     inLanguage: 'es-ES',
   },
   en: {
-    name: 'Raúl Mermans | Technical and Creative Portfolio',
+    title: 'Raúl Mermans | Applied AI Engineer',
     description:
-      'Meet Raúl Mermans and choose between technical work in software, AI and data, or creative work in photography and visual identity.',
+      'Raúl Mermans designs and develops AI systems, data infrastructure and software for complex business challenges. Architecture, projects, services and CV.',
     inLanguage: 'en-US',
   },
-} satisfies Record<Locale, { name: string; description: string; inLanguage: string }>
+} satisfies Record<Locale, { title: string; description: string; inLanguage: string }>
 
 export default function Home({ locale = 'es' }: { locale?: Locale }) {
-  const copy = homeCopy[locale]
+  const { title, description, inLanguage } = homeMetadata[locale]
+  const url = absoluteRouteUrl(localizePath('/', locale))
 
   return (
     <ErrorBoundary>
-      <main id="main-content" className="home-editorial">
-        <StructuredData
-          type="WebPage"
-          data={{
-            '@id': `${absoluteRouteUrl(localizePath('/', locale))}#webpage`,
-            name: copy.name,
-            description: copy.description,
-            url: absoluteRouteUrl(localizePath('/', locale)),
-            inLanguage: copy.inLanguage,
-          }}
-        />
-        <PortfolioGateway locale={locale} />
+      <Header locale={locale} />
+      <main id="main-content" className="home-editorial" data-theme="architecture">
+        <StructuredData type="WebPage" data={{ '@id': `${url}#webpage`, name: title, description, url, inLanguage }} />
+        <ArchitectureExperience locale={locale} />
+        <SelectedWork locale={locale} />
+        <EngagementsSection locale={locale} />
+        <PracticeSection locale={locale} />
+        <ContactSection locale={locale} />
       </main>
+      <Footer locale={locale} />
     </ErrorBoundary>
   )
 }

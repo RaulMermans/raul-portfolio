@@ -1,0 +1,398 @@
+/* ---------- Composition ---------- */
+.experience {
+  display: grid;
+  width: min(100%, 100rem);
+  margin-inline: auto;
+  padding-inline: var(--section-inline-padding);
+}
+
+/* The stage light and callouts may pass the column. They never widen the page. */
+@media (max-width: 999px) { .experience { overflow-x: clip; } }
+
+.hero,
+.ledger { min-height: 0; overflow: visible; padding-inline: 0 !important; }
+
+.hero {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-block: calc(var(--header-height) + var(--space-7)) var(--space-6);
+}
+
+.hero h1 {
+  display: grid;
+  gap: var(--space-5);
+  margin: 0;
+}
+
+.identity {
+  color: var(--text-secondary);
+  font-size: var(--text-md);
+  letter-spacing: -0.015em;
+  line-height: 1.3;
+}
+
+.title {
+  font-size: clamp(3.1rem, 6.3vw, 6.9rem);
+  letter-spacing: -0.055em;
+  line-height: 0.94;
+  text-wrap: balance;
+}
+
+.summary {
+  max-width: 34rem;
+  margin: var(--space-6) 0 0;
+  color: var(--text-secondary);
+  font-size: var(--text-md);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-4);
+  margin-top: var(--space-6);
+}
+
+.quietLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-min);
+  color: var(--text-primary);
+  font-size: var(--text-sm);
+  text-decoration: underline;
+  text-decoration-color: var(--steel);
+  text-underline-offset: 0.35em;
+}
+
+.quietLink:hover { text-decoration-color: currentColor; }
+
+/* ---------- Stage ---------- */
+.stageColumn { min-width: 0; }
+
+.stageFrame { position: relative; }
+
+.stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  margin-inline: auto;
+}
+
+/* A single soft source behind the structure. It gives the glass something to sit against. */
+.stage::before {
+  content: '';
+  position: absolute;
+  inset: -6%;
+  background: radial-gradient(closest-side, rgba(119, 156, 203, 0.13), rgba(119, 156, 203, 0.045) 55%, transparent);
+  pointer-events: none;
+}
+
+.canvas,
+.drawing,
+.callouts,
+.calloutLayer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.canvas {
+  opacity: 0;
+  transition: opacity 0.9s var(--ease-out);
+}
+
+.drawing { overflow: visible; }
+
+/* The drawing stays as the hit area when WebGL takes over. */
+.stage[data-renderer='webgl'] .canvas { opacity: 1; }
+.stage[data-renderer='webgl'] .drawing { opacity: 0; }
+.drawing { transition: opacity 0.9s var(--ease-out); }
+
+.structure { transition: opacity 0.45s var(--ease-out), transform 0.7s var(--ease-out); }
+.structure[data-domain] { cursor: pointer; }
+.structure[data-state='related'] { opacity: 0.72; }
+.structure[data-state='dim'] { opacity: 0.3; }
+
+.structure[data-tone='intelligence'] { --tone: var(--intelligence); --tone-dark: #45658B; --tone-mid: #5D80AC; }
+.structure[data-tone='signal'] { --tone: var(--signal); --tone-dark: #3F6E60; --tone-mid: #588F7F; }
+
+.structure polygon {
+  stroke-width: 0.018;
+  stroke-linejoin: round;
+  transition: fill 0.45s var(--ease-out), stroke 0.45s var(--ease-out);
+}
+
+.plate polygon { stroke: rgba(225, 229, 234, 0.4); fill: rgba(28, 36, 46, 0.72); }
+.plate [data-face='left'] { fill: #3A4552; }
+.plate [data-face='right'] { fill: #54616F; }
+.core polygon { stroke: rgba(225, 229, 234, 0.3); fill: #3A4655; }
+.core [data-face='left'] { fill: #222B36; }
+.core [data-face='right'] { fill: #171D25; }
+.metal polygon { stroke: rgba(225, 229, 234, 0.3); fill: #9AA5B3; }
+.metal [data-face='left'] { fill: #5E6976; }
+.metal [data-face='right'] { fill: #3D4651; }
+.accent polygon { stroke: rgba(9, 11, 14, 0.4); fill: var(--tone); }
+.accent [data-face='left'] { fill: var(--tone-mid); }
+.accent [data-face='right'] { fill: var(--tone-dark); }
+
+.structure[data-state='focus'] .plate polygon { stroke: var(--tone); }
+.structure[data-state='focus'] .plate [data-face='left'] { fill: var(--tone-mid); }
+.structure[data-state='focus'] .plate [data-face='right'] { fill: var(--tone); }
+
+.line { fill: none; stroke: var(--titanium-muted); stroke-width: 0.024; }
+.structure[data-state='focus'] .line { stroke: var(--tone); }
+
+.conduit {
+  fill: none;
+  stroke: var(--intelligence);
+  stroke-width: 0.05;
+  pointer-events: none;
+  transition: opacity 0.45s var(--ease-out);
+}
+
+.conduit[data-tone='signal'] { stroke: var(--signal); }
+.conduit[data-state='dim'] { opacity: 0.12; }
+
+/* ---------- Callouts ---------- */
+.callouts,
+.calloutLayer { pointer-events: none; }
+
+.callouts svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.callouts g,
+.calloutLayer { transition: transform 0.7s var(--ease-out); }
+
+.callouts polyline {
+  fill: none;
+  stroke: #5B6878;
+  stroke-width: 1px;
+  vector-effect: non-scaling-stroke;
+  transition: stroke var(--transition-base) var(--ease-out);
+}
+
+.callouts g[data-active='true'] polyline { stroke: var(--titanium); }
+
+.callout {
+  position: absolute;
+  padding: 0.25rem 0;
+  transform: translateY(-82%);
+  color: var(--text-secondary);
+  font-size: 0.8125rem;
+  letter-spacing: -0.005em;
+  line-height: 1.2;
+  pointer-events: auto;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.callout:hover,
+.callout[data-active='true'] { color: var(--titanium); }
+
+.stageNote {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  min-height: var(--touch-min);
+  color: var(--text-muted);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+
+.stageNote p { max-width: 30rem; margin: 0; }
+
+.motionToggle {
+  flex: none;
+  min-height: var(--touch-min);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text-secondary);
+  font: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--steel);
+  text-underline-offset: 0.35em;
+  cursor: pointer;
+}
+
+.motionToggle:hover { color: var(--text-primary); }
+
+/* ---------- Ledger ---------- */
+.ledger {
+  padding-block: var(--space-7) var(--section-block-padding);
+  scroll-margin-top: 0;
+}
+
+.ledger h2 {
+  max-width: 12ch;
+  margin: 0;
+  font-size: var(--text-2xl);
+}
+
+.ledgerIntro {
+  max-width: 36rem;
+  margin: var(--space-5) 0 var(--space-7);
+  color: var(--text-secondary);
+  font-size: var(--text-base);
+  line-height: 1.6;
+}
+
+.domains { border-bottom: var(--border-light); }
+
+.domain {
+  border-top: var(--border-light);
+  scroll-margin-block: calc(var(--header-height) + var(--space-4)) var(--space-5);
+}
+
+.domain summary {
+  position: relative;
+  padding: var(--space-4) var(--space-7) var(--space-4) 0;
+  cursor: pointer;
+  list-style: none;
+}
+
+.domain summary::-webkit-details-marker { display: none; }
+
+/* Open and closed are drawn, so the state does not depend on colour. */
+.domain summary::before,
+.domain summary::after {
+  content: '';
+  position: absolute;
+  top: 1.85rem;
+  right: 0.25rem;
+  width: 0.8rem;
+  height: 1px;
+  background: var(--text-secondary);
+  transition: transform var(--transition-base) var(--ease-out);
+}
+
+.domain summary::after { transform: rotate(90deg); }
+.domain[open] summary::after { transform: rotate(0deg); }
+
+.domain h3 {
+  margin: 0;
+  font-size: var(--text-md);
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+  transition: color var(--transition-base) var(--ease-out);
+}
+
+.domain summary:hover h3,
+.domain[open] h3 { color: var(--intelligence-bright); }
+
+.domain summary p {
+  margin: var(--space-1) 0 0;
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+  line-height: 1.5;
+}
+
+.panel {
+  padding: var(--space-2) 0 var(--space-6);
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+  line-height: 1.6;
+}
+
+.panelDrawing {
+  display: block;
+  width: min(100%, 24rem);
+  height: auto;
+  margin: 0 auto var(--space-3);
+}
+
+.panel h4 {
+  margin: var(--space-4) 0 var(--space-1);
+  color: var(--text-primary);
+  font-size: var(--text-sm);
+  letter-spacing: -0.005em;
+  line-height: 1.4;
+}
+
+.panel p { max-width: 38rem; margin: 0; }
+
+.panel ul { margin: 0; padding: 0; list-style: none; }
+
+.panel a {
+  color: var(--text-primary);
+  text-decoration: underline;
+  text-decoration-color: #5B6878;
+  text-underline-offset: 0.25em;
+}
+
+.panel a:hover { color: var(--accent); text-decoration-color: currentColor; }
+
+.systems li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-4);
+  max-width: 38rem;
+  border-top: var(--border-light);
+}
+
+.systems li:first-child { border-top: 0; }
+.systems a { display: inline-flex; align-items: center; min-height: 2.5rem; }
+.systems li span:last-child { color: var(--text-muted); font-size: 0.8125rem; }
+
+/* ---------- Wide: the structure stays in view while the text moves past it ---------- */
+@media (min-width: 1000px) {
+  .experience {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: clamp(2rem, 4vw, 5rem);
+  }
+
+  .hero { min-height: min(100svh, 62rem); }
+  .hero, .ledger { grid-column: 1; }
+
+  .stageColumn {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+
+  .stageFrame {
+    position: sticky;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    height: min(100svh, 62rem);
+    padding-top: calc(var(--header-height) * 0.9);
+  }
+
+  .stage {
+    width: min(100%, calc(min(100svh, 62rem) - var(--header-height) - 5rem));
+  }
+
+  /* The Spanish line is a third longer. It takes a smaller size so that it stays clear of the callouts. */
+  .title:lang(es) { font-size: clamp(3.1rem, 5.2vw, 5.8rem); }
+}
+
+@media (max-width: 999px) {
+  .hero { padding-block: calc(var(--header-height) + var(--space-6)) var(--space-5); }
+  .title { font-size: clamp(3.1rem, 14.5vw, 6.5rem); }
+  .stage { max-width: 40rem; }
+}
+
+@media (max-width: 599px) {
+  .stage { width: calc(100% + var(--space-5)); margin-inline: calc(var(--space-5) / -2); }
+  /* Six callouts do not fit. The active one names what is highlighted; the ledger lists them all. */
+  .callouts g:not([data-active='true']),
+  .callout:not([data-active='true']) { display: none; }
+  .actions .quietLink { width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .structure, .structure polygon, .conduit, .canvas, .drawing,
+  .callouts g, .calloutLayer, .callouts polyline { transition: none; }
+}

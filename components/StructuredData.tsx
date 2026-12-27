@@ -6,6 +6,17 @@
 import { absoluteRouteUrl, absoluteUrl, siteConfig } from '@/lib/metadata'
 import { PUBLIC_CONTACT_EMAIL } from '@/lib/contact'
 
+const KNOWS_ABOUT = [
+  'Data engineering',
+  'Agentic AI',
+  'AI infrastructure and local inference',
+  'AI reliability and evaluation',
+  'Workflow automation',
+  'Decision intelligence',
+  'Product development',
+  'Creative direction',
+]
+
 interface StructuredDataProps {
   type:
     | 'Person'
@@ -35,7 +46,7 @@ export default function StructuredData({ type, data }: StructuredDataProps) {
           '@type': 'Person',
           '@id': `${siteConfig.url}/#person`,
           name: siteConfig.name,
-          jobTitle: 'AI systems and product builder',
+          jobTitle: 'Applied AI Engineer',
           description: siteConfig.defaultDescription,
           url: siteConfig.url,
           image: absoluteUrl('/images/about/profile.webp'),
@@ -50,17 +61,7 @@ export default function StructuredData({ type, data }: StructuredDataProps) {
             '@type': 'PostalAddress',
             addressCountry: 'ES',
           },
-          knowsAbout: [
-            'AI agents and local inference',
-            'Agentic systems and evaluation',
-            'Data products and decision intelligence',
-            'Brand strategy',
-            'Creative systems',
-            'Product development',
-            'Creative direction',
-            'Machine learning and forecasting',
-            'Simulation and workflow architecture',
-          ],
+          knowsAbout: KNOWS_ABOUT,
         },
         {
           '@type': 'WebSite',
@@ -80,7 +81,7 @@ export default function StructuredData({ type, data }: StructuredDataProps) {
       '@type': 'Person',
       '@id': `${siteConfig.url}/#person`,
       name: siteConfig.name,
-      jobTitle: 'AI systems and product builder',
+      jobTitle: 'Applied AI Engineer',
       description: siteConfig.defaultDescription,
       url: siteConfig.url,
       image: absoluteUrl('/images/about/profile.webp'),
@@ -95,16 +96,7 @@ export default function StructuredData({ type, data }: StructuredDataProps) {
         '@type': 'PostalAddress',
         addressCountry: 'ES',
       },
-      knowsAbout: [
-        'AI agents and local inference',
-        'Agentic systems and evaluation',
-        'Data products and decision intelligence',
-        'Brand Strategy',
-        'Product Development',
-        'Machine learning and forecasting',
-        'Creative Direction',
-        'Local AI and workflow architecture',
-      ],
+      knowsAbout: KNOWS_ABOUT,
       ...data,
     }
   } else if (type === 'WebSite') {

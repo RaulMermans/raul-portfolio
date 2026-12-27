@@ -107,8 +107,10 @@ export default function PageTransition({ children }: PageTransitionProps) {
               document.documentElement.style.overflow = ''
               document.body.style.top = ''
               
-              // Scroll to top on route change
-              window.scrollTo({ top: 0, behavior: 'instant' })
+              // Honour a section link such as /#contact, otherwise start at the top.
+              const target = document.getElementById(window.location.hash.slice(1))
+              if (target) target.scrollIntoView({ behavior: 'instant' })
+              else window.scrollTo({ top: 0, behavior: 'instant' })
             }
             setIsEntering(false)
           }, 500) // Match enter animation duration

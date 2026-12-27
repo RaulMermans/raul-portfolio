@@ -31,9 +31,11 @@ function requireHtmlLang(file, lang) {
 const routes = [
   ['out/index.html', 'es', 'https://www.raulmermans.com/'],
   ['out/about/index.html', 'es', 'https://www.raulmermans.com/about/'],
+  ['out/cv/index.html', 'es', 'https://www.raulmermans.com/cv/'],
   ['out/case-studies/index.html', 'es', 'https://www.raulmermans.com/case-studies/'],
   ['out/en/index.html', 'en', 'https://www.raulmermans.com/en/'],
   ['out/en/about/index.html', 'en', 'https://www.raulmermans.com/en/about/'],
+  ['out/en/cv/index.html', 'en', 'https://www.raulmermans.com/en/cv/'],
   ['out/en/case-studies/index.html', 'en', 'https://www.raulmermans.com/en/case-studies/'],
 ]
 
@@ -45,15 +47,19 @@ for (const [file, lang, canonical] of routes) {
   requireText(file, 'hrefLang="x-default" href="https://www.raulmermans.com/')
 }
 
-requireText('out/index.html', '<title>Raúl Mermans | Portfolio técnico y creativo</title>')
-requireText('out/index.html', 'Conoce a Raúl Mermans y elige entre su portfolio técnico')
-requireText('out/en/index.html', '<title>Raúl Mermans | Technical and Creative Portfolio</title>')
-requireText('out/en/index.html', 'Meet Raúl Mermans and choose a technical portfolio')
+requireText('out/index.html', '<title>Raúl Mermans | Ingeniero de IA aplicada</title>')
+requireText('out/index.html', 'Raúl Mermans diseña y desarrolla sistemas de IA')
+requireText('out/en/index.html', '<title>Raúl Mermans | Applied AI Engineer</title>')
+requireText('out/en/index.html', 'Raúl Mermans designs and develops AI systems')
 
 forbidText('out/index.html', 'href="/es/')
 forbidText('out/en/index.html', 'href="/es/')
 forbidText('out/about/index.html', 'Primor')
 forbidText('out/en/about/index.html', 'Primor')
+forbidText('out/cv/index.html', 'Primor')
+forbidText('out/en/cv/index.html', 'Primor')
+forbidText('out/index.html', 'Primor')
+forbidText('out/en/index.html', 'Primor')
 
 requireText('components/case-studies/BoldText.tsx', 'keyword.replace(/[.*+?^${}()|[\\]\\\\]/g')
 forbidText('components/case-studies/BoldText.tsx', 'dangerouslySetInnerHTML')

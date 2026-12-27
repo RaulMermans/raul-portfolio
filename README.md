@@ -2,9 +2,9 @@
 
 # RAÚL MERMANS — PORTFOLIO
 
-**Engineering, product thinking, and visual storytelling in one place.**
+**Intelligence, engineered.**
 
-A bilingual, editorial portfolio for applied AI systems, software products, and creative work — designed and built with Next.js.
+The bilingual site of an Applied AI Engineer: AI systems, data infrastructure and software, shown as one living architecture.
 
 [![Explore site](https://img.shields.io/badge/EXPLORE_THE_SITE-raulmermans.com-111827?style=for-the-badge&logo=cloudflare&logoColor=white)](https://www.raulmermans.com/en/)
 [![Next.js](https://img.shields.io/badge/Next.js-16-000000?style=for-the-badge&logo=next.js)](https://nextjs.org/)
@@ -14,7 +14,7 @@ A bilingual, editorial portfolio for applied AI systems, software products, and 
 
 <sub>Project preview from the portfolio's own visual assets.</sub>
 
-**[Live portfolio](https://www.raulmermans.com/en/)** · **[Case studies](https://www.raulmermans.com/en/case-studies/)** · **[Visual work](https://www.raulmermans.com/en/visuals/)** · **[Architecture](docs/PORTFOLIO_EXPERIENCE_SYSTEM.md)**
+**[Live portfolio](https://www.raulmermans.com/en/)** · **[Case studies](https://www.raulmermans.com/en/case-studies/)** · **[Visual work](https://www.raulmermans.com/en/visuals/)** · **[Design and architecture docs](docs/PORTFOLIO_EXPERIENCE_SYSTEM.md)**
 
 </div>
 
@@ -24,7 +24,7 @@ A bilingual, editorial portfolio for applied AI systems, software products, and 
 
 | Experience | Engineering | Delivery |
 |:--|:--|:--|
-| Spanish / English routes, editorial case studies, photography and visual archive | Next.js 16, React 19, TypeScript, custom design system | Static export, CI verification, accessible end-to-end testing, Cloudflare Pages deployment |
+| Interactive architecture of six disciplines, evidence-led projects, printable CV, creative archive, Spanish and English | Next.js 16, React 19, TypeScript, Three.js with an SVG equivalent, custom design system | Static export, CI verification, accessible end-to-end testing, Cloudflare Pages deployment |
 
 This is the source behind my personal website. It is **a working portfolio system, not a starter template**: project narratives, localized content, responsive media, metadata, and deployment checks live in one repository.
 
@@ -39,7 +39,14 @@ The engineering challenge is to make an expressive, image-heavy experience work 
 - Next.js 16 with the App Router and React 19
 - TypeScript
 - Tailwind CSS and custom global CSS
+- Three.js, loaded on demand for the home page structure
 - Static export-ready build output
+
+## Living Architecture
+
+The home page draws six disciplines as one building: infrastructure as the foundation, data above it, agents and automation joined by an approval gate, decisions on top, and reliability as the frame around every level. A single geometry (`lib/architecture/geometry.ts`) feeds a server-rendered SVG and an optional WebGL scene. All content is ordinary HTML and works without JavaScript, without WebGL and with reduced motion.
+
+Projects appear with their real stage. Claims and their sources are listed in [docs/PROJECT_EVIDENCE.md](docs/PROJECT_EVIDENCE.md).
 
 ## Key Features
 

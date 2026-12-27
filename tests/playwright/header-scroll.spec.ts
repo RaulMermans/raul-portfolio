@@ -7,7 +7,6 @@ async function scrollTo(page: Page, scrollY: number) {
 async function expectHeaderState(page: Page, hidden: boolean) {
   const header = page.getByTestId('site-header')
   await expect(header).toHaveAttribute('data-hidden', String(hidden))
-  await expect(header.locator('a')).toHaveCount(4)
   if (hidden) {
     await expect.poll(() => header.evaluate((element) => element.getBoundingClientRect().bottom)).toBeLessThanOrEqual(0)
   } else {
@@ -16,7 +15,7 @@ async function expectHeaderState(page: Page, hidden: boolean) {
 }
 
 for (const route of ['/en/technical/', '/en/case-studies/opstwin'] as const) {
-  test(`the minimal masthead hides down and returns up on ${route}`, async ({ page }) => {
+  test(`the masthead hides down and returns up on ${route}`, async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 })
     await page.goto(route, { waitUntil: 'networkidle' })
     await scrollTo(page, 900)
@@ -34,7 +33,6 @@ test('the mobile masthead returns when a hidden link receives focus', async ({ p
   await page.goto('/en/case-studies/opstwin', { waitUntil: 'networkidle' })
   await scrollTo(page, 900)
   await expectHeaderState(page, true)
-  await expect(page.getByTestId('site-header').getByRole('button')).toHaveCount(0)
   await page.getByTestId('site-header').getByRole('link', { name: 'Home' }).focus()
   await expectHeaderState(page, false)
   await expect(page.locator(':focus-visible')).toHaveCount(1)

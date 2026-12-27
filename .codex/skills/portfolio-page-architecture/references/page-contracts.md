@@ -4,15 +4,22 @@ Use the smallest structure that tells the truth about the work. A section is opt
 
 ## Home
 
-1. **Brand:** Raúl's name as the sole, large page title.
-2. **Three choices:** Matching square cards for technical work, creative work, and About Me, each named by a single title. They form one row on desktop and a horizontal strip on narrower screens.
-3. **About:** The third card uses Raúl's portrait and links to the full profile.
+1. **Position:** Name, role, proposition and three actions (architecture, CV, contact), readable before any script.
+2. **Architecture:** The structure and its ledger of six domains.
+3. **Work:** Three flagships as problem, system, evidence, limit. Then a compact list of further systems, then the archive.
+4. **Services:** Business situations with a response and a service page.
+5. **Practice:** Short background, About, CV, and the way to the creative portfolio.
+6. **Contact.**
 
-The home gateway uses the shared inverse surface and has no shared header or footer. The technical path groups software, AI systems, data products, and case studies by evidence and task; the separate apps route holds product listings. The creative path edits photography, visual studies, and brand work as collections. Both destination routes retain the minimal home-and-language masthead and shared typography.
+Content comes from `data/living-architecture.ts`. The design is explained in `docs/EXPERIENCE_ARCHITECTURE.md`. The home page is the visual reference, not a layout every page must clone.
 
-The home page is the visual reference, not a layout every other page must clone.
+The technical, creative and About destinations begin with a centered, image-free title. Their content begins in the next block; do not put a deck, image or metadata back into those entry screens.
 
-The technical, creative, and About destinations begin with a centered, image-free title on the primary paper surface. Their work and profile content begin in the next block; do not put a deck, image, or metadata back into those three entry screens.
+## CV
+
+1. Identity, contact and print action. 2. Profile. 3. Capabilities. 4. Selected systems with stage. 5. Experience. 6. Education. 7. Technology.
+
+`data/cv.ts` feeds screen and print. Add no fact that `docs/PROJECT_EVIDENCE.md` does not record.
 
 ## Case-study index
 

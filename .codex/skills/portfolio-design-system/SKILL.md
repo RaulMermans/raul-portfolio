@@ -21,6 +21,7 @@ For public routes, start with `$portfolio-experience-system`. It selects the app
 ### Color and surfaces
 
 - Use semantic tokens: `--surface-*`, `--text-*`, `--border-*`, and `--accent`.
+- The page theme comes from `data-theme` on `main`, header and footer. See `docs/DESIGN_SYSTEM.md`. `data-paper-tokens="remapped"` is a migration aid, not for new pages.
 - Use the core palette tokens (`--cream*`, `--ink*`, `--gold`, `--warm`, `--rose`) only when a semantic token does not express the intent.
 - Do not add raw hex, RGB, or RGBA values when a matching token exists. Add a token only when it has at least two meaningful consumers.
 - Measure contrast against the rendered surface, including gradients, imagery, overlays, transparency, and texture—not token values in isolation. Normal text must reach WCAG AA 4.5:1; large display text may use 3:1 only when it genuinely qualifies as large text. Interactive boundaries, icons, and focus indicators need at least 3:1 against their adjacent surface.
@@ -29,7 +30,7 @@ For public routes, start with `$portfolio-experience-system`. It selects the app
 ### Type and hierarchy
 
 - Use `--font-title` for page H1s, `--font-section` for H2s, `--font-heading` for H3s and smaller display text, `--font-ui` for interface/body text, `--font-code` for labels and controls, and `--font-prose` for editorial reading copy.
-- The page H1 and section H2 use the locally hosted Instrument Serif at regular weight and natural casing. Reading copy uses Source Serif 4, H3s and interface text use Arial, and small labels use Courier New.
+- In the architecture theme all text is Geist, with Geist Mono for versions and identifiers. In the paper theme, the page H1 and section H2 use the locally hosted Instrument Serif at regular weight and natural casing. Reading copy uses Source Serif 4, H3s and interface text use Arial, and small labels use Courier New.
 - Typography is a locked shared foundation in `styles/design-system.css`. The user's editorial HTML reference explicitly changed the active families. `components/SiteDocument.tsx` retains the former local font registrations for legacy assets; do not introduce another family without an explicit user decision and rendered desktop and mobile verification.
 - Preserve semantic order: one page H1, then sequential H2/H3 sections. Do not use heading tags for visual size alone.
 - Use the shared type scale: `--text-xs`, `--text-sm`, `--text-base`, `--text-md`, `--text-lg`, `--text-xl`, `--text-2xl`, `--text-3xl`, and `--text-hero`.
@@ -56,8 +57,8 @@ For public routes, start with `$portfolio-experience-system`. It selects the app
 - Keep every interactive target at least `--touch-min` (44px) on mobile.
 - Retain visible `:focus-visible` feedback, keyboard behavior, accessible names, and state feedback beyond color alone.
 - Respect reduced motion. Do not add motion that blocks reading, scrolling, or input.
-- The shared fixed masthead contains the home link, a Back link on interior routes, and language choices, at desktop and mobile widths. It hides when scrolling down and returns when scrolling up or focusing a link. Back points to the nearest index; photo essays include the same control in their opening spread. The four-link navigation and mobile menu have been removed at the user's request.
-- Equivalent routes keep the masthead surface and link geometry stable when switching between English and Spanish.
+- The shared fixed masthead holds the home link, Back on interior routes, six destinations with the CV always visible, and the language choice. The exact contract is in `portfolio-experience-system/references/foundation-contract.md`.
+- Equivalent routes keep the masthead height, surface, home link and language position stable between English and Spanish.
 
 ## Mobile contract
 

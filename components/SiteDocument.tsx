@@ -10,6 +10,7 @@ const bebasNeue = localFont({
   src: '../app/fonts/bebas-neue-400.woff2',
   variable: '--font-display',
   display: 'swap',
+  preload: false,
 })
 
 const dmSans = localFont({
@@ -27,12 +28,14 @@ const dmSans = localFont({
   ],
   variable: '--font-body',
   display: 'swap',
+  preload: false,
 })
 
 const spaceMono = localFont({
   src: '../app/fonts/space-mono-400.woff2',
   variable: '--font-mono',
   display: 'swap',
+  preload: false,
 })
 
 const sourceSerif4 = localFont({
@@ -49,6 +52,21 @@ const instrumentSerif = localFont({
   display: 'swap',
 })
 
+/* Living Architecture family: Geist for reading and interface, Geist Mono for technical data. */
+const geist = localFont({
+  src: '../app/fonts/geist-latin-variable.woff2',
+  weight: '100 900',
+  variable: '--font-geist',
+  display: 'swap',
+})
+
+const geistMono = localFont({
+  src: '../app/fonts/geist-mono-latin-variable.woff2',
+  weight: '100 900',
+  variable: '--font-geist-mono',
+  display: 'swap',
+})
+
 export default function SiteDocument({
   locale,
   children,
@@ -59,7 +77,7 @@ export default function SiteDocument({
   return (
     <html
       lang={locale}
-      className={`${bebasNeue.variable} ${dmSans.variable} ${spaceMono.variable} ${sourceSerif4.variable} ${instrumentSerif.variable}`}
+      className={`${bebasNeue.variable} ${dmSans.variable} ${spaceMono.variable} ${sourceSerif4.variable} ${instrumentSerif.variable} ${geist.variable} ${geistMono.variable}`}
     >
       <body>
         <SkipLink locale={locale} />

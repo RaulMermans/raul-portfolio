@@ -5,11 +5,13 @@ Changes touching `app/**`, `components/**`, or `styles/**` are frontend experien
 Before changing a public route or shared visual primitive:
 
 1. Classify the route with `data/portfolio-experience.ts` (`pageFamily`, and `discipline` where applicable).
-2. Use `$portfolio-experience-system` and follow `styles/design-system.css` as the implementation source of truth.
+2. Use `$portfolio-experience-system` and follow `styles/design-system.css` as the implementation source of truth. Start with `docs/PORTFOLIO_EXPERIENCE_SYSTEM.md` for the reasons behind it.
 3. Reuse canonical primitives and tokens before adding route-local styles.
 4. Keep project-specific accents and evidence treatment scoped to the project. They must not replace portfolio typography, navigation, controls, gutters, or responsive rules.
 5. Run `npm run verify:experience-system`, `npm run lint:design-system`, and `npm run verify:route-registry`.
 6. Run the relevant Playwright rendered and visual-regression checks at desktop and mobile widths.
+
+Use `$living-architecture` for the home page structure or any interactive visualization, and `$evidence-verification` before publishing a claim, stage, result or CV fact. Work on a branch. Do not merge or deploy without explicit authorization.
 
 A frontend task is not complete based on source inspection alone. It needs rendered verification, mobile verification, UX/UI guard execution, and visual-regression execution appropriate to the affected route.
 
