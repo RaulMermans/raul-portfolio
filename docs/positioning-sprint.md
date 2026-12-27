@@ -39,7 +39,7 @@ Hero headline, fonts, palette, navigation, transitions, section carousel, photog
 - `data/service-landings.ts`: coherent AI/product and data/BI services in both languages, preserving service URLs.
 - `lib/metadata.ts` and `components/StructuredData.tsx`: multidisciplinary positioning in metadata and schema.
 - `styles/globals.css`: one route-scoped adjustment to the case-index reading gap, using an existing spacing token.
-- Legacy `app/es/**` wrappers were moved into Next's private `app/_legacy-es/**` folder to stop duplicate routes, then removed during dead-code cleanup after confirming no imports. Hosting redirects remain in `public/.htaccess`; the canonical Spanish routes live under `app/(es)/**`.
+- Legacy `app/es/**` wrappers were moved into Next's private `app/_legacy-es/**` folder to stop duplicate routes, then removed during dead-code cleanup after confirming no imports. Hosting redirects are in `public/_redirects`; the canonical Spanish routes live under `app/(es)/**`.
 - `scripts/verify-route-registry.mjs`: ignore Next private folders when checking public routes.
 - `scripts/verify-canonical-output.mjs` and `verify-export.sh`: current titles, service labels, availability, new routes, and editorial order.
 - Playwright positioning, layout-shift, parity, canonicalization, mobile, services, and visual-regression tests: localized structure, filters, evidence, alignment, responsive behavior, and current labels. Full-page screenshots allow 15 seconds to stabilize without changing pixel tolerances. Isolated section captures omit fixed shell overlays; full-page baselines cover the shell.
@@ -86,6 +86,6 @@ No deployment or changes to the separate IRIS/JARVIS-OS repository were made. Lo
 
 ### GitHub integration verification
 
-Merged the newer `origin/main` history, retaining its protected IONOS logs exclusion, CI workflow, and platform-neutral snapshot convention. Preserved the private legacy Spanish wrappers and the sprint's three editorial tiers. Positioning snapshot names explicitly include the project so desktop and mobile captures cannot collide. The reviewed screenshots now follow the merged repository convention.
+Merged the newer `origin/main` history, retaining its CI workflow and platform-neutral snapshot convention. Preserved the private legacy Spanish wrappers and the sprint's three editorial tiers. Positioning snapshot names explicitly include the project so desktop and mobile captures cannot collide. The reviewed screenshots now follow the merged repository convention.
 
 Post-merge build, type-check, lint, experience/design-system/route/taxonomy guards, and export/canonical checks pass. The affected 138-test browser run had 110 passes, two intentional skips, and 26 failures during an overnight interruption and snapshot-name collision. After correcting the naming, all 26 failed checks pass on rerun; all 11 desktop/tablet positioning checks also pass with snapshot updates disabled. GitHub Linux CI remains the cross-platform check after pushing.

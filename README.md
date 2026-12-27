@@ -92,10 +92,8 @@ The project is configured for static export via `next.config.js`.
 Cloudflare Pages builds the static export from pushes to `main` through its
 GitHub integration. Its build command verifies the export, canonical URLs, and
 Pages asset limits before publishing `out/`. GitHub Actions runs independent
-type, lint, build, and browser checks. IONOS remains the domain registrar.
-
-Domain cutover and rollback are documented in
-[the migration runbook](docs/cloudflare-pages-migration.md).
+type, lint, build, and browser checks. Details and rollback:
+[DEPLOYMENT](DEPLOYMENT.md).
 
 ## Canonical architecture
 
