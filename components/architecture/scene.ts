@@ -158,11 +158,15 @@ function lineGeometry(position: number[]) {
 }
 
 export function createArchitectureScene(canvas: HTMLCanvasElement, onFirstFrame: () => void): ArchitectureScene {
-  const renderer = new WebGLRenderer({
-    canvas, antialias: true, alpha: true, powerPreference: 'low-power',
+  const attributes: WebGLContextAttributes = {
+    antialias: true, alpha: true, powerPreference: 'low-power',
     // Software rendering would burn the visitor's CPU. The drawing is the better experience there.
     failIfMajorPerformanceCaveat: true,
-  })
+  }
+  // Asked for here because Three.js reports a refusal as console errors. A refusal is expected and has a fallback.
+  const context = canvas.getContext('webgl2', attributes)
+  if (!context) throw new Error('WebGL is not available')
+  const renderer = new WebGLRenderer({ canvas, context, ...attributes })
   renderer.setClearColor(PALETTE.void, 0)
 
   const scene = new Scene()

@@ -130,8 +130,7 @@ test.describe('living architecture', () => {
     await page.addInitScript(() => {
       HTMLCanvasElement.prototype.getContext = (() => null) as typeof HTMLCanvasElement.prototype.getContext
     })
-    const failures: string[] = []
-    page.on('pageerror', (error) => failures.push(error.message))
+    const failures = collectErrors(page)
     await page.goto('/en/')
     await page.waitForTimeout(3000)
     await expect(stage(page)).toHaveAttribute('data-renderer', 'svg')
@@ -237,6 +236,11 @@ test.describe('details on the pages around it', () => {
       await expect(titles.first()).toBeVisible();
       for (const width of [320, 390, 834, 1100, 1440]) {
         await page.setViewportSize({ width, height: 900 });
+        // Sizes ease for 0.15s after a resize, so this measures the settled layout.
+        await page.evaluate(async () => {
+          await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+          await Promise.allSettled(document.getAnimations().map((animation) => animation.finished));
+        });
         const cut = await titles.evaluateAll((nodes) => nodes.filter((node) => {
           const range = document.createRange();
           range.selectNodeContents(node);

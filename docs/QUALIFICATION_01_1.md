@@ -41,6 +41,8 @@ One heading on the mobile creative case study moved by less than a pixel, with t
 
 112 Linux screenshots were captured from commit `f39fd9f` (run 52099461950) after three rounds of review. Six did not change, four are new (the CV).
 
+The first hosted run with these baselines passed but needed a retry for two tests. One was real: without WebGL, Three.js wrote console errors before the drawing took over. The scene now asks for the context itself. The other measured a page during a 0.15s resize transition and now waits for it.
+
 The first screen of paper pages also varies by one or two levels, from the paper texture.
 
 ## Dependencies
