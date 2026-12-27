@@ -37,6 +37,10 @@ No content change and no genuine regression in these 16. Other paper pages diffe
 
 The review of the dark pages did find three defects that no test caught. All are fixed: a service breadcrumb that stepped up and down on desktop (introduced in Sprint 01.1), long project names cut off in the case study index, and a stretched button on the apps index (both older). The first two now have tests.
 
+One heading on the mobile creative case study moved by less than a pixel, with the same text and line breaks.
+
+112 Linux screenshots were captured from commit `f39fd9f` (run 52099461950) after three rounds of review. Six did not change, four are new (the CV).
+
 The first screen of paper pages also varies by one or two levels, from the paper texture.
 
 ## Dependencies
