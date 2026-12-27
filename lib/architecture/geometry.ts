@@ -7,6 +7,9 @@
  * Axes: x to the lower right, z to the lower left, y up. Levels follow the
  * dependency order of the systems they stand for: infrastructure carries data,
  * data feeds agents and decisions, reliability is the frame around all of it.
+ *
+ * Each domain has its own form because each does something different. A form is
+ * made of parts, and every part is explained in data/living-architecture.ts.
  */
 export const DOMAIN_IDS = [
   'data',
@@ -20,11 +23,25 @@ export const DOMAIN_IDS = [
 export type DomainId = (typeof DOMAIN_IDS)[number]
 export type Vec3 = readonly [number, number, number]
 
-/** `raw` arrives from outside, `intelligence` is information in motion, `signal` has been checked or approved. */
-export type Tone = 'raw' | 'intelligence' | 'signal'
-export type BoxRole = 'core' | 'metal' | 'accent'
+/** The parts a visitor can inspect, in the order in which information meets them. */
+export const PARTS = {
+  data: ['sources', 'transformation', 'checks', 'storage'],
+  agents: ['coordinator', 'specialists', 'tools', 'boundary'],
+  infrastructure: ['hardware', 'inference', 'runtime'],
+  reliability: ['capture', 'trace', 'replay', 'evaluation'],
+  automation: ['trigger', 'steps', 'approval', 'action'],
+  decision: ['metrics', 'model', 'scenarios', 'choice'],
+} as const satisfies Record<DomainId, readonly string[]>
 
-export type Box = { at: Vec3; size: Vec3; role: BoxRole }
+export type PartId = (typeof PARTS)[DomainId][number]
+
+/** `raw` arrives from outside, `intelligence` is information in motion, `signal` has been checked or approved, `fault` was stopped. */
+export type Tone = 'raw' | 'intelligence' | 'signal' | 'fault'
+/** `accent` takes the tone of its structure. `signal` and `fault` keep their meaning everywhere. */
+export type Role = 'core' | 'metal' | 'accent' | 'signal' | 'fault'
+
+/** A prism standing on its base. Four sides make a box, 24 make a drum. */
+export type Solid = { at: Vec3; size: Vec3; role: Role; sides: number; part?: PartId }
 export type Line = readonly [Vec3, Vec3]
 
 export type Structure = {
@@ -32,119 +49,189 @@ export type Structure = {
   tone: Tone
   /** Vertical order used to open the structure around the selected domain. */
   level: number
-  plate: { at: Vec3; size: Vec3 } | null
-  boxes: readonly Box[]
+  plate: Solid | null
+  solids: readonly Solid[]
   lines: readonly Line[]
   /** Point on the structure that the callout refers to. */
   anchor: Vec3
+  /** Where the name of each part is attached. */
+  partAnchors: Partial<Record<PartId, Vec3>>
 }
 
-export type Relation = {
+export type Flow = {
   id: string
   from: DomainId
   to: DomainId
   tone: Tone
   /** Each point belongs to a structure, so a conduit stretches when levels open. */
   path: readonly { at: Vec3; on: DomainId }[]
-  /** Segment index at whose start a proposal waits for approval. */
-  gateAt?: number
+  /** From this point on the information has another state. `wait` holds it there, in seconds. */
+  turn?: { at: number; tone: Tone; wait?: number }
 }
 
-const Y = { infrastructure: 0, data: 2.9, automation: 5.3, agents: 5.8, decision: 8.7 } as const
+const Y = { infrastructure: 0, data: 3, automation: 5.6, agents: 6, decision: 9 } as const
+export const FRAME = { half: 5.3, bottom: -0.5, top: 10.8 } as const
 
-const box = (at: Vec3, size: Vec3, role: BoxRole = 'core'): Box => ({ at, size, role })
+type Options = { role?: Role; sides?: number; part?: PartId }
+/** Solids are described by the surface they stand on, not by their centre. */
+const standing = (x: number, z: number, floor: number, size: Vec3, { role = 'core', sides = 4, part }: Options = {}): Solid =>
+  ({ at: [x, floor + size[1] / 2, z], size, role, sides, part })
+const plate = (at: Vec3, size: Vec3, sides = 4): Solid => ({ at, size, role: 'core', sides })
 
-/** Boxes are described by the surface they stand on, not by their centre. */
-const standing = (x: number, z: number, floor: number, size: Vec3, role: BoxRole = 'core') =>
-  box([x, floor + size[1] / 2, z], size, role)
-
+/** Racks, one accelerator with cooling fins, and the runtime layers stacked behind them. */
 function infrastructure(): Structure {
   const top = Y.infrastructure + 0.18
-  const racks = [-3.3, -1.1, 1.1, 3.3].flatMap((x) =>
-    [-2.1, 2.1].map((z) => standing(x, z, top, [1, 1.05, 2.9], x === 1.1 && z === 2.1 ? 'accent' : 'core')),
-  )
-  const seams = [-3.3, -1.1, 1.1, 3.3].flatMap((x) =>
-    [0.28, 0.52, 0.76].map((h): Line => [[x - 0.38, top + h, 3.56], [x + 0.38, top + h, 3.56]]),
-  )
+  const racks = [-3.8, -2.3, -0.8, 0.7]
   return {
     id: 'infrastructure', tone: 'intelligence', level: 0,
-    plate: { at: [0, Y.infrastructure, 0], size: [9.6, 0.36, 9.6] },
-    boxes: racks, lines: seams, anchor: [4.8, Y.infrastructure, 1.4],
+    plate: plate([0, Y.infrastructure, 0], [9.6, 0.36, 9.6]),
+    solids: [
+      ...racks.map((x) => standing(x, 2.6, top, [1.15, 1.45, 2.6], { part: 'hardware', role: 'core' })),
+      standing(3, 2.6, top, [2.7, 0.26, 2.7], { part: 'inference', role: 'metal' }),
+      ...[-1.05, -0.7, -0.35, 0, 0.35, 0.7, 1.05].map((x) =>
+        standing(3 + x, 2.6, top + 0.26, [0.13, 0.82, 2.3], { part: 'inference', role: x === 0 ? 'accent' : 'core' })),
+      ...[[7.8, 3], [6, 2.3], [4.2, 1.6]].map(([w, d], tier) =>
+        standing(-0.4, -2.3, top + tier * 0.4, [w, 0.3, d], { part: 'runtime', role: tier === 2 ? 'accent' : 'core' })),
+    ],
+    lines: racks.flatMap((x) => [0.35, 0.65, 0.95, 1.2].map((h): Line => [[x - 0.42, top + h, 3.91], [x + 0.42, top + h, 3.91]])),
+    anchor: [4.8, Y.infrastructure, 1.4],
+    partAnchors: { hardware: [-3.8, 1.63, 2.6], inference: [3, 1.26, 2.6], runtime: [-0.4, 1.28, -2.3] },
   }
 }
 
+/** Unlike sources on the left, three transformations, a wall of checks, ordered storage on the right. */
 function data(): Structure {
   const top = Y.data + 0.1
-  // Uneven sources on the left, one validation wall, ordered tables on the right.
-  const sources: readonly [number, number][] = [[-3.1, 1.5], [-1.9, 0.9], [-0.7, 1.8], [0.5, 1.1], [1.7, 1.6], [2.9, 0.8]]
-  const inputs = sources.map(([z, length]) => standing(-3.9 + length / 2, z, top, [length, 0.16, 0.34], 'metal'))
-  const tables = [-2.5, 0, 2.5].flatMap((z) =>
-    [0, 1, 2].map((tier) => standing(2.1, z, top + tier * 0.27, [2.5, 0.19, 1.7], tier === 2 && z === 2.5 ? 'accent' : 'core')),
-  )
-  const feeds = sources.map(([z, length]): Line => [[-3.9 + length, top + 0.08, z], [-1.1, top + 0.08, z]])
-  const outs = [-2.5, 0, 2.5].map((z): Line => [[-0.7, top + 0.08, z], [0.85, top + 0.08, z]])
+  const sources: readonly [number, number, Vec3][] = [
+    [-2.9, 24, [0.8, 0.55, 0.8]], [-1.75, 4, [1.3, 0.3, 0.6]], [-0.6, 6, [0.8, 0.42, 0.8]],
+    [0.6, 4, [0.9, 0.62, 0.6]], [1.75, 24, [0.8, 0.36, 0.8]], [2.9, 4, [1.4, 0.24, 0.6]],
+  ]
+  const portals = [-3.7, -3, -2.3].flatMap((x) => [
+    standing(x, -3.4, top, [0.13, 1.05, 0.13], { part: 'transformation', role: 'metal' }),
+    standing(x, 3.4, top, [0.13, 1.05, 0.13], { part: 'transformation', role: 'metal' }),
+    standing(x, 0, top + 1.05, [0.13, 0.13, 6.93], { part: 'transformation', role: 'metal' }),
+  ])
+  const drums = [-2.4, 0, 2.4].flatMap((z) => [0, 1, 2].map((tier) =>
+    standing(2.4, z, top + tier * 0.36, [2, 0.28, 2], { part: 'storage', sides: 24, role: tier === 2 && z === 0 ? 'accent' : 'core' })))
   return {
     id: 'data', tone: 'intelligence', level: 1,
-    plate: { at: [0, Y.data, 0], size: [8, 0.2, 8] },
-    boxes: [...inputs, standing(-0.9, 0, top, [0.3, 0.78, 7], 'metal'), ...tables],
-    lines: [...feeds, ...outs], anchor: [-4, Y.data, 2.6],
+    plate: plate([-1.1, Y.data, 0], [10.6, 0.2, 7.8]),
+    solids: [
+      ...sources.map(([z, sides, size]) => standing(-5.4, z, top, size, { part: 'sources', role: 'metal', sides })),
+      ...portals,
+      ...[-3, -2, -1, 0, 1, 2, 3].map((i) => standing(-1.1, i * 0.98, top, [0.3, 0.85, 0.66], { part: 'checks', role: i === 0 ? 'signal' : 'core' })),
+      // What fails a check is held beside the line, not deleted.
+      standing(0.25, 3.35, top, [1.1, 0.1, 0.7], { part: 'checks', role: 'metal' }),
+      standing(0.25, 3.35, top + 0.1, [0.34, 0.24, 0.34], { part: 'checks', role: 'fault' }),
+    ].concat(drums),
+    lines: [
+      ...sources.map(([z, , size]): Line => [[-5.4 + size[0] / 2, top + 0.04, z], [-1.25, top + 0.04, z]]),
+      ...[-2.4, 0, 2.4].map((z): Line => [[-0.95, top + 0.04, z], [1.4, top + 0.04, z]]),
+    ],
+    anchor: [-6.4, Y.data, 1.6],
+    partAnchors: { sources: [-5.4, 3.65, -2.9], transformation: [-3, 4.3, -3.4], checks: [-1.1, 3.95, 2.94], storage: [2.4, 4.1, -2.4] },
   }
 }
 
+const AGENT_X = -2
+const around = (degrees: number, radius: number): readonly [number, number] => {
+  const angle = (degrees * Math.PI) / 180
+  const round = (value: number) => Math.round(value * 1000) / 1000
+  return [round(AGENT_X + Math.cos(angle) * radius), round(Math.sin(angle) * radius)]
+}
+const SPECIALISTS = [60, 120, 180, 240, 300] as const
+
+/** A coordinator in the middle, specialists around it, tools at the rim and a boundary that closes the plate. */
 function agents(): Structure {
   const top = Y.agents + 0.1
-  const workers: readonly [number, number][] = [[-3.1, -2.7], [-0.7, -2.7], [-3.1, 2.7], [-0.7, 2.7]]
+  const rim = Array.from({ length: 8 }, (_, index) => around(22.5 + index * 45, 2.95))
   return {
     id: 'agents', tone: 'intelligence', level: 2,
-    plate: { at: [-1.9, Y.agents, 0], size: [4.2, 0.2, 8] },
-    boxes: [
-      standing(-1.9, 0, top, [1.7, 0.2, 1.7], 'metal'),
-      standing(-1.9, 0, top + 0.2, [1.1, 1.1, 1.1], 'accent'),
-      ...workers.map(([x, z]) => standing(x, z, top, [0.78, 0.72, 0.78])),
+    plate: plate([AGENT_X, Y.agents, 0], [6, 0.2, 6], 8),
+    solids: [
+      standing(AGENT_X, 0, top, [1.7, 0.2, 1.7], { part: 'coordinator', role: 'metal', sides: 8 }),
+      standing(AGENT_X, 0, top + 0.2, [1.1, 1.1, 1.1], { part: 'coordinator', role: 'accent', sides: 8 }),
+      standing(AGENT_X, 0, top + 1.3, [0.62, 0.14, 0.62], { part: 'coordinator', role: 'metal', sides: 8 }),
+      ...SPECIALISTS.map((angle, index) => {
+        const [x, z] = around(angle, 1.7)
+        return standing(x, z, top, [0.8, [0.75, 0.5, 0.9, 0.6, 0.7][index], 0.8], { part: 'specialists', sides: 6 })
+      }),
+      ...SPECIALISTS.slice(0, 4).map((angle) => {
+        const [x, z] = around(angle, 2.5)
+        return standing(x, z, top, [0.32, 0.2, 0.32], { part: 'tools', role: 'metal' })
+      }),
     ],
-    lines: workers.flatMap(([x, z]): Line[] => [
-      [[-1.9, top + 0.02, Math.sign(z) * 0.85], [-1.9, top + 0.02, z]],
-      [[-1.9, top + 0.02, z], [x + Math.sign(-1.9 - x) * 0.39, top + 0.02, z]],
-    ]),
-    anchor: [-4, Y.agents, 1.6],
+    lines: [
+      ...SPECIALISTS.map((angle): Line => {
+        const [x0, z0] = around(angle, 0.86)
+        const [x1, z1] = around(angle, 2.4)
+        return [[x0, top + 0.03, z0], [x1, top + 0.03, z1]]
+      }),
+      ...rim.map(([x, z], index): Line => {
+        const [nextX, nextZ] = rim[(index + 1) % 8]
+        return [[x, top + 0.34, z], [nextX, top + 0.34, nextZ]]
+      }),
+      ...rim.map(([x, z]): Line => [[x, top, z], [x, top + 0.34, z]]),
+    ],
+    anchor: [-4.8, Y.agents, 1.1],
+    partAnchors: { coordinator: [AGENT_X, 7.54, 0], specialists: [-1.15, 6.85, 1.47], tools: [-3.25, 6.3, 2.17], boundary: [0.72, 6.44, -1.13] },
   }
 }
 
+/** A line that runs through the building and out of it, because it connects software on both sides. */
 function automation(): Structure {
-  const top = Y.automation + 0.1
-  const stations = [-3, -1, 1, 3]
+  const top = Y.automation + 0.12
   return {
     id: 'automation', tone: 'signal', level: 2,
-    plate: { at: [2.6, Y.automation, 0], size: [2.8, 0.2, 8] },
-    boxes: [
-      standing(2.25, 0, top, [0.1, 0.1, 7.6], 'metal'),
-      standing(2.95, 0, top, [0.1, 0.1, 7.6], 'metal'),
-      ...stations.map((z) => standing(2.6, z, top + 0.1, [1.15, 0.3, 0.95], z === 1 ? 'accent' : 'core')),
-      // The approval gate: agents propose on one side, workflows run on the other.
-      standing(0.62, -0.62, top, [0.14, 1.5, 0.14], 'accent'),
-      standing(0.62, 0.62, top, [0.14, 1.5, 0.14], 'accent'),
-      standing(0.62, 0, top + 1.5, [0.14, 0.14, 1.38], 'accent'),
+    plate: plate([3.1, Y.automation, 0], [2.6, 0.24, 11.6]),
+    solids: [
+      standing(2.72, 0, top, [0.09, 0.09, 11.2], { role: 'metal' }),
+      standing(3.48, 0, top, [0.09, 0.09, 11.2], { role: 'metal' }),
+      standing(3.1, -4.6, top + 0.09, [1.1, 0.42, 1.1], { part: 'trigger', role: 'metal', sides: 24 }),
+      standing(3.1, -3.1, top + 0.09, [1.25, 0.4, 0.95], { part: 'steps' }),
+      standing(3.1, -1.7, top + 0.09, [1.25, 0.62, 0.95], { part: 'steps' }),
+      // The approval gate: a proposal arrives on one side, an action leaves on the other.
+      standing(2.05, -0.62, top, [0.15, 1.6, 0.15], { part: 'approval', role: 'accent' }),
+      standing(2.05, 0.62, top, [0.15, 1.6, 0.15], { part: 'approval', role: 'accent' }),
+      standing(2.05, 0, top + 1.6, [0.15, 0.15, 1.39], { part: 'approval', role: 'accent' }),
+      standing(3.1, 0, top + 0.09, [1.25, 0.16, 1.1], { part: 'approval', role: 'metal' }),
+      standing(3.1, 1.9, top + 0.09, [1.25, 0.4, 0.95], { part: 'steps' }),
+      standing(3.1, 4.4, top + 0.09, [1.3, 0.62, 1.3], { part: 'action', role: 'accent', sides: 6 }),
     ],
-    lines: [], anchor: [4, Y.automation, -0.4],
+    lines: [], anchor: [4.4, Y.automation, -1.2],
+    partAnchors: { trigger: [3.1, 6.23, -4.6], steps: [3.1, 6.43, -1.7], approval: [2.05, 7.47, 0], action: [3.1, 6.43, 4.4] },
   }
 }
 
+const METRICS = [-1.8, -0.6, 0.6, 1.8] as const
+
+/** Metrics converge on a model, the model opens into scenarios, one of them becomes the choice. */
 function decision(): Structure {
   const top = Y.decision + 0.09
-  // Three options compared under the same conditions; one is chosen.
-  const options: readonly [number, readonly number[]][] = [[-1.5, [0.3, 0.55, 0.7]], [0, [0.45, 0.95, 1.5]], [1.5, [0.25, 0.4, 0.95]]]
+  const scenarios: readonly [number, readonly number[]][] = [[-1.75, [0.3, 0.45, 0.5]], [0, [0.45, 0.85, 1.25]], [1.75, [0.35, 0.3, 0.7]]]
   return {
     id: 'decision', tone: 'intelligence', level: 3,
-    plate: { at: [0, Y.decision, 0], size: [5.2, 0.18, 5.2] },
-    boxes: options.flatMap(([z, heights]) =>
-      heights.map((height, index) => standing(-1.4 + index * 1.4, z, top, [1, height, 0.82], z === 0 && index === 2 ? 'accent' : 'core')),
-    ),
-    lines: [], anchor: [2.6, Y.decision, -1.4],
+    plate: plate([0, Y.decision, 0], [6.2, 0.18, 5.2]),
+    solids: [
+      ...METRICS.map((z) => standing(-2.5, z, top, [0.56, 0.2, 0.56], { part: 'metrics', role: 'metal', sides: 24 })),
+      standing(-0.9, 0, top, [1.4, 0.44, 1.4], { part: 'model', sides: 6 }),
+      ...scenarios.flatMap(([z, heights]) => heights.map((height, index) =>
+        standing(0.55 + index * 0.36, z, top, [0.28, height, 0.95], { part: 'scenarios', role: z === 0 ? 'accent' : 'core' }))),
+      standing(2.55, 0, top, [0.3, 1.6, 1.9], { part: 'choice', role: 'metal' }),
+    ],
+    lines: [
+      ...METRICS.map((z): Line => [[-2.22, top + 0.03, z], [-1.45, top + 0.03, z * 0.22]]),
+      ...scenarios.map(([z]): Line => [[-0.4, top + 0.03, z * 0.25], [0.4, top + 0.03, z]]),
+      [[1.42, top + 0.03, 0], [2.4, top + 0.03, 0]],
+    ],
+    anchor: [3.1, Y.decision, -1.4],
+    partAnchors: { metrics: [-2.5, 9.29, -1.8], model: [-0.9, 9.53, 0], scenarios: [0.91, 9.6, -1.75], choice: [2.55, 10.69, 0] },
   }
 }
 
-export const FRAME = { half: 5.3, bottom: -0.5, top: 10.6 } as const
+const TRACE = { main: 9.5, fixed: 10.25, z: -FRAME.half } as const
 
+/** The frame observes every level. Along the top of its rear face runs one recorded execution, with the branch where it was corrected. */
 function reliability(): Structure {
   const { half, bottom, top } = FRAME
   const corners: readonly [number, number][] = [[-half, -half], [half, -half], [half, half], [-half, half]]
@@ -157,10 +244,10 @@ function reliability(): Structure {
   // Every level is observed: a probe runs from the frame to each plate.
   const probes: Line[] = [
     [[half, Y.infrastructure, 0], [4.8, Y.infrastructure, 0]],
-    [[0, Y.data, half], [0, Y.data, 4]],
-    [[-1.9, Y.agents, half], [-1.9, Y.agents, 4]],
-    [[half, Y.automation, 1], [4, Y.automation, 1]],
-    [[half, Y.decision, 0], [2.6, Y.decision, 0]],
+    [[0, Y.data, half], [0, Y.data, 3.9]],
+    [[AGENT_X, Y.agents, half], [AGENT_X, Y.agents, 3]],
+    [[half, Y.automation, 1.4], [4.4, Y.automation, 1.4]],
+    [[half, Y.decision, 0], [3.1, Y.decision, 0]],
   ]
   const rails: Line[] = [
     [[half, Y.infrastructure, -half], [half, Y.infrastructure, half]],
@@ -169,13 +256,23 @@ function reliability(): Structure {
     [[half, Y.automation, -half], [half, Y.automation, half]],
     [[half, Y.decision, -half], [half, Y.decision, half]],
   ]
+  const { main, fixed, z } = TRACE
+  const node = (x: number, y: number, part: PartId, role: Role, size = 0.3): Solid => ({ at: [x, y, z], size: [size, size, size], role, sides: 4, part })
   return {
     id: 'reliability', tone: 'signal', level: 1.5, plate: null,
-    boxes: [
-      ...corners.map(([x, z]) => box([x, (top + bottom) / 2, z], [0.12, top - bottom, 0.12], 'metal')),
-      ...probes.map(([[x, y, z]]) => box([x, y, z], [0.26, 0.26, 0.26], 'accent')),
+    solids: [
+      ...corners.map(([x, cornerZ]): Solid => ({ at: [x, (top + bottom) / 2, cornerZ], size: [0.13, top - bottom, 0.13], role: 'metal', sides: 4 })),
+      ...probes.map(([[x, y, probeZ]]): Solid => ({ at: [x, y, probeZ], size: [0.28, 0.28, 0.28], role: 'accent', sides: 4, part: 'capture' })),
+      node(-4.2, main, 'trace', 'metal'), node(-2.7, main, 'trace', 'metal'), node(-1.2, main, 'trace', 'metal'),
+      node(0.3, main, 'replay', 'accent', 0.38), node(2, main, 'replay', 'fault', 0.42),
+      node(2, fixed, 'replay', 'accent'), node(4, fixed, 'evaluation', 'signal', 0.56),
     ],
-    lines: [...rings, ...rails, ...probes], anchor: [-half, 0.6, half],
+    lines: [
+      ...rings, ...rails, ...probes,
+      [[-4.2, main, z], [2, main, z]], [[0.3, main, z], [0.3, fixed, z]], [[0.3, fixed, z], [4, fixed, z]],
+    ],
+    anchor: [-half, 0.6, half],
+    partAnchors: { capture: [0, Y.data, half], trace: [-2.7, main + 0.15, z], replay: [2, main - 0.2, z], evaluation: [4, fixed + 0.28, z] },
   }
 }
 
@@ -183,35 +280,64 @@ export const STRUCTURES: readonly Structure[] = [
   infrastructure(), data(), automation(), agents(), decision(), reliability(),
 ]
 
-export const RELATIONS: readonly Relation[] = [
+/** Dependencies between domains. Their meaning is written in `connections` in data/living-architecture.ts. */
+export const RELATIONS: readonly Flow[] = [
   { id: 'infrastructure-data', from: 'infrastructure', to: 'data', tone: 'intelligence', path: [
-    { at: [3.3, 1.2, 2.1], on: 'infrastructure' }, { at: [3.3, 2.8, 2.1], on: 'data' }] },
+    { at: [3.9, 0.2, 0.8], on: 'infrastructure' }, { at: [3.9, 2.9, 0.8], on: 'data' }] },
   { id: 'infrastructure-agents', from: 'infrastructure', to: 'agents', tone: 'intelligence', path: [
-    { at: [-4.5, 0.2, 0.6], on: 'infrastructure' }, { at: [-4.5, 5.8, 0.6], on: 'agents' }, { at: [-4, 5.8, 0.6], on: 'agents' }] },
+    { at: [-4.6, 0.2, 0.9], on: 'infrastructure' }, { at: [-4.6, 5.9, 0.9], on: 'agents' }] },
   { id: 'data-agents', from: 'data', to: 'agents', tone: 'intelligence', path: [
-    { at: [-0.2, 3.1, 2.5], on: 'data' }, { at: [-0.2, 5.7, 2.5], on: 'agents' }] },
+    { at: [0.3, 3.1, 1.2], on: 'data' }, { at: [0.3, 5.9, 1.2], on: 'agents' }] },
   { id: 'data-decision', from: 'data', to: 'decision', tone: 'intelligence', path: [
-    { at: [0.6, 3.1, -2.4], on: 'data' }, { at: [0.6, 8.6, -2.4], on: 'decision' }] },
-  { id: 'agents-automation', from: 'agents', to: 'automation', tone: 'signal', gateAt: 1, path: [
-    { at: [-1.3, 6.3, 0], on: 'agents' }, { at: [0.62, 6.3, 0], on: 'agents' }, { at: [2.6, 6.3, 0], on: 'automation' }, { at: [2.6, 5.5, 0], on: 'automation' }] },
+    { at: [1.25, 3.1, -2.3], on: 'data' }, { at: [1.25, 8.9, -2.3], on: 'decision' }] },
+  { id: 'agents-automation', from: 'agents', to: 'automation', tone: 'intelligence', turn: { at: 1, tone: 'signal', wait: 1.1 }, path: [
+    { at: [-1.4, 6.75, 0], on: 'agents' }, { at: [2.05, 6.75, 0], on: 'automation' }, { at: [3.1, 6.75, 0], on: 'automation' }, { at: [3.1, 6, 0], on: 'automation' }] },
   { id: 'agents-decision', from: 'agents', to: 'decision', tone: 'intelligence', path: [
-    { at: [-1.9, 7.2, 0], on: 'agents' }, { at: [-1.9, 8.6, 0], on: 'decision' }] },
+    { at: [AGENT_X, 7.6, 0], on: 'agents' }, { at: [AGENT_X, 8.9, 0], on: 'decision' }] },
   { id: 'automation-data', from: 'automation', to: 'data', tone: 'signal', path: [
-    { at: [4, 5.3, 2.8], on: 'automation' }, { at: [4.6, 5.3, 2.8], on: 'automation' }, { at: [4.6, 2.9, 2.8], on: 'data' }, { at: [4, 2.9, 2.8], on: 'data' }] },
+    { at: [4.4, 5.6, 3], on: 'automation' }, { at: [4.9, 5.6, 3], on: 'automation' }, { at: [4.9, 3, 3], on: 'data' }, { at: [4.2, 3, 3], on: 'data' }] },
 ]
 
-/** What crosses the boundary: raw information arrives from the business, an approved decision goes back to it. */
-const EXCHANGES: readonly Relation[] = [
+/** What crosses the boundary: raw information arrives from the business, decisions and approved actions go back to it. */
+export const EXCHANGES: readonly Flow[] = [
   { id: 'intake-front', from: 'data', to: 'data', tone: 'raw', path: [
-    { at: [-7.6, 3.08, 2.9], on: 'data' }, { at: [-3.9, 3.08, 2.9], on: 'data' }] },
+    { at: [-9.2, 3.25, 1.75], on: 'data' }, { at: [-5.8, 3.25, 1.75], on: 'data' }] },
   { id: 'intake-back', from: 'data', to: 'data', tone: 'raw', path: [
-    { at: [-9, 3.08, 0.5], on: 'data' }, { at: [-3.9, 3.08, 0.5], on: 'data' }] },
+    { at: [-10.2, 3.25, -0.6], on: 'data' }, { at: [-5.8, 3.25, -0.6], on: 'data' }] },
   { id: 'outcome', from: 'decision', to: 'decision', tone: 'signal', path: [
-    { at: [1.9, 8.85, 0], on: 'decision' }, { at: [8.6, 8.85, 0], on: 'decision' }] },
+    { at: [2.7, 9.5, 0], on: 'decision' }, { at: [8.8, 9.5, 0], on: 'decision' }] },
+  { id: 'action-out', from: 'automation', to: 'automation', tone: 'signal', path: [
+    { at: [3.1, 6, 5], on: 'automation' }, { at: [3.1, 6, 8.6], on: 'automation' }] },
 ]
 
-/** Everything that carries packets. Only RELATIONS connects one domain to another. */
-export const CONDUITS: readonly Relation[] = [...RELATIONS, ...EXCHANGES]
+/** Conduits between domains and across the boundary. */
+export const CONDUITS: readonly Flow[] = [...RELATIONS, ...EXCHANGES]
+
+const inside = (id: string, on: DomainId, tone: Tone, points: readonly Vec3[], turn?: Flow['turn']): Flow =>
+  ({ id, from: on, to: on, tone, turn, path: points.map((at) => ({ at, on })) })
+const topOf = { data: Y.data + 0.22, agents: Y.agents + 0.22, infrastructure: 0.3, decision: Y.decision + 0.2, automation: Y.automation + 0.34 }
+
+/** What happens inside a domain. Drawn only by the WebGL scene: the SVG shows the same routes as lines. */
+export const INNER_FLOWS: readonly Flow[] = [
+  // Raw records become usable at the wall of checks.
+  ...[-2.9, 0.6].map((z, index) => inside(`data-line-${index}`, 'data', 'raw',
+    [[-4.9, topOf.data, z], [-1.1, topOf.data, z], [1.4, topOf.data, z < 0 ? -2.4 : 0]], { at: 1, tone: 'intelligence', wait: 0.3 })),
+  // One of them fails and is held.
+  inside('data-held', 'data', 'raw', [[-4.7, topOf.data, 2.9], [-1.1, topOf.data, 2.9], [0.25, topOf.data, 3.35]], { at: 1, tone: 'fault', wait: 0.3 }),
+  ...SPECIALISTS.slice(0, 4).map((angle, index) => {
+    const [x0, z0] = around(angle, 0.7)
+    const [x1, z1] = around(angle, 2.4)
+    // The request goes out, the result comes back.
+    return inside(`agents-call-${index}`, 'agents', 'intelligence', [[x0, topOf.agents, z0], [x1, topOf.agents, z1], [x0, topOf.agents, z0]], { at: 1, tone: 'raw', wait: 0.4 })
+  }),
+  inside('infrastructure-request', 'infrastructure', 'raw', [[-3.8, topOf.infrastructure, 4.4], [3, topOf.infrastructure, 4.4], [3, topOf.infrastructure, 4]], { at: 2, tone: 'intelligence' }),
+  inside('infrastructure-runtime', 'infrastructure', 'intelligence', [[3, topOf.infrastructure, 1.1], [3, topOf.infrastructure, 0.2], [-0.4, topOf.infrastructure, 0.2], [-0.4, topOf.infrastructure, -0.8]]),
+  inside('automation-run', 'automation', 'intelligence', [[3.1, topOf.automation, -4], [3.1, topOf.automation, 0], [3.1, topOf.automation, 3.7]], { at: 1, tone: 'signal', wait: 1.1 }),
+  ...METRICS.map((z, index) => inside(`decision-metric-${index}`, 'decision', 'intelligence', [[-2.22, topOf.decision, z], [-1.45, topOf.decision, z * 0.22]])),
+  inside('decision-choice', 'decision', 'intelligence', [[-0.2, topOf.decision, 0], [0.4, topOf.decision, 0], [1.42, topOf.decision, 0], [2.4, topOf.decision, 0]], { at: 2, tone: 'signal' }),
+  inside('trace-failed', 'reliability', 'intelligence', [[-4.2, TRACE.main, TRACE.z], [0.3, TRACE.main, TRACE.z], [2, TRACE.main, TRACE.z]], { at: 1, tone: 'fault' }),
+  inside('trace-fixed', 'reliability', 'intelligence', [[-4.2, TRACE.main, TRACE.z], [0.3, TRACE.main, TRACE.z], [0.3, TRACE.fixed, TRACE.z], [4, TRACE.fixed, TRACE.z]], { at: 1, tone: 'signal' }),
+]
 
 /** Reliability is connected to every other domain through the frame. */
 export function relatedDomains(id: DomainId): readonly DomainId[] {
@@ -219,12 +345,14 @@ export function relatedDomains(id: DomainId): readonly DomainId[] {
   return ['reliability', ...RELATIONS.flatMap(({ from, to }) => (from === id ? [to] : to === id ? [from] : []))]
 }
 
+const radians = (degrees: number) => (degrees * Math.PI) / 180
+
 export const VIEW = {
-  yaw: (43 * Math.PI) / 180,
-  pitch: (25 * Math.PI) / 180,
-  target: [0, 4.75, 0] as Vec3,
+  yaw: radians(43),
+  pitch: radians(25),
+  target: [0, 5, 0] as Vec3,
   /** Side of the square viewport in world units. */
-  size: 20,
+  size: 18.4,
 } as const
 
 export function viewBasis(yaw: number = VIEW.yaw, pitch: number = VIEW.pitch) {
@@ -248,26 +376,62 @@ export function project(point: Vec3): readonly [number, number] {
 
 export const depthOf = (point: Vec3) => dot(point, basis.toward)
 
-/** How far each level moves when `focus` is open, in world units. */
-export function liftFor(structure: Structure, focus: DomainId | null): number {
-  if (!focus || focus === 'reliability' || structure.id === 'reliability') return 0
-  const level = STRUCTURES.find((item) => item.id === focus)?.level ?? 0
-  if (structure.level === level) return structure.id === focus ? 0.12 : 0
-  return structure.level > level ? 0.75 : level === 0 ? 0 : -0.45
+/** Outline of a prism seen from above. `size` is measured between opposite faces. */
+export function footprint({ size, sides }: Pick<Solid, 'size' | 'sides'>): readonly (readonly [number, number])[] {
+  const radius = 0.5 / Math.cos(Math.PI / sides)
+  return Array.from({ length: sides }, (_, index) => {
+    const angle = ((index + 0.5) * 2 * Math.PI) / sides
+    return [Math.sin(angle) * radius * size[0], Math.cos(angle) * radius * size[2]] as const
+  })
 }
 
-const FRAMING_ZOOM = 1.36
+export const getStructure = (id: DomainId) => STRUCTURES.find((structure) => structure.id === id)!
 
 /**
- * The part of the square view that a chosen domain fills. Both renderers are
- * orthographic, so the same pan and zoom keeps the drawing and the scene aligned.
- * Reliability is the whole frame and keeps the whole view.
+ * Moving in on a domain opens the building: what is above rises out of the way.
+ * Only the scene lifts levels, because conduits cannot stretch in the drawing.
  */
-export function framingFor(focus: DomainId | null, opened: boolean) {
+export function liftFor(structure: Structure, framed: DomainId | null): number {
+  if (!framed || framed === 'reliability' || structure.id === 'reliability') return 0
+  const { level } = getStructure(framed)
+  if (structure.level === level) return 0
+  return structure.level > level ? 3.4 : -0.7
+}
+
+export type Pose = { yaw: number; pitch: number; zoom: number; target: Vec3 }
+
+/**
+ * Where the camera stands for each domain. Angles stay within 25 degrees of the
+ * overview, so left stays left and a visitor never loses the building.
+ */
+const POSES: Record<DomainId, Pose> = {
+  infrastructure: { yaw: radians(33), pitch: radians(33), zoom: 1.55, target: [0, 0.6, 0.2] },
+  data: { yaw: radians(27), pitch: radians(35), zoom: 1.42, target: [-1.2, 3.4, 0] },
+  agents: { yaw: radians(48), pitch: radians(38), zoom: 2.35, target: [-1.7, 6.5, 0] },
+  automation: { yaw: radians(66), pitch: radians(31), zoom: 1.6, target: [2.9, 6.1, 0] },
+  decision: { yaw: radians(31), pitch: radians(32), zoom: 2.35, target: [0.1, 9.5, 0] },
+  reliability: { yaw: radians(20), pitch: radians(19), zoom: 1.12, target: [0, 5.6, 0] },
+}
+
+export const OVERVIEW_POSE: Pose = { yaw: VIEW.yaw, pitch: VIEW.pitch, zoom: 1, target: VIEW.target }
+
+/** An inspected part pulls the view towards it without leaving the domain. */
+export function poseFor(framed: DomainId | null, part: PartId | null): Pose {
+  if (!framed) return OVERVIEW_POSE
+  const pose = POSES[framed]
+  const anchor = part && getStructure(framed).partAnchors[part]
+  if (!anchor) return pose
+  const pull = framed === 'reliability' ? 0.35 : 0.5
+  const target = pose.target.map((value, axis) => value + (anchor[axis] - value) * pull) as unknown as Vec3
+  return { ...pose, zoom: pose.zoom * 1.18, target }
+}
+
+/** The same choice for the drawing, which can pan and zoom but not turn. */
+export function framingFor(framed: DomainId | null) {
   const middle = VIEW.size / 2
-  const structure = STRUCTURES.find((item) => item.id === focus)
+  const structure = framed ? getStructure(framed) : null
   if (!structure?.plate) return { zoom: 1, x: middle, y: middle }
   const [x, y, z] = structure.plate.at
-  const [px, py] = project([x, y + (opened ? liftFor(structure, focus) : 0) + 0.5, z])
-  return { zoom: FRAMING_ZOOM, x: middle + (px - middle) * 0.8, y: middle + (py - middle) * 0.8 }
+  const [px, py] = project([x, y + 0.5, z])
+  return { zoom: 1.42, x: middle + (px - middle) * 0.85, y: middle + (py - middle) * 0.85 }
 }

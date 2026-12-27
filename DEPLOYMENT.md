@@ -1,46 +1,34 @@
 # Deployment
 
-This portfolio deploys only after the `CI` workflow succeeds for a push to `main`.
+Cloudflare Pages is the only deployment target. IONOS is to keep the registration of `raulmermans.com` and nothing else.
 
-The GitHub Actions workflow builds the static Next.js export and uploads the
-generated `out/` directory to the configured IONOS destination via SFTP.
+**Checked on 27 December 2026: the domain has not been switched yet.** Its nameservers and web address still belong to IONOS, so visitors to `raulmermans.com` get the last version uploaded there. Releases from `main` reach only the Cloudflare address, `raul-portfolio.pages.dev`.
 
-Deployment credentials are stored in GitHub Secrets and are not committed to
-the repository.
+## How it works
 
-## Overview
-
-- Build command: `npm run build`
+- Cloudflare Pages is connected to this repository and publishes every push to `main`.
+- Build command: `npm run build && npm run verify:export && npm run verify:canonical && npm run verify:cloudflare-pages`
 - Output directory: `out/`
-- Hosting target: IONOS static hosting
-- Deploy transport: SFTP from GitHub Actions
-- Workflow: `.github/workflows/deploy.yml`
+- Node version: 22
+- Caching and `noindex` on `pages.dev` addresses: `public/_headers`
+- Redirects from the old `/es` addresses: `public/_redirects`
 
-The deployment workflow is triggered by that successful CI run and checks out
-the exact verified commit SHA. Pull requests never receive deployment secrets.
+GitHub Actions only checks the code. It never deploys and needs no deployment secrets. `main` accepts a pull request only when both CI jobs have passed on it.
 
-## Required GitHub Secrets
+A commit message that starts with `[CF-Pages-Skip]` creates no Cloudflare preview. Never use it on a merge into `main`, because the site would not be published.
 
-Configure these in GitHub under **Settings > Secrets and variables > Actions**:
+## Switching the domain to Cloudflare
 
-- `SFTP_HOST`
-- `SFTP_USER`
-- `SFTP_PASSWORD`
-- `SFTP_PORT`
-- `SFTP_REMOTE_PATH`
+These steps happen in the Cloudflare and IONOS accounts, not in this repository.
 
-## Static Export Notes
+1. In Cloudflare, open the zone `raulmermans.com`. Compare it with the IONOS record list and keep the mail records (MX, SPF, DKIM, autodiscover) if any address on the domain is in use.
+2. Remove the imported web records (A and AAAA for the domain and for `www`) that point to IONOS. Add `www.raulmermans.com` and `raulmermans.com` as custom domains of the Pages project `raul-portfolio`.
+3. Redirect `raulmermans.com` to `https://www.raulmermans.com`, keeping path and query, with status 301.
+4. At IONOS, check that DNSSEC is off, then change only the nameservers to the pair that Cloudflare shows for the zone.
+5. Check both addresses, HTTPS, the redirects and mail. The change can take a day or two to reach everyone.
+6. Only then end the IONOS web hosting. The domain was an item inside the hosting contract, so first have IONOS confirm that it can stay without it. Also delete the old upload secrets in the GitHub repository settings.
 
-The site is configured with `output: 'export'` in `next.config.js`.
-
-Because this is a static export, server runtime features such as Next.js API
-routes and middleware are not part of the deployed IONOS build. The contact
-flow currently uses a static-safe `mailto:` fallback instead of a server-side
-contact endpoint.
-
-## Local Preflight
-
-Run these before pushing deployment changes:
+## Before merging
 
 ```bash
 npm ci
@@ -49,32 +37,13 @@ npm run type-check
 npm run build
 npm run verify:export
 npm run verify:canonical
+npm run verify:cloudflare-pages
 ```
 
-After `npm run build`, confirm that `out/` exists.
+The site is a static export, so there are no API routes or middleware. Contact uses `mailto:` links.
 
-## Deployment
+## If a release is faulty
 
-Push to `main`:
+Return to the last good version with the [Cloudflare Pages rollback](https://developers.cloudflare.com/pages/configuration/rollbacks/), then correct `main`.
 
-```bash
-git push origin main
-```
-
-GitHub Actions will run quality and browser checks first, then build the static
-export, verify `out/`, upload it, and confirm the deployed fingerprint.
-
-Local/private deployment helper scripts are intentionally ignored.
-
-Do not include real server paths, local machine paths, usernames, passwords,
-host values, or SFTP destinations.
-
-## Troubleshooting
-
-If deployment fails:
-
-- Check that all required SFTP secrets exist in GitHub Actions.
-- Confirm the IONOS SFTP host, username, password, and port are current.
-- Confirm `npm run build` creates `out/` locally.
-- Check whether IONOS blocks SFTP connections from GitHub Actions runner IPs.
-- Review the failed GitHub Actions step logs for the exact command or upload error.
+Never commit credentials, account identifiers or private machine paths.

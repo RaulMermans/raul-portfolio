@@ -27,7 +27,11 @@ Academic work and plans are named as such in text. A stage changes only with evi
 
 Open with the visitor's situation, then the response, then the service page. Accepted fields: AI systems and applications, data and business intelligence, workflow automation and integrations, custom internal software, AI reliability and governance, technical collaboration. No client claims, prices or outcomes that did not happen.
 
-`ENGAGEMENTS` in `data/living-architecture.ts` already links each situation to domains and a service. The Business Mission Explorer should extend that data, not start a second model.
+`ENGAGEMENTS` in `data/living-architecture.ts` already links each situation to domains and a service. The problem explorer on the home page reads it: goal, situation, response, the domains it takes in order, and the systems that show the approach. Those systems show how a problem is approached. Never word them as work done for a client.
+
+## Demonstrations
+
+Say what is synthetic before the visitor starts. Say "recorded", "rule" or "calculated" for what the page does, and keep "model" and "agent run" for real ones. Name what went wrong in business terms first ("€30 had already been refunded"), then the technical cause.
 
 ## Languages
 

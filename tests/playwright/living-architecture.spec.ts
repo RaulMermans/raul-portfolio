@@ -21,7 +21,7 @@ const collectErrors = (page: Page) => {
 }
 
 const locales = [
-  { path: '/', cv: '/cv/', role: 'ingeniero de IA aplicada', menu: 'Menú' },
+  { path: '/', cv: '/cv/', role: 'Ingeniero de IA aplicada', menu: 'Menú' },
   { path: '/en/', cv: '/en/cv/', role: 'Applied AI Engineer', menu: 'Menu' },
 ]
 
@@ -47,6 +47,7 @@ test.describe('living architecture', () => {
     await expect(domain(page, 'agents')).toHaveAttribute('open', '')
     await expect(domain(page, 'data')).not.toHaveAttribute('open', '')
     await expect(stage(page)).toHaveAttribute('data-focus', 'agents')
+    await expect(stage(page)).toHaveAttribute('data-framed', 'agents')
   })
 
   test('the ledger works with the keyboard alone', async ({ page }) => {
@@ -72,6 +73,7 @@ test.describe('living architecture', () => {
   test('selecting a level in the drawing opens its domain', async ({ page }) => {
     test.skip((page.viewportSize()?.width ?? 0) < 1000, 'Callouts for every level need the wide layout')
     await page.goto('/en/')
+    await page.waitForLoadState('networkidle')
     await stage(page).getByText('Decision Intelligence').hover()
     await expect(stage(page)).toHaveAttribute('data-focus', 'decision')
     await stage(page).getByText('Decision Intelligence').click()
@@ -109,8 +111,74 @@ test.describe('living architecture', () => {
     await expect(stage(page)).not.toHaveAttribute('data-framed')
     await stage(page).getByText('Agentic AI').click()
     await expect(stage(page)).toHaveAttribute('data-framed', 'agents')
+    await expect(domain(page, 'agents')).toBeInViewport()
     await domain(page, 'reliability').locator('summary').click()
-    await expect(stage(page)).not.toHaveAttribute('data-framed')
+    await expect(stage(page)).toHaveAttribute('data-framed', 'reliability')
+  })
+
+  test('Escape and the position bar lead back to the whole, one step at a time', async ({ page }) => {
+    await page.goto('/en/', { waitUntil: 'networkidle' })
+    await page.goto('/en/#part-data-checks')
+    await expect(stage(page)).toHaveAttribute('data-part', 'checks')
+    const position = page.getByRole('navigation', { name: 'Position in the structure' })
+    await expect(position).toContainText('Data Engineering')
+    await page.locator('#part-data-checks').focus()
+    await page.keyboard.press('Escape')
+    await expect(stage(page)).not.toHaveAttribute('data-part')
+    await expect(stage(page)).toHaveAttribute('data-framed', 'data')
+    // On a phone the structure is out of sight here, so the key takes the last step as well.
+    if ((page.viewportSize()?.width ?? 0) < 1000) await page.keyboard.press('Escape')
+    else await position.getByRole('button', { name: 'Whole system' }).click()
+    await expect(stage(page)).toHaveAttribute('data-focus', 'overview')
+  })
+
+  test('back and forward move through the states', async ({ page }) => {
+    await page.goto('/en/', { waitUntil: 'networkidle' })
+    await domain(page, 'agents').locator('summary').click()
+    await expect(page).toHaveURL(/#domain-agents$/)
+    await domain(page, 'agents').locator('a[href="#part-agents-tools"]').click()
+    await expect(stage(page)).toHaveAttribute('data-part', 'tools')
+    await page.goBack()
+    await expect(stage(page)).not.toHaveAttribute('data-part')
+    await expect(domain(page, 'agents')).toHaveAttribute('open', '')
+    await page.goForward()
+    await expect(stage(page)).toHaveAttribute('data-part', 'tools')
+  })
+
+  for (const { path } of locales) {
+    test(`${path} turns a business problem into a route and its systems`, async ({ page }) => {
+      await page.goto(path, { waitUntil: 'networkidle' })
+      await expect(page.locator('details[id^="mission-"]')).toHaveCount(6)
+      const mission = page.locator('#mission-trust')
+      await mission.locator('summary').click()
+      await expect(mission).toHaveAttribute('open', '')
+      await expect(stage(page)).toHaveAttribute('data-focus', 'trust')
+      await expect(stage(page)).not.toHaveAttribute('data-framed')
+      expect(await mission.locator('ol a[href^="#domain-"]').count()).toBeGreaterThan(1)
+      expect(await mission.locator('a[href^="https://github.com"], a[href*="/case-studies/"]').count()).toBeGreaterThan(0)
+      await expect(mission.locator('a[href="#contact"]')).toBeVisible()
+    })
+  }
+
+  test('a system shows its path, its evidence and its limit', async ({ page }) => {
+    await page.goto('/en/#system-reeprov')
+    await expect(stage(page)).toHaveAttribute('data-focus', 'reeprov')
+    const card = page.getByRole('complementary', { name: 'Reeprov' })
+    await expect(card).toContainText('Evidence')
+    await expect(card).toContainText('Limit')
+    await expect(card.getByText('Public beta')).toBeVisible()
+    await card.getByRole('button', { name: 'Close' }).click()
+    await expect(card).toHaveCount(0)
+  })
+
+  test('a tap on the structure explores it in place', async ({ page, isMobile }) => {
+    test.skip(!isMobile, 'Wide screens open the panel next to the structure')
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await page.goto('/en/', { waitUntil: 'networkidle' })
+    await stage(page).scrollIntoViewIfNeeded()
+    await stage(page).locator('[data-domain="infrastructure"] polygon').last().click({ force: true })
+    await expect(stage(page)).toHaveAttribute('data-framed', 'infrastructure')
+    await expect(stage(page).getByRole('complementary')).toContainText('AI Infrastructure')
   })
 
   test('the drawing covers a lost WebGL context and the scene returns after it', async ({ page }) => {
@@ -218,7 +286,7 @@ test.describe('navigation and CV', () => {
     await expect(page.locator('#cv-experience')).toBeVisible()
   })
 
-  for (const path of ['/', '/en/', '/cv/', '/en/cv/']) {
+  for (const path of ['/', '/en/', '/cv/', '/en/cv/', '/en/#system-reeprov', '/#mission-numbers', '/en/#part-agents-tools']) {
     test(`${path} has no detectable accessibility violations`, async ({ page }) => {
       await page.goto(path)
       await page.waitForTimeout(600)

@@ -2,6 +2,9 @@ import { expect, test, type Page } from '@playwright/test'
 
 const FIXED_DATE_ISO = '2026-03-16T10:00:00.000Z'
 
+/** Chromium leaves everything below this line of a full-page capture blank. Long pages get a second capture. */
+const CAPTURE_LIMIT = 16_384
+
 async function prepare(page: Page, path: string) {
   await page.addInitScript((date) => {
     const nativeNow = Date.now
@@ -136,13 +139,19 @@ test.describe('Portfolio visual regression', () => {
       if (name.startsWith('photography') || path.includes('/case-studies/')) test.setTimeout(90_000)
       await prepare(page, path)
       const viewport = testInfo.project.name.includes('mobile') ? '390' : '1440'
-      await expect(page).toHaveScreenshot(`${name}-${viewport}.png`, {
+      const options = {
         animations: 'disabled',
         fullPage: !/\/photography\/[^/]+\/$/.test(path),
         caret: 'hide',
         timeout: 20_000,
         maxDiffPixelRatio: 0.01,
-      })
+      } as const
+      const height = await page.evaluate(() => document.documentElement.scrollHeight)
+      await expect(page).toHaveScreenshot(`${name}-${viewport}.png`, options)
+      if (options.fullPage && height > CAPTURE_LIMIT) {
+        await page.evaluate((offset) => { document.body.style.marginTop = `${-offset}px` }, CAPTURE_LIMIT - 200)
+        await expect(page).toHaveScreenshot(`${name}-${viewport}-end.png`, options)
+      }
     })
   }
 })

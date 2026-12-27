@@ -1,17 +1,17 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import {
-  ENGAGEMENTS,
   FLAGSHIPS,
   STAGES,
   SUPPORTING_SYSTEMS,
   type System,
+  domainsOf,
   getDomain,
   getSystem,
   getSystemHref,
 } from '@/data/living-architecture'
 import { GITHUB_URL, LINKEDIN_URL, PUBLIC_CONTACT_EMAIL, PUBLIC_CONTACT_MAILTO } from '@/lib/contact'
-import { type Locale, localizePath, switchLocalePath } from '@/lib/i18n'
+import { type Locale, localizePath } from '@/lib/i18n'
 import styles from './HomeSections.module.css'
 
 type SectionProps = { locale: Locale }
@@ -22,14 +22,14 @@ const workCopy = {
     intro: 'Each one is shown at its real stage, with what has been tested and what has not.',
     problem: 'Problem', approach: 'System', evidence: 'Evidence', limit: 'Limit',
     repository: 'View repository', caseStudy: 'Read case study', newTab: 'opens GitHub',
-    more: 'More systems', archive: 'All case studies', technical: 'Technical portfolio', domains: 'Disciplines',
+    path: 'See it in the architecture', more: 'More systems', archive: 'All case studies', technical: 'Technical portfolio', domains: 'Disciplines',
   },
   es: {
     title: 'Sistemas que se pueden examinar',
     intro: 'Cada uno aparece en su estado real, con lo que se ha probado y lo que no.',
     problem: 'Problema', approach: 'Sistema', evidence: 'Evidencia', limit: 'Límite',
     repository: 'Ver repositorio', caseStudy: 'Leer caso de estudio', newTab: 'abre GitHub',
-    more: 'Más sistemas', archive: 'Todos los casos de estudio', technical: 'Portfolio técnico', domains: 'Disciplinas',
+    path: 'Verlo en la arquitectura', more: 'Más sistemas', archive: 'Todos los casos de estudio', technical: 'Portfolio técnico', domains: 'Disciplinas',
   },
 } as const
 
@@ -46,7 +46,7 @@ function SystemLink({ system, locale, className, children }: { system: System; l
 function Domains({ system, locale }: { system: System; locale: Locale }) {
   return (
     <ul className={styles.domains} aria-label={workCopy[locale].domains}>
-      {system.domains.map((id) => <li key={id}>{getDomain(id).name[locale]}</li>)}
+      {domainsOf(system).map((id) => <li key={id}>{getDomain(id).name[locale]}</li>)}
     </ul>
   )
 }
@@ -69,15 +69,18 @@ export function SelectedWork({ locale }: SectionProps) {
       {FLAGSHIPS.map((flagship) => {
         const system = getSystem(flagship.system)
         return (
-          <article key={system.id} className={styles.flagship} aria-labelledby={`${system.id}-title`} data-flagship={system.id}>
+          <article key={system.id} id={`system-${system.id}`} className={styles.flagship} aria-labelledby={`${system.id}-title`} data-flagship={system.id}>
             <div className={styles.flagshipIntro}>
               {stageLabel(system, locale)}
               <h3 id={`${system.id}-title`}>{system.name}</h3>
               <p>{system.summary[locale]}</p>
               <Domains system={system} locale={locale} />
-              <SystemLink system={system} locale={locale} className="ui-button">
-                {system.caseStudy ? c.caseStudy : c.repository}
-              </SystemLink>
+              <div className={styles.actions}>
+                <SystemLink system={system} locale={locale} className="ui-button">
+                  {system.caseStudy ? c.caseStudy : c.repository}
+                </SystemLink>
+                <a className={styles.textLink} href={`#system-${system.id}`}>{c.path}</a>
+              </div>
             </div>
             <figure className={styles.evidence}>
               <Image src={flagship.image.src} alt={flagship.image.alt[locale]} width={flagship.image.width} height={flagship.image.height} sizes="(max-width: 999px) 100vw, 58vw" loading="lazy" />
@@ -96,7 +99,7 @@ export function SelectedWork({ locale }: SectionProps) {
         {SUPPORTING_SYSTEMS.map((id) => {
           const system = getSystem(id)
           return (
-            <li key={id}>
+            <li key={id} id={`system-${id}`}>
               <SystemLink system={system} locale={locale} className={styles.indexName}>{system.name}</SystemLink>
               <p>{system.summary[locale]}</p>
               <Domains system={system} locale={locale} />
@@ -109,34 +112,6 @@ export function SelectedWork({ locale }: SectionProps) {
         <Link className="ui-button" href={localizePath('/case-studies', locale)}>{c.archive}</Link>
         <Link className="ui-button" href={localizePath('/technical', locale)}>{c.technical}</Link>
       </div>
-    </section>
-  )
-}
-
-const engagementCopy = {
-  en: { title: 'Where this helps a business', intro: 'I work independently, on defined projects or alongside a team. Conversations usually start with a situation like one of these.' },
-  es: { title: 'Dónde ayuda a un negocio', intro: 'Trabajo de forma independiente, en proyectos definidos o junto a un equipo. La conversación suele empezar con una situación como estas.' },
-} as const
-
-export function EngagementsSection({ locale }: SectionProps) {
-  const c = engagementCopy[locale]
-  return (
-    <section id="services" className={styles.section} aria-labelledby="services-title">
-      <header className={styles.heading}>
-        <h2 id="services-title">{c.title}</h2>
-        <p>{c.intro}</p>
-      </header>
-      <ul className={styles.engagements}>
-        {ENGAGEMENTS.map((item) => (
-          <li key={item.id}>
-            <h3>{item.situation[locale]}</h3>
-            <div>
-              <p>{item.response[locale]}</p>
-              <Link className={styles.textLink} href={switchLocalePath(`/en${item.service.href}`, locale)}>{item.service.label[locale]}</Link>
-            </div>
-          </li>
-        ))}
-      </ul>
     </section>
   )
 }

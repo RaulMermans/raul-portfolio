@@ -565,7 +565,8 @@ html.homepage .footer {
 
   /* Disable hover transforms on touch-only devices */
   @media (hover: none) {
-    *:hover {
+    /* Not inside the architecture theme: there, transforms place things and do not decorate them. */
+    *:where(:not([data-theme='architecture'] *)):hover {
       transform: none !important;
     }
   }

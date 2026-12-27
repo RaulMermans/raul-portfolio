@@ -101,7 +101,7 @@ npm run build
 
 This portfolio deploys from pushes to `main`.
 
-Cloudflare Pages builds the static Next.js export from `main`. The build verifies export output, canonical URLs, and Pages asset limits. IONOS is retained for domain registration only after DNS cutover; see [the migration runbook](../docs/cloudflare-pages-migration.md).
+Cloudflare Pages builds the static Next.js export from `main`. The build verifies export output, canonical URLs, and Pages asset limits. Details: [DEPLOYMENT](../DEPLOYMENT.md).
 
 ## Environment Variables
 

@@ -23,7 +23,7 @@ const commercialContent: CommercialCaseStudyContent = {
     { label: 'Type', value: 'Personal brand and portfolio system' },
     { label: 'Use case', value: 'Positioning, case-study architecture, proof navigation, technical transparency' },
     { label: 'Role', value: 'Brand system design, information architecture, frontend implementation, content strategy' },
-    { label: 'Stack', value: 'Next.js, TypeScript, static export, GitHub Actions, IONOS hosting' },
+    { label: 'Stack', value: 'Next.js, TypeScript, static export, GitHub Actions, Cloudflare Pages' },
     { label: 'Status', value: 'Live site and public GitHub available' },
   ],
   links: [
@@ -54,7 +54,7 @@ const commercialContentEs: CommercialCaseStudyContent = {
     { label: 'Tipo', value: 'Sistema de marca personal y portafolio' },
     { label: 'Uso', value: 'Posicionamiento, arquitectura de casos, navegación de prueba y transparencia técnica' },
     { label: 'Rol', value: 'Diseño de sistema de marca, arquitectura de información, implementación frontend y estrategia de contenido' },
-    { label: 'Stack', value: 'Next.js, TypeScript, export estático, GitHub Actions y hosting en IONOS' },
+    { label: 'Stack', value: 'Next.js, TypeScript, export estático, GitHub Actions y Cloudflare Pages' },
     { label: 'Estado', value: 'Sitio en vivo y GitHub público disponible' },
   ],
   links: [
@@ -165,8 +165,8 @@ const content = {
     technicalSystemH3: 'Technical system',
     technicalSystem: [
       'Next.js and TypeScript foundation.',
-      'Static export for IONOS hosting.',
-      'GitHub Actions deployment by SFTP.',
+      'Static export, published by Cloudflare Pages.',
+      'GitHub Actions checks before every release.',
       'Public GitHub repository for technical transparency.',
       'Public-readiness discipline around secrets, docs, and deployment files.',
     ],
@@ -267,8 +267,8 @@ const content = {
     technicalSystemH3: 'Sistema técnico',
     technicalSystem: [
       'Base en Next.js y TypeScript.',
-      'Export estático para hosting en IONOS.',
-      'Despliegue por SFTP mediante GitHub Actions.',
+      'Export estático publicado con Cloudflare Pages.',
+      'Comprobaciones en GitHub Actions antes de cada publicación.',
       'Repositorio público en GitHub como transparencia técnica.',
       'Disciplina de preparación pública alrededor de secretos, docs y despliegue.',
     ],

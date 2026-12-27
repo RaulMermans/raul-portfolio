@@ -10,10 +10,11 @@
 ## What the site must do
 
 1. State who Raúl is and what he does before any scrolling or interaction.
-2. Show how six disciplines depend on each other through one structure.
+2. Show how six disciplines depend on each other through one structure that can be entered, turned and read.
 3. Lead to systems, repositories and case studies as evidence.
 4. Keep the CV and contact one step away on every page.
 5. Give a business visitor a recognisable starting point.
+6. Let a visitor test the method: follow a record or an agent run, make it fail and see why the correction holds.
 
 ## What it must not become
 
