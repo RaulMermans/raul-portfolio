@@ -101,6 +101,31 @@ test.describe('living architecture', () => {
     await expect(page.getByRole('button', { name: 'Resume motion' })).toBeVisible()
   })
 
+  test('choosing a domain moves the view in, hovering does not', async ({ page }) => {
+    test.skip((page.viewportSize()?.width ?? 0) < 1000, 'On narrow screens the panel has its own framed drawing')
+    await page.goto('/en/', { waitUntil: 'networkidle' })
+    await stage(page).getByText('Agentic AI').hover()
+    await expect(stage(page)).toHaveAttribute('data-focus', 'agents')
+    await expect(stage(page)).not.toHaveAttribute('data-framed')
+    await stage(page).getByText('Agentic AI').click()
+    await expect(stage(page)).toHaveAttribute('data-framed', 'agents')
+    await domain(page, 'reliability').locator('summary').click()
+    await expect(stage(page)).not.toHaveAttribute('data-framed')
+  })
+
+  test('the drawing covers a lost WebGL context and the scene returns after it', async ({ page }) => {
+    await allowSoftwareWebGL(page)
+    await page.goto('/en/')
+    await stage(page).scrollIntoViewIfNeeded()
+    await expect(stage(page)).toHaveAttribute('data-renderer', 'webgl', { timeout: 15_000 })
+    const lose = await stage(page).locator('canvas').evaluateHandle((canvas: HTMLCanvasElement) =>
+      canvas.getContext('webgl2')!.getExtension('WEBGL_lose_context')!)
+    await lose.evaluate((extension) => extension.loseContext())
+    await expect(stage(page)).toHaveAttribute('data-renderer', 'svg')
+    await lose.evaluate((extension) => extension.restoreContext())
+    await expect(stage(page)).toHaveAttribute('data-renderer', 'webgl', { timeout: 15_000 })
+  })
+
   test('the drawing remains when WebGL is missing', async ({ page }) => {
     await page.addInitScript(() => {
       HTMLCanvasElement.prototype.getContext = (() => null) as typeof HTMLCanvasElement.prototype.getContext

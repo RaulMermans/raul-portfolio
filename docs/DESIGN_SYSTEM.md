@@ -15,6 +15,21 @@ The paper theme is the archive. Its pages keep their art direction until they ar
 
 Some migrated pages still name paper primitives such as `--ink` and `--cream` directly. They carry `data-paper-tokens="remapped"`, which maps those names to the dark palette. Do not use it on new pages; remove it once a page uses semantic tokens.
 
+### Migration plan
+
+Older pages in the architecture theme also carry `data-type="migrating"`. It applies the type rules below (sentence case, one family, no tracked labels) to markup written for the paper theme.
+
+| Order | Pages | State | What is left |
+| --- | --- | --- | --- |
+| 1 | Home, header, footer, CV | Native | Nothing |
+| 2 | Technical, about, apps index, case-study index | Theme and type aligned | Remove numbering and eyebrows, centred titles, card tracks |
+| 3 | Service pages | Theme and type aligned | Rewrite structure around problem, response, evidence |
+| 4 | AI, software and data case studies, app details | Paper | Move to the theme one family at a time, keeping evidence and screenshots |
+| 5 | Creative, photography, visuals, creative case studies | Paper, by design | Stay editorial under the shared header and footer |
+| 6 | Legal | Paper | Move with step 4 |
+
+Until step 4 is done, opening a technical case study from the dark index changes to a light page. That is the most visible remaining break.
+
 ## Architecture palette
 
 | Token | Value | Role |

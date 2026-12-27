@@ -181,6 +181,15 @@
   --cream-darker: var(--steel);
 }
 
+/*
+ * Older pages in this theme keep their markup but follow its type rules: sentence
+ * case, one family and no tracked labels. Remove the attribute from a page once
+ * its own styles comply. See the migration plan in docs/DESIGN_SYSTEM.md.
+ */
+main[data-type='migrating'] { --font-code: var(--font-ui); }
+main[data-type='migrating'] *:not(code, kbd, pre) { text-transform: none !important; }
+main[data-type='migrating'] :is(p, span, a, button, small, dt, dd, li, time):not(h1 *, h2 *) { letter-spacing: normal !important; }
+
 /* Overscroll and page transitions keep the canvas colour of the route. */
 html:has(main[data-theme='architecture']),
 body:has(main[data-theme='architecture']) {
@@ -200,7 +209,7 @@ main[data-theme='architecture'] h2 {
   line-height: 1.02 !important;
 }
 
-main[data-theme='architecture'] :is(h3, h4, .case-study-project-tile__title) {
+main[data-theme='architecture'] :is(h3, h4, .case-study-project-tile__title, .case-studies-index__category-title) {
   font-weight: 500 !important;
 }
 

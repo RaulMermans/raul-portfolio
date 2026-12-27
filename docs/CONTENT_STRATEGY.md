@@ -36,3 +36,11 @@ Spanish is the default, English lives under `/en`. Every string is a `{ en, es }
 ## CV
 
 `data/cv.ts` feeds the page and its printed version. It contains only facts already public on this site or in public repositories. Employers and dates are omitted until Raúl supplies them.
+
+The English and Spanish PDFs supplied by Raúl are the authoritative source. To add or update them:
+
+1. Save them as `public/cv/raul-mermans-cv-en.pdf` and `public/cv/raul-mermans-cv-es.pdf`. Both or neither.
+2. Bring `data/cv.ts` in line with them in both languages: titles, dates, education, certifications, skills, links. Check for private details (home address, phone number) before a PDF becomes public.
+3. Compare page and PDF side by side, then run `npm run verify:cv -- --record`.
+
+The download button appears once both files are recorded. From then on, `npm run verify:cv` fails in CI when the page data or a PDF changes without a new review.

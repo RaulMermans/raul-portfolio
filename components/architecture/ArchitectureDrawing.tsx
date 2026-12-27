@@ -4,10 +4,11 @@ import {
   type DomainId,
   type Structure,
   type Vec3,
-  RELATIONS,
+  CONDUITS,
   STRUCTURES,
   VIEW,
   depthOf,
+  framingFor,
   liftFor,
   project,
   relatedDomains,
@@ -16,6 +17,8 @@ import styles from './Architecture.module.css'
 
 type DrawingProps = {
   focus: DomainId | null
+  /** The domain that the view moves in on. Hovering highlights without moving the view. */
+  framed?: DomainId | null
   /** Levels open only when the WebGL scene is visible, because conduits cannot stretch here. */
   opened: boolean
   className?: string
@@ -55,7 +58,9 @@ export const liftStyle = (structure: Structure, focus: DomainId | null, opened: 
   return lift ? { transform: `translateY(${(-lift / VIEW.size) * 100}%)` } : undefined
 }
 
-export default function ArchitectureDrawing({ focus, opened, className = styles.drawing, onHover, onSelect }: DrawingProps) {
+export default function ArchitectureDrawing({ focus, framed = null, opened, className = styles.drawing, onHover, onSelect }: DrawingProps) {
+  const framing = framingFor(framed, opened)
+  const shift = (value: number) => `${VIEW.size / 2 - framing.zoom * value}px`
   const related = focus ? relatedDomains(focus) : []
   const stateOf = (id: DomainId) => (!focus ? 'idle' : id === focus ? 'focus' : related.includes(id) ? 'related' : 'dim')
   const frame = STRUCTURES.find((structure) => structure.id === 'reliability')!
@@ -80,6 +85,7 @@ export default function ArchitectureDrawing({ focus, opened, className = styles.
       focusable="false"
       onPointerLeave={() => onHover?.(null)}
     >
+      <g className={styles.view} style={framing.zoom === 1 ? undefined : { transform: `translate(${shift(framing.x)}, ${shift(framing.y)}) scale(${framing.zoom})` }}>
       {frameHalf(true)}
       {levels.map((structure) => (
         <Fragment key={structure.id}>
@@ -98,7 +104,7 @@ export default function ArchitectureDrawing({ focus, opened, className = styles.
               <Solid key={item.at.join()} box={item} className={styles[item.role]} />
             ))}
           </g>
-          {RELATIONS.filter((relation) => relation.from === structure.id).map((relation) => (
+          {CONDUITS.filter((relation) => relation.from === structure.id).map((relation) => (
             <polyline
               key={relation.id}
               className={styles.conduit}
@@ -110,6 +116,7 @@ export default function ArchitectureDrawing({ focus, opened, className = styles.
         </Fragment>
       ))}
       {frameHalf(false)}
+      </g>
     </svg>
   )
 }

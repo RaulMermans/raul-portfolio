@@ -84,7 +84,7 @@ export default function CaseStudiesPage() {
     <>
       <Header locale={locale} />
       <main
-        data-theme="architecture"
+        data-theme="architecture" data-type="migrating"
         data-paper-tokens="remapped"
         id="main-content"
         role="main"

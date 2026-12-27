@@ -190,7 +190,7 @@ export default function ServiceLandingPage({ service }: ServiceLandingPageProps)
   return (
     <>
       <Header locale={service.locale} />
-      <main id="main-content" className={styles.page} data-theme="architecture" data-paper-tokens="remapped">
+      <main id="main-content" className={styles.page} data-theme="architecture" data-type="migrating" data-paper-tokens="remapped">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}

@@ -41,7 +41,7 @@ export function AppsPageView({ locale = 'en' }: AppsPageProps) {
   return (
     <>
       <Header locale={locale} />
-      <main className={styles.page} data-theme="architecture">
+      <main className={styles.page} data-theme="architecture" data-type="migrating">
         <section className={`ui-page-intro ${styles.indexIntro}`} aria-labelledby="apps-title">
           <div className={`ui-page-intro__container ${styles.indexIntroContent}`}>
             <div className="ui-page-intro__content">

@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import Footer from '@/components/Footer'
 import Header from '@/components/Header'
+import documents from '@/data/cv-documents.json'
 import { cv, cvSystems, cvTechnology } from '@/data/cv'
 import { DOMAINS, STAGES, getSystem, getSystemHref } from '@/data/living-architecture'
 import { GITHUB_URL, LINKEDIN_URL, PUBLIC_CONTACT_EMAIL, PUBLIC_CONTACT_MAILTO } from '@/lib/contact'
@@ -19,6 +20,8 @@ function Section({ id, title, note, children }: { id: string; title: string; not
 
 export default function CvPage({ locale }: { locale: Locale }) {
   const c = cv[locale]
+  // Null until the official PDFs are supplied. scripts/verify-cv.mjs records them.
+  const document = documents[locale] as { href: string } | null
   return (
     <>
       <Header locale={locale} />
@@ -32,7 +35,10 @@ export default function CvPage({ locale }: { locale: Locale }) {
             <li><a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer">linkedin.com/in/raulmermans</a></li>
             <li><a href={GITHUB_URL} target="_blank" rel="noopener noreferrer">github.com/RaulMermans</a></li>
           </ul>
-          <div className={styles.print}><PrintButton>{c.print}</PrintButton></div>
+          <div className={styles.print}>
+            {document && <a className="ui-button ui-button--primary" href={document.href} download>{c.download}</a>}
+            <PrintButton primary={!document}>{c.print}</PrintButton>
+          </div>
         </header>
 
         <Section id="cv-profile" title={c.profileTitle}><p className={styles.lead}>{c.profile}</p></Section>

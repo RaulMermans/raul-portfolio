@@ -20,8 +20,8 @@ export const DOMAIN_IDS = [
 export type DomainId = (typeof DOMAIN_IDS)[number]
 export type Vec3 = readonly [number, number, number]
 
-/** `signal` marks what has been checked or approved; `intelligence` is information in motion. */
-export type Tone = 'intelligence' | 'signal'
+/** `raw` arrives from outside, `intelligence` is information in motion, `signal` has been checked or approved. */
+export type Tone = 'raw' | 'intelligence' | 'signal'
 export type BoxRole = 'core' | 'metal' | 'accent'
 
 export type Box = { at: Vec3; size: Vec3; role: BoxRole }
@@ -200,6 +200,19 @@ export const RELATIONS: readonly Relation[] = [
     { at: [4, 5.3, 2.8], on: 'automation' }, { at: [4.6, 5.3, 2.8], on: 'automation' }, { at: [4.6, 2.9, 2.8], on: 'data' }, { at: [4, 2.9, 2.8], on: 'data' }] },
 ]
 
+/** What crosses the boundary: raw information arrives from the business, an approved decision goes back to it. */
+const EXCHANGES: readonly Relation[] = [
+  { id: 'intake-front', from: 'data', to: 'data', tone: 'raw', path: [
+    { at: [-7.6, 3.08, 2.9], on: 'data' }, { at: [-3.9, 3.08, 2.9], on: 'data' }] },
+  { id: 'intake-back', from: 'data', to: 'data', tone: 'raw', path: [
+    { at: [-9, 3.08, 0.5], on: 'data' }, { at: [-3.9, 3.08, 0.5], on: 'data' }] },
+  { id: 'outcome', from: 'decision', to: 'decision', tone: 'signal', path: [
+    { at: [1.9, 8.85, 0], on: 'decision' }, { at: [8.6, 8.85, 0], on: 'decision' }] },
+]
+
+/** Everything that carries packets. Only RELATIONS connects one domain to another. */
+export const CONDUITS: readonly Relation[] = [...RELATIONS, ...EXCHANGES]
+
 /** Reliability is connected to every other domain through the frame. */
 export function relatedDomains(id: DomainId): readonly DomainId[] {
   if (id === 'reliability') return DOMAIN_IDS.filter((other) => other !== id)
@@ -241,4 +254,20 @@ export function liftFor(structure: Structure, focus: DomainId | null): number {
   const level = STRUCTURES.find((item) => item.id === focus)?.level ?? 0
   if (structure.level === level) return structure.id === focus ? 0.12 : 0
   return structure.level > level ? 0.75 : level === 0 ? 0 : -0.45
+}
+
+const FRAMING_ZOOM = 1.36
+
+/**
+ * The part of the square view that a chosen domain fills. Both renderers are
+ * orthographic, so the same pan and zoom keeps the drawing and the scene aligned.
+ * Reliability is the whole frame and keeps the whole view.
+ */
+export function framingFor(focus: DomainId | null, opened: boolean) {
+  const middle = VIEW.size / 2
+  const structure = STRUCTURES.find((item) => item.id === focus)
+  if (!structure?.plate) return { zoom: 1, x: middle, y: middle }
+  const [x, y, z] = structure.plate.at
+  const [px, py] = project([x, y + (opened ? liftFor(structure, focus) : 0) + 0.5, z])
+  return { zoom: FRAMING_ZOOM, x: middle + (px - middle) * 0.8, y: middle + (py - middle) * 0.8 }
 }

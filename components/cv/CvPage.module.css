@@ -25,7 +25,7 @@
 
 .contact { grid-column: 2; margin: 0; padding: 0; color: var(--text-secondary); font-size: var(--text-base); line-height: 1.5; list-style: none; }
 .contact a { display: inline-flex; align-items: center; min-height: 2.25rem; }
-.print { grid-column: 2; }
+.print { display: flex; flex-wrap: wrap; gap: var(--space-3); grid-column: 2; }
 
 .page a { color: var(--text-primary); text-decoration: underline; text-decoration-color: #5B6878; text-underline-offset: 0.25em; }
 .page a:hover { color: var(--accent); }

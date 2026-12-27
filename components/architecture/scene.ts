@@ -22,9 +22,10 @@ import {
   type Relation,
   type Structure,
   type Tone,
-  RELATIONS,
+  CONDUITS,
   STRUCTURES,
   VIEW,
+  framingFor,
   liftFor,
   relatedDomains,
   viewBasis,
@@ -38,7 +39,7 @@ import {
  * that stops when the stage is off screen, hidden or paused.
  */
 export type ArchitectureScene = {
-  setFocus: (id: DomainId | null) => void
+  setFocus: (id: DomainId | null, framed: DomainId | null) => void
   setPointer: (x: number, y: number) => void
   setRunning: (running: boolean) => void
   resize: () => void
@@ -49,7 +50,8 @@ const PALETTE = {
   void: 0x090b0e, graphite: 0x171d25, core: 0x3a4655, metal: 0x9aa5b3,
   titanium: 0xe1e5ea, intelligence: 0x779ccb, signal: 0x75b5a1,
 }
-const toneColor = (tone: Tone) => new Color(tone === 'signal' ? PALETTE.signal : PALETTE.intelligence)
+const TONES = { raw: PALETTE.metal, intelligence: PALETTE.intelligence, signal: PALETTE.signal }
+const toneColor = (tone: Tone) => new Color(TONES[tone])
 
 const MAX_PIXEL_RATIO = 2
 const FRAME_INTERVAL = 1000 / 40
@@ -59,8 +61,9 @@ const GATE_WAIT = 1.1
 
 const boxShader = {
   vertexShader: /* glsl */ `
-    varying vec3 vNormalW; varying vec3 vWorld; varying vec3 vTint;
+    varying vec3 vNormalW; varying vec3 vWorld; varying vec3 vTint; varying float vRise;
     void main() {
+      vRise = position.y + 0.5;
       vec4 p = vec4(position, 1.0);
       vTint = vec3(1.0);
       #ifdef USE_INSTANCING
@@ -77,11 +80,13 @@ const boxShader = {
   // Architectural light: one key from above, a cooler fill on the left faces.
   fragmentShader: /* glsl */ `
     uniform float uPresence; uniform float uLit; uniform vec3 uTone;
-    varying vec3 vNormalW; varying vec3 vWorld; varying vec3 vTint;
+    varying vec3 vNormalW; varying vec3 vWorld; varying vec3 vTint; varying float vRise;
     void main() {
       vec3 n = abs(vNormalW);
       float light = n.y * 1.0 + n.x * 0.34 + n.z * 0.58;
       light *= 0.9 + 0.1 * sin(vWorld.x * 0.35 - vWorld.z * 0.35);
+      // Walls darken towards the plate they stand on, so blocks read as resting and not floating.
+      light *= mix(mix(0.52, 1.0, smoothstep(0.0, 0.75, vRise)), 1.0, n.y);
       vec3 color = vTint * light;
       color = mix(color, color + uTone * 0.22 * n.y, uLit);
       gl_FragColor = vec4(color, uPresence);
@@ -164,9 +169,16 @@ export function createArchitectureScene(canvas: HTMLCanvasElement, onFirstFrame:
   const half = VIEW.size / 2
   const camera = new OrthographicCamera(-half, half, half, -half, 0.1, 80)
   const target = new Vector3(...VIEW.target)
+  const framing = framingFor(null, true)
+  const centre = new Vector3()
   const placeCamera = (yaw: number, pitch: number) => {
-    camera.position.set(...viewBasis(yaw, pitch).toward).multiplyScalar(40).add(target)
-    camera.lookAt(target)
+    const { right, up, toward } = viewBasis(yaw, pitch)
+    centre.copy(target)
+      .addScaledVector(camera.position.set(...right), framing.x - half)
+      .addScaledVector(camera.position.set(...up), half - framing.y)
+    camera.position.set(...toward).multiplyScalar(40).add(centre)
+    camera.lookAt(centre)
+    if (camera.zoom !== framing.zoom) { camera.zoom = framing.zoom; camera.updateProjectionMatrix() }
   }
   placeCamera(VIEW.yaw, VIEW.pitch)
 
@@ -235,7 +247,7 @@ export function createArchitectureScene(canvas: HTMLCanvasElement, onFirstFrame:
   const partOf = new Map(parts.map((part) => [part.structure.id, part]))
 
   type Conduit = { relation: Relation; line: LineSegments<BufferGeometry, LineBasicMaterial>; nodes: Vector3[]; strength: number }
-  const conduits: Conduit[] = RELATIONS.map((relation) => {
+  const conduits: Conduit[] = CONDUITS.map((relation) => {
     const material = new LineBasicMaterial({ color: toneColor(relation.tone), transparent: true, opacity: 0.6, depthWrite: false })
     const line = new LineSegments(lineGeometry(new Array((relation.path.length - 1) * 6).fill(0)), material)
     line.frustumCulled = false
@@ -260,7 +272,7 @@ export function createArchitectureScene(canvas: HTMLCanvasElement, onFirstFrame:
     ...boxShader, transparent: true,
     uniforms: { uPresence: { value: 1 }, uLit: { value: 1 }, uTone: { value: new Color(PALETTE.titanium) } },
   })
-  const packets = new InstancedMesh(unitBox, packetMaterial, RELATIONS.length * PACKETS_PER_RELATION)
+  const packets = new InstancedMesh(unitBox, packetMaterial, CONDUITS.length * PACKETS_PER_RELATION)
   packets.frustumCulled = false
   packets.renderOrder = 71
   scene.add(packets)
@@ -269,6 +281,7 @@ export function createArchitectureScene(canvas: HTMLCanvasElement, onFirstFrame:
   const packetColor = new Color()
   const intelligence = toneColor('intelligence')
   const signal = toneColor('signal')
+  const raw = toneColor('raw')
 
   const movePackets = (time: number) => {
     let index = 0
@@ -289,8 +302,8 @@ export function createArchitectureScene(canvas: HTMLCanvasElement, onFirstFrame:
         const [a, b] = [nodes[segment], nodes[segment + 1]]
         packetAt.lerpVectors(a, b, lengths[segment] ? rest / lengths[segment] : 0)
         const fade = Math.min(1, travelled * 3, (length - travelled) * 3) * strength
-        const long = 0.34 * fade
-        const thin = 0.1 * fade
+        const long = 0.42 * fade
+        const thin = 0.13 * fade
         packetScale.set(a.x === b.x ? thin : long, a.y === b.y ? thin : long, a.z === b.z ? thin : long)
         packets.setMatrixAt(index, matrix.compose(packetAt, quaternion, packetScale))
         packets.setColorAt(index, packetColor.copy(wait ? (travelled > gate ? signal : intelligence) : toneOf(relation)))
@@ -299,9 +312,10 @@ export function createArchitectureScene(canvas: HTMLCanvasElement, onFirstFrame:
     packets.instanceMatrix.needsUpdate = true
     if (packets.instanceColor) packets.instanceColor.needsUpdate = true
   }
-  const toneOf = (relation: Relation) => (relation.tone === 'signal' ? signal : intelligence)
+  const toneOf = (relation: Relation) => (relation.tone === 'signal' ? signal : relation.tone === 'raw' ? raw : intelligence)
 
   let focus: DomainId | null = null
+  let framed: DomainId | null = null
   let running = false
   let frame = 0
   let last = 0
@@ -334,6 +348,10 @@ export function createArchitectureScene(canvas: HTMLCanvasElement, onFirstFrame:
       conduit.strength = damp(conduit.strength, active ? 1 : 0.12, 6, dt)
       conduit.line.material.opacity = 0.7 * conduit.strength
     }
+    const goal = framingFor(framed, true)
+    framing.zoom = damp(framing.zoom, goal.zoom, 4, dt)
+    framing.x = damp(framing.x, goal.x, 4, dt)
+    framing.y = damp(framing.y, goal.y, 4, dt)
     pointer.easedX = damp(pointer.easedX, pointer.x, 3, dt)
     pointer.easedY = damp(pointer.easedY, pointer.y, 3, dt)
     sharedPointer.value[0] = pointer.easedX
@@ -382,8 +400,9 @@ export function createArchitectureScene(canvas: HTMLCanvasElement, onFirstFrame:
   resize()
 
   return {
-    setFocus(id) {
+    setFocus(id, view) {
       focus = id
+      framed = view
       // A paused scene still answers: it jumps to the new state in one frame.
       if (!running) { update(10); renderer.render(scene, camera) }
     },

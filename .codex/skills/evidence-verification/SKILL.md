@@ -13,4 +13,6 @@ description: Check and record claims about Raúl Mermans projects, stages, resul
 4. Put the limit next to the result, on the page as well.
 5. Update the register, `data/living-architecture.ts` and any case study together, in both languages.
 
-Never publish: invented adoption, clients, testimonials, benchmarks or deployments; employer names or internal systems; hosts, credentials or private data in screenshots; a stage higher than the evidence. If a fact is missing, leave it out and report it.
+CV facts come from the PDFs Raúl supplies. Follow the CV steps in `docs/CONTENT_STRATEGY.md` and run `npm run verify:cv`.
+
+Never publish: invented adoption, clients, testimonials, benchmarks or deployments; employer names (except in the CV, when Raúl's own CV states them) or internal systems; hosts, credentials or private data in screenshots; a stage higher than the evidence. If a fact is missing, leave it out and report it.

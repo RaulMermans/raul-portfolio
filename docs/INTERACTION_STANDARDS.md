@@ -4,7 +4,7 @@
 
 1. Content is readable before any script runs. No intro, tour, forced scroll or scroll hijacking.
 2. Motion explains: a level opens to show what it holds, a packet moves along a real dependency, a proposal waits at the gate. If it explains nothing, remove it.
-3. Hover previews, click or Enter commits. Everything available by pointer is available by keyboard and touch.
+3. Hover previews, click or Enter commits. Only a committed choice moves the view; hovering never does. Everything available by pointer is available by keyboard and touch.
 4. Moving content can be paused with a visible control.
 5. The model is illustrative and says so. Never show invented live metrics.
 
@@ -14,7 +14,8 @@
 | --- | --- |
 | No JavaScript | Server-rendered SVG, native `<details>` |
 | Reduced motion or Save-Data | SVG, scene never downloaded |
-| No WebGL, software renderer, context lost | SVG |
+| No WebGL or software renderer | SVG |
+| WebGL context lost | SVG at once, the scene again when the browser restores the context |
 | Slow device | Pixel ratio falls to 1, then motion stops on a still frame |
 | Otherwise | Three.js scene after the page is idle |
 

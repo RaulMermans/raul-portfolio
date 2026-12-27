@@ -49,6 +49,8 @@ export default function ArchitectureExperience({ locale }: { locale: Locale }) {
   const [reading, setReading] = useState(false)
   const narrow = useSyncExternalStore(subscribeNarrow, () => window.matchMedia(NARROW).matches, () => false)
   const focus = hover ?? (reading ? open : null)
+  // Only a deliberate choice moves the view. On narrow screens the panel has its own drawing.
+  const framed = reading && !narrow ? open : null
 
   const reveal = useCallback((id: DomainId) => {
     setOpen(id)
@@ -93,7 +95,7 @@ export default function ArchitectureExperience({ locale }: { locale: Locale }) {
       </section>
 
       <div className={styles.stageColumn}>
-        <ArchitectureStage locale={locale} focus={focus} onHover={setHover} onSelect={reveal} />
+        <ArchitectureStage locale={locale} focus={focus} framed={framed} onHover={setHover} onSelect={reveal} />
       </div>
 
       <section id="architecture" ref={ledger} className={styles.ledger} aria-labelledby="architecture-title">
@@ -121,7 +123,7 @@ export default function ArchitectureExperience({ locale }: { locale: Locale }) {
                 <p>{domain.summary[locale]}</p>
               </summary>
               <div className={styles.panel}>
-                {narrow && open === domain.id && <ArchitectureDrawing focus={domain.id} opened={false} className={styles.panelDrawing} />}
+                {narrow && open === domain.id && <ArchitectureDrawing focus={domain.id} framed={domain.id} opened={false} className={styles.panelDrawing} />}
                 <h4>{c.method}</h4>
                 <p>{domain.method[locale]}</p>
                 <h4>{c.value}</h4>

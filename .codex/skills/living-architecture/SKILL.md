@@ -14,7 +14,8 @@ Read `docs/EXPERIENCE_ARCHITECTURE.md` (what the structure means) and `docs/INTE
 3. The SVG is server-rendered and complete. WebGL is an upgrade that may never arrive.
 4. Position, colour and motion have meanings. State the meaning of anything you add. If there is none, do not add it.
 5. No invented telemetry. The model is illustrative and labelled as such.
-6. `three` stays behind the dynamic import in `ArchitectureStage.tsx`. No second animation or 3D library.
+6. Pan and zoom come from `framingFor`. A change of angle would separate the scene from the drawing that receives its clicks.
+7. `three` stays behind the dynamic import in `ArchitectureStage.tsx`. No second animation or 3D library.
 
 ## Budget
 

@@ -1,5 +1,5 @@
 'use client'
 
-export default function PrintButton({ children }: { children: React.ReactNode }) {
-  return <button type="button" className="ui-button ui-button--primary" onClick={() => window.print()}>{children}</button>
+export default function PrintButton({ children, primary }: { children: React.ReactNode; primary: boolean }) {
+  return <button type="button" className={primary ? 'ui-button ui-button--primary' : 'ui-button'} onClick={() => window.print()}>{children}</button>
 }

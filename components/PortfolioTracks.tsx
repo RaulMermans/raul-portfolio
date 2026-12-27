@@ -69,7 +69,7 @@ export function TechnicalPortfolio({ locale }: { locale: Locale }) {
 
   return <>
     <Header locale={locale} />
-    <main id="main-content" className={styles.technical} data-portfolio-track="technical" data-theme="architecture">
+    <main id="main-content" className={styles.technical} data-portfolio-track="technical" data-theme="architecture" data-type="migrating">
       <PortfolioIntro title={c.title} />
       <section className={styles.techFeatured} aria-labelledby="technical-featured">
         <div className={styles.sectionIntro}><p className={styles.eyebrow}>01 / {c.featured}</p><h2 id="technical-featured">{c.featured}</h2><p>{c.featuredDeck}</p></div>

@@ -9,8 +9,8 @@ import type { ArchitectureScene } from './scene'
 import styles from './Architecture.module.css'
 
 const copy = {
-  en: { pause: 'Pause motion', play: 'Resume motion', note: 'Illustrative model. Motion shows how the layers depend on each other, not live metrics.' },
-  es: { pause: 'Pausar movimiento', play: 'Reanudar movimiento', note: 'Modelo ilustrativo. El movimiento muestra cómo dependen las capas entre sí, no métricas en vivo.' },
+  en: { pause: 'Pause motion', play: 'Resume motion', note: 'Illustrative model, not live metrics. Raw information enters from the left. Green has been checked or approved.' },
+  es: { pause: 'Pausar movimiento', play: 'Reanudar movimiento', note: 'Modelo ilustrativo, sin métricas en vivo. La información entra por la izquierda. En verde, lo comprobado o aprobado.' },
 } as const
 
 /** Where each callout sits, in per cent of the square stage. */
@@ -26,6 +26,7 @@ const CALLOUTS: Record<DomainId, { x: number; y: number; align: 'start' | 'end';
 type StageProps = {
   locale: Locale
   focus: DomainId | null
+  framed: DomainId | null
   onHover: (id: DomainId | null) => void
   onSelect: (id: DomainId) => void
 }
@@ -34,7 +35,7 @@ const prefersStill = () =>
   window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
   Boolean((navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData)
 
-export default function ArchitectureStage({ locale, focus, onHover, onSelect }: StageProps) {
+export default function ArchitectureStage({ locale, focus, framed, onHover, onSelect }: StageProps) {
   const stage = useRef<HTMLDivElement>(null)
   const canvas = useRef<HTMLCanvasElement>(null)
   const scene = useRef<ArchitectureScene | null>(null)
@@ -43,6 +44,7 @@ export default function ArchitectureStage({ locale, focus, onHover, onSelect }: 
   const [paused, setPaused] = useState(false)
   const pausedRef = useRef(paused)
   const focusRef = useRef(focus)
+  const framedRef = useRef(framed)
   const text = copy[locale]
   const webgl = renderer === 'webgl'
 
@@ -66,7 +68,7 @@ export default function ArchitectureStage({ locale, focus, onHover, onSelect }: 
         const { createArchitectureScene } = await import('./scene')
         if (cancelled || scene.current || prefersStill()) return
         scene.current = createArchitectureScene(target, () => { if (!cancelled) setRenderer('webgl') })
-        scene.current.setFocus(focusRef.current)
+        scene.current.setFocus(focusRef.current, framedRef.current)
         sync()
       } catch {
         // No WebGL, or only a software renderer: the drawing already says everything.
@@ -93,6 +95,7 @@ export default function ArchitectureStage({ locale, focus, onHover, onSelect }: 
     motion.addEventListener('change', onMotionChange)
     document.addEventListener('visibilitychange', sync)
     target.addEventListener('webglcontextlost', onContextLost)
+    target.addEventListener('webglcontextrestored', schedule)
     return () => {
       cancelled = true
       if ('cancelIdleCallback' in window) window.cancelIdleCallback(idle)
@@ -102,6 +105,7 @@ export default function ArchitectureStage({ locale, focus, onHover, onSelect }: 
       motion.removeEventListener('change', onMotionChange)
       document.removeEventListener('visibilitychange', sync)
       target.removeEventListener('webglcontextlost', onContextLost)
+      target.removeEventListener('webglcontextrestored', schedule)
       scene.current?.dispose()
       scene.current = null
     }
@@ -109,8 +113,9 @@ export default function ArchitectureStage({ locale, focus, onHover, onSelect }: 
 
   useEffect(() => {
     focusRef.current = focus
-    scene.current?.setFocus(focus)
-  }, [focus])
+    framedRef.current = framed
+    scene.current?.setFocus(focus, framed)
+  }, [focus, framed])
 
   useEffect(() => {
     pausedRef.current = paused
@@ -134,11 +139,12 @@ export default function ArchitectureStage({ locale, focus, onHover, onSelect }: 
         data-architecture-stage
         data-renderer={renderer}
         data-focus={focus ?? 'overview'}
+        data-framed={framed && framed !== 'reliability' ? framed : undefined}
         onPointerMove={onPointerMove}
         onPointerLeave={() => { scene.current?.setPointer(0, 0); onHover(null) }}
       >
         <canvas ref={canvas} className={styles.canvas} aria-hidden="true" />
-        <ArchitectureDrawing focus={focus} opened={webgl} onHover={onHover} onSelect={onSelect} />
+        <ArchitectureDrawing focus={focus} framed={framed} opened={webgl} onHover={onHover} onSelect={onSelect} />
 
         {/* Callouts repeat the ledger for pointer users, so they stay out of the tab order. */}
         <div className={styles.callouts} aria-hidden="true">

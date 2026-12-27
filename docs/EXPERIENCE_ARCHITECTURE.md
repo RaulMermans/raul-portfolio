@@ -27,7 +27,9 @@ A section drawing of a building. The position of each discipline is its explanat
 - **Decision Intelligence** is on top, where a person decides.
 - **AI Reliability** is the frame around every level, with a probe into each one.
 
-Conduits show dependencies. Blue is information moving; green has been checked or approved.
+Conduits show dependencies. Titanium is raw information arriving from the business, blue is information moving, green has been checked or approved. An approved decision leaves on the right: the structure is a system inside a business, not an object on its own.
+
+Opening a domain moves the view in on its level (`framingFor` in the geometry). Both renderers share that pan and zoom, so the drawing stays the hit area of the scene.
 
 ```
 data/living-architecture.ts      content, both languages
