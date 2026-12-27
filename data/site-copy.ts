@@ -6,17 +6,17 @@ export const siteCopy = {
     header: {
       logoLabel: 'Home',
       nav: [
-        { label: 'Work', href: '/#work', hash: '#work' },
+        { label: 'Architecture', href: '/#architecture' },
+        { label: 'Work', href: '/#work' },
+        { label: 'Services', href: '/#services' },
         { label: 'About', href: '/about' },
-        { label: 'Photography', href: '/photography' },
-        { label: 'Contact', href: '/#contact', hash: '#contact' },
+        { label: 'CV', href: '/cv' },
+        { label: 'Contact', href: '/#contact' },
       ],
-      mobileEyebrow: 'Navigation',
-      openMenu: 'Open menu',
-      closeMenu: 'Close menu',
-      menuMeta:
-        'AI systems, product and data built with business context and creative judgment.',
-      menuCta: 'Get in touch',
+      navLabel: 'Main navigation',
+      menuNavLabel: 'Menu',
+      menuLabel: 'Menu',
+      closeMenu: 'Close',
       toggleLabel: 'Language switcher',
       languageShort: {
         en: 'EN',
@@ -52,7 +52,7 @@ export const siteCopy = {
       privacy: 'Privacy Policy',
       terms: 'Terms of Service',
       builtBy: 'Designed and built by Raúl Mermans.',
-      availability: 'Open to AI and product roles, selected projects, and collaborations.',
+      availability: 'Open to applied AI, data and product engineering roles, and selected projects.',
     },
     home: {
       schema: {
@@ -301,17 +301,17 @@ export const siteCopy = {
     header: {
       logoLabel: 'Inicio',
       nav: [
-        { label: 'Trabajo', href: '/#work', hash: '#work' },
+        { label: 'Arquitectura', href: '/#architecture' },
+        { label: 'Proyectos', href: '/#work' },
+        { label: 'Servicios', href: '/#services' },
         { label: 'Sobre mí', href: '/about' },
-        { label: 'Fotografía', href: '/photography' },
-        { label: 'Contacto', href: '/#contact', hash: '#contact' },
+        { label: 'CV', href: '/cv' },
+        { label: 'Contacto', href: '/#contact' },
       ],
-      mobileEyebrow: 'Navegación',
-      openMenu: 'Abrir menú',
-      closeMenu: 'Cerrar menú',
-      menuMeta:
-        'Sistemas de IA, producto y datos con contexto de negocio y criterio creativo.',
-      menuCta: 'Hablemos',
+      navLabel: 'Navegación principal',
+      menuNavLabel: 'Menú',
+      menuLabel: 'Menú',
+      closeMenu: 'Cerrar',
       toggleLabel: 'Selector de idioma',
       languageShort: {
         en: 'EN',

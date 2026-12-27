@@ -39,6 +39,7 @@
 .breadcrumb {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 0.65rem;
   margin-bottom: clamp(3.5rem, 7vw, 6rem);
   color: var(--text-muted);
@@ -47,6 +48,8 @@
 }
 
 .breadcrumb a {
+  display: inline-flex;
+  align-items: center;
   color: inherit;
   text-decoration: none;
 }
@@ -625,4 +628,10 @@
   .proofCard {
     transition: none;
   }
+}
+
+/* In the architecture theme the inverse sections rise to graphite instead of flipping to a light slab. */
+:global([data-paper-tokens='remapped']) :is(.sprintSection, .processCard, .ctaSection, .proofCard:hover, .proofCard:focus-visible) {
+  --ink: var(--graphite);
+  --cream: var(--titanium);
 }

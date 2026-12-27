@@ -44,7 +44,7 @@ async function prepare(page: Page, path: string) {
       }))).toBe(true)
     }
   }
-  if (path === '/en/about/' || path === '/about/') {
+  if (['/en/about/', '/about/', '/en/', '/'].includes(path)) {
     const images = page.locator('main img')
     await images.evaluateAll((elements) => {
       for (const element of elements) (element as HTMLImageElement).loading = 'eager'
@@ -82,6 +82,7 @@ async function prepare(page: Page, path: string) {
 
 const routes = [
   ['home', '/en/'],
+  ['cv', '/en/cv/'],
   ['technical', '/en/technical/'],
   ['creative', '/en/creative/'],
   ['services', '/en/services/web-development/'],
@@ -103,6 +104,7 @@ const routes = [
   ['ai-integrations-service', '/en/services/ai-integrations/'],
   ['brand-service', '/en/services/brand-systems/'],
   ['home-es', '/'],
+  ['cv-es', '/cv/'],
   ['technical-es', '/technical/'],
   ['creative-es', '/creative/'],
   ['photography-es', '/photography/'],

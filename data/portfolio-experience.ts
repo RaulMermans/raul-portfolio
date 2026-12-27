@@ -16,6 +16,7 @@ export type Discipline = (typeof DISCIPLINES)[number]
 export const PAGE_FAMILIES = [
   'home',
   'about',
+  'cv',
   'services-index',
   'service-detail',
   'case-studies-index',
@@ -76,6 +77,7 @@ export const PUBLIC_ROUTE_REGISTRY: readonly PublicRoute[] = [
   { route: '/technical', locales: ['es', 'en'], pageFamily: 'case-studies-index', mobileRequired: true, visualRegressionRequired: true },
   { route: '/creative', locales: ['es', 'en'], pageFamily: 'visual-work', mobileRequired: true, visualRegressionRequired: true },
   { route: '/about', locales: ['es', 'en'], pageFamily: 'about', mobileRequired: true, visualRegressionRequired: true },
+  { route: '/cv', locales: ['es', 'en'], pageFamily: 'cv', mobileRequired: true, visualRegressionRequired: true },
   { route: '/services/[slug]', locales: ['es', 'en'], pageFamily: 'service-detail', mobileRequired: true, visualRegressionRequired: true },
   { route: '/case-studies', locales: ['es', 'en'], pageFamily: 'case-studies-index', mobileRequired: true, visualRegressionRequired: true },
   { route: '/case-studies/[slug]', locales: ['es', 'en'], pageFamily: 'case-study', mobileRequired: true, visualRegressionRequired: true },
@@ -149,6 +151,7 @@ export const VISUAL_REGRESSION_MATRIX = [
   '/',
   '/services/web-development',
   '/about',
+  '/cv',
   '/case-studies',
   '/case-studies/remoria',
   '/case-studies/opstwin',

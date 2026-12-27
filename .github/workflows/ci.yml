@@ -81,6 +81,9 @@ jobs:
       - name: Prove experience guards reject drift
         run: npm run test:experience-guards
 
+      - name: Verify CV page and PDFs were reviewed together
+        run: npm run verify:cv
+
       - name: Verify canonical HTML contract
         run: npm run verify:canonical
 

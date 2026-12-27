@@ -2,12 +2,16 @@
 
 Use this reference after `$portfolio-experience-system` has routed a public route. The canonical values live in `styles/design-system.css`; names below are the contract future code must consume.
 
+## Themes
+
+The roles below apply to both themes. Token values change with `data-theme="architecture"`; components must not check which theme is active. In the architecture theme: headings are Geist 500 in sentence case, eyebrows and decorative numbering are not used, `--font-code` is for versions and identifiers, green (`--signal`) means checked or approved, and blue (`--intelligence`) means active or moving. Statements about paper, copper or serif type describe the editorial paper theme.
+
 ## Brand grammar
 
 | Role | Token and treatment | Use |
 | --- | --- | --- |
 | Canvas | `--surface-page` (off-white paper) | Default page canvas. |
-| Inverse punctuation | `--surface-inverse` (ink) | A deliberate change of pace, result, quote, or evidence moment. Never a second default theme. |
+| Inverse punctuation | `--surface-inverse` (ink) | A deliberate change of pace, result, quote, or evidence moment. Not a substitute for the architecture theme. |
 | Primary reading | `--text-primary` | Headings, body copy, controls, and essential information. |
 | Secondary reading | `--text-secondary` | Supporting copy only when contrast passes on the rendered surface. |
 | Signal | `--accent` for accessible text and focus; `--accent-visual` for large copper marks | Limited portfolio signal. A case study may add one scoped local accent. |
@@ -53,7 +57,7 @@ Title wrapping is intentional. Use `$author-section-headings` when exact visual 
 - Use cards only for comparable units a reader may compare, select, or revisit. Do not place every paragraph in a card, nest cards, or use cards as the only way to create hierarchy.
 - Required states: default, hover when hover exists, focus-visible, active where useful, disabled/loading/error when the component supports it. State must remain distinguishable without colour alone.
 - Motion may clarify a change of state or reveal evidence. It must be optional under reduced motion, short, and never required to read or operate the page.
-- The fixed editorial masthead uses the full name Raúl Mermans as its serif home link, a compact text Back link on interior routes, and language choices. It uses the primary paper surface on every route, hides on a meaningful downward scroll, and returns on upward scroll or keyboard focus. Back returns to the nearest portfolio index, and the masthead keeps the same geometry across locales. Photo essays retain the same compact Back link in their opening spread and a return link at the end. The former four-link navigation and mobile menu must not return.
+- The fixed masthead is dark on every page. It holds the full name as home link, Back on interior routes, six destinations (Architecture, Work, Services, About, CV, Contact) and the language choice. Below 1000px it keeps name, Back, CV, language and a Menu button that opens a native popover; below 390px language moves into the menu. It hides on a meaningful downward scroll and returns on upward scroll or keyboard focus. Back leads to the nearest index.
 - The shared footer name and reading copy align at the top of the same desktop row, then stack without overlap on a phone. Keep its text and adjacent footer metadata fully visible without horizontal clipping.
 - Visual Studies keeps its carousel arrows inside the image frame and its caption below the image. Small metadata remains readable at the shared `--text-xs` size or larger, including on phones. An opened visual work must still display the work itself on a phone.
 - Action labels name the destination without decorative arrow glyphs. Retain arrows only for directional controls and explanatory diagrams.

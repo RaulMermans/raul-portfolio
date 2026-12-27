@@ -1,6 +1,8 @@
 import { expect, test } from '@playwright/test'
 
 const routes = [
+  '/en/',
+  '/en/cv/',
   '/en/technical/',
   '/en/services/web-development/',
   '/en/about/',
@@ -39,12 +41,15 @@ test.describe('Portfolio experience invariants', () => {
       await expect(page.getByTestId('site-header')).toBeVisible()
       await expect(page.locator('main')).toBeVisible()
 
+      // Two themes, each with one display face.
+      const architecture = await page.locator('main[data-theme="architecture"]').count() > 0
+      const displayFace = architecture ? /geist/i : /instrumentSerif/i
       const h1 = page.locator('h1:visible')
       await expect(h1).toHaveCount(1)
-      await expect(h1).toHaveCSS('font-family', /instrumentSerif/i)
+      await expect(h1).toHaveCSS('font-family', displayFace)
 
       const h2 = page.locator('main h2:visible').first()
-      await expect(h2).toHaveCSS('font-family', /instrumentSerif/i)
+      await expect(h2).toHaveCSS('font-family', displayFace)
 
       const metrics = await page.evaluate(() => ({
         documentWidth: document.documentElement.scrollWidth,

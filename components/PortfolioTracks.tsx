@@ -15,7 +15,7 @@ const technicalCopy = {
     featured: 'Tres puntos de entrada', collection: 'El archivo técnico',
     featuredDeck: 'Priorizar compromisos, comparar cambios operativos y leer datos de campaña. En cada caso, la decisión define qué se construye y cómo se comprueba.',
     collectionDeck: 'Todos los sistemas, productos y experimentos técnicos reunidos por tipo de trabajo.',
-    view: 'Abrir caso', other: 'Ver el portfolio creativo', back: 'Elegir otro recorrido',
+    view: 'Abrir caso', other: 'Ver el portfolio creativo', back: 'Volver al inicio',
     status: 'Estado', proof: 'Evidencia',
   },
   en: {
@@ -23,7 +23,7 @@ const technicalCopy = {
     featured: 'Three ways in', collection: 'The technical archive',
     featuredDeck: 'Prioritising commitments, comparing operational changes, and reading campaign data. In each case, the decision shapes what gets built and how it is checked.',
     collectionDeck: 'Every technical system, product, and experiment, organised by kind of work.',
-    view: 'Open case study', other: 'See the creative portfolio', back: 'Choose another route',
+    view: 'Open case study', other: 'See the creative portfolio', back: 'Back to home',
     status: 'Status', proof: 'Evidence',
   },
 } as const
@@ -47,14 +47,14 @@ const creativeCopy = {
     photography: 'Fotografía en series', photoDeck: 'Una colección se abre como un relato visual completo.',
     openSeries: 'Abrir serie', visual: 'Estudios visuales', visualDeck: 'Portadas, carteles y exploraciones de imagen y tipografía.',
     viewVisual: 'Explorar el archivo visual', brand: 'Identidades e ideas', brandDeck: 'Proyectos creativos explicados desde la idea hasta el sistema.',
-    viewCase: 'Ver caso', other: 'Ver el portfolio técnico', back: 'Elegir otro recorrido',
+    viewCase: 'Ver caso', other: 'Ver el portfolio técnico', back: 'Volver al inicio',
   },
   en: {
     title: 'Creative work',
     photography: 'Photography in series', photoDeck: 'Each collection opens as a complete visual story.',
     openSeries: 'Open series', visual: 'Visual studies', visualDeck: 'Covers, posters, and explorations in image and type.',
     viewVisual: 'Explore the visual archive', brand: 'Identities and ideas', brandDeck: 'Creative projects followed from the first idea into a working system.',
-    viewCase: 'View case study', other: 'See the technical portfolio', back: 'Choose another route',
+    viewCase: 'View case study', other: 'See the technical portfolio', back: 'Back to home',
   },
 } as const
 
@@ -69,7 +69,7 @@ export function TechnicalPortfolio({ locale }: { locale: Locale }) {
 
   return <>
     <Header locale={locale} />
-    <main id="main-content" className={styles.technical} data-portfolio-track="technical">
+    <main id="main-content" className={styles.technical} data-portfolio-track="technical" data-theme="architecture" data-type="migrating">
       <PortfolioIntro title={c.title} />
       <section className={styles.techFeatured} aria-labelledby="technical-featured">
         <div className={styles.sectionIntro}><p className={styles.eyebrow}>01 / {c.featured}</p><h2 id="technical-featured">{c.featured}</h2><p>{c.featuredDeck}</p></div>

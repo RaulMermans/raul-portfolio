@@ -1,0 +1,82 @@
+.page {
+  padding: calc(var(--header-height) + var(--space-8)) var(--section-inline-padding) var(--section-block-padding);
+}
+
+.intro,
+.section {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: var(--space-5) clamp(2rem, 4vw, 5rem);
+  width: min(100%, var(--section-content-max));
+  margin-inline: auto;
+}
+
+.intro { padding-bottom: var(--space-8); }
+
+.intro h1 {
+  display: grid;
+  grid-column: 1 / -1;
+  gap: var(--space-3);
+  margin: 0;
+  font-size: var(--text-3xl);
+}
+
+.role { color: var(--text-secondary); font-size: var(--text-lg); letter-spacing: -0.03em; }
+
+.contact { grid-column: 2; margin: 0; padding: 0; color: var(--text-secondary); font-size: var(--text-base); line-height: 1.5; list-style: none; }
+.contact a { display: inline-flex; align-items: center; min-height: 2.25rem; }
+.print { display: flex; flex-wrap: wrap; gap: var(--space-3); grid-column: 2; }
+
+.page a { color: var(--text-primary); text-decoration: underline; text-decoration-color: #5B6878; text-underline-offset: 0.25em; }
+.page a:hover { color: var(--accent); }
+
+.section { min-height: 0; padding: var(--space-6) 0 var(--space-7); border-top: var(--border-dark); }
+.section h2 { margin: 0; font-size: var(--text-lg); }
+.section p { margin: 0; line-height: 1.6; text-wrap: pretty; }
+.note { max-width: 22rem; padding-top: var(--space-2); color: var(--text-muted); font-size: var(--text-sm); }
+.lead { max-width: 46rem; font-size: var(--text-md); line-height: 1.5 !important; }
+
+.pairs, .entries { margin: 0; padding: 0; list-style: none; }
+.pairs > div { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: var(--space-1) var(--space-5); padding-block: var(--space-3); border-top: var(--border-light); }
+.pairs > div:first-child { padding-top: 0; border-top: 0; }
+.pairs dt { font-weight: 500; line-height: 1.5; }
+.pairs dt span { display: block; color: var(--text-muted); font-size: var(--text-sm); font-weight: 400; }
+.pairs dd { margin: 0; color: var(--text-secondary); line-height: 1.55; }
+
+.entries li + li { margin-top: var(--space-5); }
+.entries h3 { margin: 0; font-size: var(--text-base); letter-spacing: -0.01em; line-height: 1.5; }
+.entries p { max-width: 42rem; color: var(--text-secondary); }
+.context { color: var(--text-muted) !important; }
+
+@media (max-width: 767px) {
+  .intro, .section { grid-template-columns: minmax(0, 1fr); }
+  .contact, .print { grid-column: 1; }
+  .pairs > div { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Two sheets of plain ink on white. The saved PDF is the printable CV. */
+@media print {
+  @page { size: A4; margin: 14mm 16mm; }
+
+  .page {
+    --text-primary: #000; --text-secondary: #222; --text-muted: #444;
+    --border-light: 0.5pt solid #ccc; --border-dark: 0.75pt solid #000;
+    padding: 0; background: none; color: #000; font-size: 9.5pt;
+  }
+
+  .print { display: none; }
+  .intro { grid-template-columns: 1fr 1fr; padding-bottom: 5mm; gap: 2mm 8mm; }
+  .intro h1 { grid-column: 1; gap: 1mm; font-size: 22pt; }
+  .role { font-size: 12pt; }
+  .contact { font-size: 9pt; }
+  .contact a { min-height: 0; }
+  .section { grid-template-columns: 34mm 1fr; gap: 6mm; padding: 3mm 0 4mm; }
+  .section h2 { font-size: 11pt; }
+  .note { font-size: 8pt; }
+  .lead { font-size: 10pt; }
+  .pairs > div { padding-block: 1.2mm; break-inside: avoid; }
+  .pairs dt span { display: inline; margin-left: 2mm; font-size: 8.5pt; }
+  .entries li { break-inside: avoid; }
+  .entries li + li { margin-top: 2.5mm; }
+  .page a { text-decoration: none; }
+}

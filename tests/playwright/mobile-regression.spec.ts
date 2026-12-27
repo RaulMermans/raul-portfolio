@@ -77,29 +77,6 @@ test.describe('Mobile Regression', () => {
     await page.setViewportSize({ width: 390, height: 844 })
   })
 
-  test('portfolio gateway introduces both routes on mobile', async ({ page }) => {
-    await preparePage(page, '/en/')
-
-    const heading = page.getByRole('heading', { level: 1 })
-    await expect(heading).toBeVisible()
-    await expect(heading).toHaveCSS('font-family', /instrumentSerif/i)
-    await expect(page.locator('#work a[href="/en/technical/"]')).toHaveCount(1)
-    await expect(page.locator('#work a[href="/en/creative/"]')).toHaveCount(1)
-  })
-
-  test('desktop gateway keeps its title and both choices visible', async ({ page }) => {
-    await page.setViewportSize({ width: 1440, height: 900 })
-    await page.emulateMedia({ reducedMotion: 'no-preference' })
-    await page.goto('/en/', { waitUntil: 'domcontentloaded' })
-
-    const heading = page.getByRole('heading', { level: 1 })
-
-    await expect(heading).toBeVisible()
-    await expect(heading).toHaveCSS('font-family', /instrumentSerif/i)
-    await expect(page.locator('#work a[href="/en/technical/"]')).toBeVisible()
-    await expect(page.locator('#work a[href="/en/creative/"]')).toBeVisible()
-  })
-
   test('long archive headings fit on mobile without clipping', async ({ page }) => {
     for (const path of ['/en/photography/', '/photography/', '/en/apps/territoryops-spain/', '/apps/territoryops-spain/']) {
       await page.goto(path, { waitUntil: 'domcontentloaded' })
@@ -140,71 +117,35 @@ test.describe('Mobile Regression', () => {
     expect(metrics.documentWidth).toBeLessThanOrEqual(metrics.viewportWidth)
   })
 
-  test('the home page keeps its horizontal selector within the viewport in both locales', async ({ page }) => {
-    for (const path of ['/', '/en/']) {
-      await preparePage(page, path)
-
-      const scrolling = await page.evaluate(() => ({
-        scroller: document.scrollingElement?.tagName,
-        bodyOverflowY: getComputedStyle(document.body).overflowY,
-        documentHeight: document.documentElement.scrollHeight,
-        documentWidth: document.documentElement.scrollWidth,
-        viewportHeight: window.innerHeight,
-        viewportWidth: window.innerWidth,
-        stripScrollable: document.querySelector('#work')!.scrollWidth > document.querySelector('#work')!.clientWidth,
-      }))
-
-      expect(scrolling.scroller).toBe('HTML')
-      expect(scrolling.bodyOverflowY).toBe('visible')
-      expect(scrolling.documentHeight).toBeLessThanOrEqual(scrolling.viewportHeight + 1)
-      expect(scrolling.documentWidth).toBeLessThanOrEqual(scrolling.viewportWidth)
-      expect(scrolling.stripScrollable).toBe(true)
-      await expect(page.getByTestId('site-header')).toHaveCount(0)
-      await expect(page.locator('footer')).toHaveCount(0)
-    }
-  })
-
-  test('the name fits and the third card is reachable at 320px', async ({ page }) => {
+  test('the home title and actions fit at 320px', async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 640 })
     for (const path of ['/', '/en/']) {
       await preparePage(page, path)
       const layout = await page.evaluate(() => {
-        const name = document.querySelector('main h1')!
-        const strip = document.querySelector('#work')!
-        strip.scrollLeft = strip.scrollWidth
-        const about = strip.querySelector('a[href$="/about/"]')!.getBoundingClientRect()
-        const frame = strip.getBoundingClientRect()
+        const title = document.querySelector('main h1')!
         return {
-          nameFits: name.scrollWidth <= name.clientWidth,
+          titleFits: title.scrollWidth <= title.clientWidth,
           pageFits: document.documentElement.scrollWidth <= innerWidth,
-          aboutVisible: about.left >= frame.left - 1 && about.right <= frame.right + 1,
+          linksFit: [...document.querySelectorAll('main a')].every((link) => link.getBoundingClientRect().right <= innerWidth),
         }
       })
-      expect(layout).toEqual({ nameFits: true, pageFits: true, aboutVisible: true })
+      expect(layout).toEqual({ titleFits: true, pageFits: true, linksFit: true })
     }
   })
 
-  test('the portfolio gateway is localized', async ({ page }) => {
-    await preparePage(page, '/en/')
-    await expect(page.getByRole('heading', { level: 1, name: /Raúl Mermans/i })).toBeVisible()
-
-    await preparePage(page, '/')
-    await expect(page.getByRole('heading', { level: 1, name: /Raúl Mermans/i })).toBeVisible()
-  })
-
-  test('mobile masthead keeps home, back, and language links', async ({ page }) => {
+  test('mobile masthead keeps home, back, CV and menu', async ({ page }) => {
     await preparePage(page, '/en/technical/')
     const header = page.getByTestId('site-header')
-    await expect(header.locator('a')).toHaveCount(4)
-    await expect(header.getByRole('button')).toHaveCount(0)
-    await expect(header.getByRole('navigation')).toHaveCount(0)
+    await expect(page.getByTestId('site-back-link')).toBeVisible()
+    await expect(header.locator('a[href="/en/cv/"]:visible')).toHaveCount(1)
+    await expect(header.getByRole('button', { name: 'Menu' })).toBeVisible()
     await header.getByRole('link', { name: 'Home' }).click()
     await expect(page).toHaveURL(/\/en\/?$/)
   })
 
-  test('gateway routes directly to the technical portfolio on mobile', async ({ page }) => {
+  test('the footer leads to the technical portfolio on mobile', async ({ page }) => {
     await preparePage(page, '/en/')
-    await page.locator('#work a[href="/en/technical/"]').click()
+    await page.locator('footer a[href="/en/technical/"]').click()
     await expect(page).toHaveURL(/\/en\/technical\/?$/)
     await expect(page.getByRole('heading', { level: 1, name: /Technical work/i })).toBeVisible()
     const overflow = await page.evaluate(() => ({
@@ -219,13 +160,13 @@ test.describe('Mobile Regression', () => {
     await expect(page).toHaveURL(/\/en\/case-studies\/iris\/?$/)
   })
 
-  test('both portfolio routes return to the gateway on desktop', async ({ page }) => {
+  test('the creative portfolio returns to the home page on desktop', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 800 })
     await preparePage(page, '/en/')
 
-    await page.locator('#work a[href="/en/creative/"]').click()
+    await page.locator('main a[href="/en/creative/"]').click()
     await expect(page.getByRole('heading', { level: 1, name: /Creative work/i })).toBeVisible()
-    await page.getByRole('link', { name: /Choose another route/i }).click()
+    await page.getByRole('link', { name: /Back to home/i }).click()
     await expect(page.getByRole('heading', { level: 1, name: /Raúl Mermans/i })).toBeVisible()
   })
 
@@ -234,7 +175,7 @@ test.describe('Mobile Regression', () => {
 
     await expect(page.getByRole('heading', { level: 1, name: 'Case Studies' })).toHaveCSS(
       'font-family',
-      /instrumentSerif/i
+      /geist/i
     )
 
     const grid = page.locator('[data-mobile-audit="case-study-grid"]')

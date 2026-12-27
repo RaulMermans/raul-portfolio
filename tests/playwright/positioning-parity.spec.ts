@@ -60,7 +60,7 @@ for (const locale of ['en', 'es'] as const) {
     await page.goto(`${prefix}/`, { waitUntil: 'networkidle' })
     await expect(page.locator(`main a[href="${prefix}/technical/"]`)).toHaveCount(1)
     await expect(page.locator(`main a[href="${prefix}/creative/"]`)).toHaveCount(1)
-    await expect(page.getByTestId('site-header')).toHaveCount(0)
+    await expect(page.getByTestId('site-header')).toHaveCount(1)
     await expect(page.locator('body')).not.toContainText(/Q3 2026|T3 2026/)
     const accessibility = await new AxeBuilder({ page }).include('main').analyze()
     expect(accessibility.violations).toEqual([])

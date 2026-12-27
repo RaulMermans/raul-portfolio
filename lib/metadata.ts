@@ -27,9 +27,9 @@ export const siteConfig = {
   url: process.env.NEXT_PUBLIC_SITE_URL || 'https://www.raulmermans.com',
   locale: 'es_ES',
   twitterHandle: '@raulmermans',
-  defaultTitle: 'Raúl Mermans | AI Systems, Product & Data',
+  defaultTitle: 'Raúl Mermans | Applied AI Engineer',
   defaultDescription:
-    'Raúl Mermans builds AI systems, data products and decision-support tools with business judgment, technical execution and creative direction.',
+    'Raúl Mermans designs and develops AI systems, data infrastructure and software for complex business challenges.',
   defaultImage: {
     url: '/images/sections/case-studies-bg.webp',
     alt: 'Portfolio de Raúl Mermans: sistemas de IA, producto y datos',
@@ -38,7 +38,10 @@ export const siteConfig = {
 
 export const defaultKeywords = [
   'Raúl Mermans',
+  'Applied AI Engineer',
   'AI systems',
+  'data engineering',
+  'AI reliability',
   'agentic systems',
   'local AI',
   'data products',
@@ -76,14 +79,14 @@ export function localeToOpenGraphLocale(locale: Locale) {
 
 const rootMetadataByLocale = {
   es: {
-    title: 'Raúl Mermans | Sistemas de IA, Producto y Datos',
+    title: 'Raúl Mermans | Ingeniero de IA aplicada',
     description:
-      'Raúl Mermans construye sistemas de IA, productos de datos y herramientas de apoyo a decisiones con criterio de negocio, ejecución técnica y dirección creativa.',
+      'Raúl Mermans diseña y desarrolla sistemas de IA, infraestructura de datos y software para retos de negocio complejos.',
   },
   en: {
-    title: 'Raúl Mermans | AI Systems, Product & Data',
+    title: 'Raúl Mermans | Applied AI Engineer',
     description:
-      'Raúl Mermans builds AI systems, data products and decision-support tools with business judgment, technical execution and creative direction.',
+      'Raúl Mermans designs and develops AI systems, data infrastructure and software for complex business challenges.',
   },
 } satisfies Record<Locale, { title: string; description: string }>
 

@@ -84,6 +84,8 @@ export default function CaseStudiesPage() {
     <>
       <Header locale={locale} />
       <main
+        data-theme="architecture" data-type="migrating"
+        data-paper-tokens="remapped"
         id="main-content"
         role="main"
         className="case-studies-index case-studies-index--gallery"

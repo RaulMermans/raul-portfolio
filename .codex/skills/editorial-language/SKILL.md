@@ -30,3 +30,11 @@ Write as the portfolio owner: precise, plainspoken, and grounded in the work.
 - Avoid: “A powerful AI system that unlocks seamless operational insight.”
 - Prefer: “The result is directional evidence, not a production guarantee.”
 - Avoid: “The result is clear — it transforms decision-making.”
+
+## Spanish and English
+
+- Spanish is the default locale. Change both languages in the same edit and keep the same facts, stages and limits.
+- Write each language on its own terms. Do not translate word by word, and allow different sentence lengths.
+- Keep product names, version numbers and established terms (pipeline, runtime) as they are used in the field.
+- Spanish runs about a third longer. Check headings, callouts and buttons in both.
+- Voice, stages and the order of information are defined in `docs/CONTENT_STRATEGY.md`.

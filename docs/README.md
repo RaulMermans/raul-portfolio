@@ -11,7 +11,10 @@
 
 ## Portfolio governance
 
-- **[Portfolio experience system](PORTFOLIO_EXPERIENCE_SYSTEM.md)** - The canonical brand, UX, art-direction, case-study, and quality rules for public portfolio work.
+- **[Portfolio experience system](PORTFOLIO_EXPERIENCE_SYSTEM.md)** - Start here. Index of the rules and the quality gate.
+- [Vision](VISION.md), [Design system](DESIGN_SYSTEM.md), [Experience architecture](EXPERIENCE_ARCHITECTURE.md), [Content strategy](CONTENT_STRATEGY.md), [Project evidence](PROJECT_EVIDENCE.md), [Interaction standards](INTERACTION_STANDARDS.md), [Roadmap](ROADMAP.md), [Sprint 01.1 qualification](QUALIFICATION_01_1.md)
+
+`EXPERIENCE_SYSTEM_AUDIT.md`, `UI_CONSISTENCY_AUDIT.md`, `positioning-sprint.md` and the `CASE_STUDY_*` files are historical records. They do not override the documents above.
 
 ## Production contracts
 

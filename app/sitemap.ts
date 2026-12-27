@@ -11,6 +11,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const localizedDefinitions = [
     { path: '/', changeFrequency: 'monthly', priority: 1 },
     { path: '/about', changeFrequency: 'monthly', priority: 0.9 },
+    { path: '/cv', changeFrequency: 'monthly', priority: 0.9 },
+    { path: '/technical', changeFrequency: 'monthly', priority: 0.88 },
+    { path: '/creative', changeFrequency: 'monthly', priority: 0.75 },
     { path: '/case-studies', changeFrequency: 'monthly', priority: 0.9 },
     { path: '/apps', changeFrequency: 'monthly', priority: 0.88 },
     { path: '/overflow/support', changeFrequency: 'monthly', priority: 0.54 },

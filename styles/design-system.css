@@ -20,6 +20,19 @@
   --rose: #FFB5A0;
   --gradient-soft: #E8D0C8;
 
+  /* Living Architecture palette. Consume it through [data-theme='architecture']. */
+  --void: #090B0E;
+  --graphite: #171D25;
+  --graphite-raised: #222B36;
+  --steel: #303B48;
+  --titanium: #E1E5EA;
+  --titanium-soft: #B4BDC8;
+  --titanium-muted: #8D98A6;
+  --intelligence: #779CCB;
+  --intelligence-bright: #A3C0E4;
+  --signal: #75B5A1;
+  --signal-bright: #A0D3C2;
+
   /* Project accent slots */
   --color-0: #6B8A9A;
   --color-1: #9A7B6B;
@@ -111,6 +124,133 @@
   --mobile-md: 768px;
   --mobile-lg: 1024px;
   --mobile-xl: 1280px;
+}
+
+/*
+ * Living Architecture theme. It redefines semantic tokens only, so shared
+ * primitives keep their geometry and behaviour on both surfaces. Routes without
+ * the attribute stay on the paper archive.
+ */
+[data-theme='architecture'] {
+  color-scheme: dark;
+
+  --surface-page: var(--void);
+  --surface-raised: var(--graphite);
+  --surface-muted: #10151B;
+  --surface-inverse: var(--graphite);
+  --surface-accent-subtle: rgba(119, 156, 203, 0.1);
+  --text-primary: var(--titanium);
+  --text-secondary: var(--titanium-soft);
+  --text-muted: var(--titanium-muted);
+  --accent: var(--intelligence-bright);
+  --accent-visual: var(--intelligence);
+  --accent-inverse: var(--intelligence-bright);
+  --border-light: 1px solid var(--graphite-raised);
+  --border-dark: 1px solid var(--steel);
+  /* Control outlines need 3:1 against the void. */
+  --border-control: 1px solid #5B6878;
+
+  --font-ui: var(--font-geist), "Helvetica Neue", Arial, sans-serif;
+  --font-heading: var(--font-geist), "Helvetica Neue", Arial, sans-serif;
+  --font-title: var(--font-geist), "Helvetica Neue", Arial, sans-serif;
+  --font-section: var(--font-geist), "Helvetica Neue", Arial, sans-serif;
+  --font-prose: var(--font-geist), "Helvetica Neue", Arial, sans-serif;
+  --font-code: var(--font-geist-mono), "Courier New", monospace;
+  --heading-line-height: 1.08;
+  --tracking-tight: -0.03em;
+  --tracking-wide: 0.02em;
+
+  background: var(--surface-page);
+  color: var(--text-primary);
+  font-family: var(--font-ui);
+}
+
+/*
+ * Pages that still name paper primitives directly instead of semantic tokens.
+ * Remove the attribute from a page once its styles use semantic tokens.
+ */
+[data-theme='architecture'][data-paper-tokens='remapped'] {
+  --ink: var(--titanium);
+  --ink-soft: var(--titanium-soft);
+  --ink-muted: var(--titanium-soft);
+  --ink-faint: var(--titanium-muted);
+  --cream: var(--void);
+  --cream-light: var(--void);
+  --cream-warm: var(--graphite);
+  --cream-dark: var(--steel);
+  --cream-darker: var(--steel);
+}
+
+/*
+ * Older pages in this theme keep their markup but follow its type rules: sentence
+ * case, one family and no tracked labels. Remove the attribute from a page once
+ * its own styles comply. See the migration plan in docs/DESIGN_SYSTEM.md.
+ */
+main[data-type='migrating'] { --font-code: var(--font-ui); }
+main[data-type='migrating'] *:not(code, kbd, pre) { text-transform: none !important; }
+main[data-type='migrating'] :is(p, span, a, button, small, dt, dd, li, time):not(h1 *, h2 *) { letter-spacing: normal !important; }
+
+/* Overscroll and page transitions keep the canvas colour of the route. */
+html:has(main[data-theme='architecture']),
+body:has(main[data-theme='architecture']) {
+  background: var(--void);
+}
+
+[data-theme='architecture'] ::selection,
+[data-theme='architecture']::selection {
+  background: var(--intelligence);
+  color: var(--void);
+}
+
+main[data-theme='architecture'] h1,
+main[data-theme='architecture'] h2 {
+  font-weight: 500 !important;
+  letter-spacing: -0.04em !important;
+  line-height: 1.02 !important;
+}
+
+main[data-theme='architecture'] :is(h3, h4, .case-study-project-tile__title, .case-studies-index__category-title) {
+  font-weight: 500 !important;
+}
+
+/* The longest single-word project name has to fit beside its image. */
+main[data-theme='architecture'] .case-study-thumbnail-gallery .case-study-project-tile__title {
+  font-size: clamp(2.5rem, 5.4vw, 5.5rem);
+}
+
+main[data-theme='architecture'] .ui-page-intro__content > .ui-button { justify-self: start; }
+
+[data-theme='architecture'] .ui-button {
+  border: var(--border-control);
+  color: var(--text-primary);
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  text-transform: none;
+}
+
+[data-theme='architecture'] .ui-button:hover {
+  border-color: var(--titanium);
+  background: var(--surface-raised);
+  color: var(--titanium);
+}
+
+[data-theme='architecture'] .ui-button--primary {
+  border-color: var(--titanium);
+  background: var(--titanium);
+  color: var(--void);
+}
+
+[data-theme='architecture'] .ui-button--primary:hover {
+  border-color: var(--intelligence-bright);
+  background: var(--intelligence-bright);
+  color: var(--void);
+}
+
+[data-theme='architecture'] :focus-visible {
+  outline: 2px solid var(--intelligence-bright);
+  outline-offset: 3px;
 }
 
 body {
@@ -824,4 +964,68 @@ main.home-editorial {
   .gallery__grid {
     padding-inline: var(--section-inline-padding);
   }
+}
+
+/* Shared footer in the architecture theme: same structure, one type family, no ornament. */
+.footer[data-theme='architecture'] {
+  border-top: var(--border-light);
+  background: var(--surface-page);
+  color: var(--text-primary);
+}
+
+[data-theme='architecture'] .footer__top { min-height: 0; padding-bottom: var(--space-7); border-bottom: var(--border-light); }
+[data-theme='architecture'] .footer__top-panel,
+[data-theme='architecture'] .footer__column { border-color: transparent; }
+[data-theme='architecture'] .footer__column { padding-block: 0; }
+
+[data-theme='architecture'] .footer__back-panel { min-height: 0; padding-top: 0; justify-content: flex-start; }
+[data-theme='architecture'] .footer__back-top {
+  flex-direction: row;
+  align-self: flex-start;
+  gap: var(--space-2);
+  min-height: var(--touch-min);
+  color: var(--text-secondary);
+  font: 400 var(--text-sm)/1 var(--font-ui);
+}
+
+[data-theme='architecture'] .footer__back-top span:last-child,
+[data-theme='architecture'] .footer__legal a,
+[data-theme='architecture'] .footer__year {
+  color: inherit;
+  font: inherit;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+[data-theme='architecture'] .footer__column h2 {
+  margin-bottom: var(--space-3);
+  color: var(--text-primary);
+  font: 500 var(--text-sm)/1.4 var(--font-ui);
+  letter-spacing: -0.005em;
+  text-transform: none;
+}
+
+[data-theme='architecture'] .footer__column a { min-height: 2.5rem; color: var(--text-secondary); font-size: var(--text-sm); }
+[data-theme='architecture'] .footer__column a:hover { color: var(--accent); transform: none; }
+
+[data-theme='architecture'] .footer__name-lockup {
+  color: var(--text-primary);
+  font-size: var(--text-3xl);
+  font-weight: 500;
+  letter-spacing: -0.055em;
+  line-height: 0.98;
+  text-transform: none;
+}
+
+[data-theme='architecture'] .footer__meta { gap: var(--space-2); color: var(--text-secondary); font-size: var(--text-sm); }
+[data-theme='architecture'] .footer__legal a { display: inline-flex; align-items: center; min-height: var(--touch-min); }
+
+@media (max-width: 720px) {
+  [data-theme='architecture'] .footer__column { padding-block: var(--space-5); }
+}
+
+/* The curriculum prints as a document. The site around it does not. */
+@media print {
+  [data-testid='site-header'], .footer, .skip-link, .grain, .page-transition-overlay { display: none !important; }
+  html, body { background: #fff !important; }
 }

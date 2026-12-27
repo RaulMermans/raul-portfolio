@@ -14,9 +14,12 @@ export default function Footer({ locale = 'en' }: FooterProps) {
   const profileLabel = isSpanish ? 'Perfil y contacto' : 'Profile & contact'
   const profileLinks = [
     { label: isSpanish ? 'Sobre mí' : 'About', href: '/about' },
-    { label: isSpanish ? 'Contacto' : 'Contact', href: '/#contact', hash: '#contact' },
+    { label: 'CV', href: '/cv' },
+    { label: isSpanish ? 'Contacto' : 'Contact', href: '/#contact' },
   ]
   const workLinks = [
+    { label: isSpanish ? 'Arquitectura' : 'Architecture', href: '/#architecture' },
+    { label: isSpanish ? 'Portfolio técnico' : 'Technical portfolio', href: '/technical' },
     { label: isSpanish ? 'Casos de estudio' : 'Case Studies', href: '/case-studies' },
     { label: 'Apps', href: '/apps' },
     { label: isSpanish ? 'Fotografía' : 'Photography', href: '/photography' },
@@ -33,12 +36,12 @@ export default function Footer({ locale = 'en' }: FooterProps) {
   ]
 
   return (
-    <footer id="footer" className="footer">
+    <footer id="footer" className="footer" data-theme="architecture">
       <div className="footer__inner">
         <div className="footer__top">
           <div className="footer__top-panel footer__back-panel">
             <a href="#main-content" className="footer__back-top" aria-label={topLabel}>
-              <span className="footer__arrow" aria-hidden="true" />
+              <span aria-hidden="true">↑</span>
               <span>{topLabel}</span>
             </a>
           </div>
