@@ -277,9 +277,6 @@
   transition: background-color var(--transition-base) var(--ease-out), color var(--transition-base) var(--ease-out);
 }
 
-/* Near the right edge a label opens to the left of its pin. */
-.partLabels a[data-side='end'] span { right: -1px; left: auto; }
-
 .partLabels a:hover span { border-color: var(--titanium-soft); }
 .partLabels a[data-active='true'] { z-index: 1; }
 .partLabels a[data-active='true'] span { border-color: var(--titanium); background: var(--titanium); color: var(--void); }

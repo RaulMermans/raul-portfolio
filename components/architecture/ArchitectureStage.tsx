@@ -90,7 +90,8 @@ export default function ArchitectureStage({ locale, view, onHover, onSelect, pos
       const anchor = structure.partAnchors[label.dataset.partLabel as keyof Structure['partAnchors']]
       if (!anchor) continue
       const [x, y] = locate(anchor, structure)
-      label.dataset.side = x + (label.firstElementChild as HTMLElement).offsetWidth > size ? 'end' : 'start'
+      const plate = label.firstElementChild as HTMLElement
+      plate.style.translate = `${Math.min(0, size - x - plate.offsetWidth).toFixed(1)}px`
       label.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`
     }
   }, [])
