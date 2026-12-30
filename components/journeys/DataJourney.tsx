@@ -3,7 +3,7 @@
 import { type CSSProperties, useMemo, useState } from 'react'
 import { journeys } from '@/data/journeys'
 import { DATA_STAGES, RULES, type DataStage, type ProcessedRecord, process, report } from '@/lib/journeys/data-journey'
-import type { Locale } from '@/lib/i18n'
+import { type Locale, localizePath } from '@/lib/i18n'
 import { Proof, StepControls } from './JourneyShell'
 import styles from './Journeys.module.css'
 
@@ -62,7 +62,7 @@ function layout(stage: DataStage, checked: boolean): Map<string, Box> {
   return place
 }
 
-export default function DataJourney({ locale }: { locale: Locale }) {
+export default function DataJourney({ locale, embedded = false }: { locale: Locale; embedded?: boolean }) {
   const c = journeys[locale]
   const t = c.data
   const money = euros(locale)
@@ -166,7 +166,7 @@ export default function DataJourney({ locale }: { locale: Locale }) {
             </>
           )}
           <StepControls locale={locale} onPrevious={step > 0 ? () => setStep(step - 1) : undefined} onNext={step < DATA_STAGES.length - 1 ? () => setStep(step + 1) : undefined}>
-            <a href={`#${PART[stage]}`}>{c.inStructure}</a>
+            <a href={embedded ? `${localizePath('/', locale)}#${PART[stage]}` : `#${PART[stage]}`}>{c.inStructure}</a>
           </StepControls>
         </div>
       </div>
@@ -187,7 +187,7 @@ export default function DataJourney({ locale }: { locale: Locale }) {
           </div>
           <p>{t.accounting(report(RECORDS, true))}. {t.reading(money(report(RECORDS, true).gap), report(RECORDS, true).held, money(report(RECORDS, true).heldAmount))}</p>
         </details>
-        <Proof locale={locale} items={[{ system: 'cortex-aion', text: t.proof, limit: t.limit }]} />
+        {!embedded && <Proof locale={locale} items={[{ system: 'cortex-aion', text: t.proof, limit: t.limit }]} />}
       </div>
     </section>
   )

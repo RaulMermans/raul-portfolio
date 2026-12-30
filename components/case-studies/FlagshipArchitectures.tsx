@@ -103,7 +103,7 @@ function CortexAionArchitecture({ locale }: { locale: Locale }) {
         </div>
       </div>
 
-      <DataJourney locale={locale} />
+      <DataJourney locale={locale} embedded />
     </div>
   )
 }
