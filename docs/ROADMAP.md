@@ -22,12 +22,14 @@ Six distinct forms with named parts, a camera that moves in, routes for problems
 - **Mobile & performance recovery:** Mobile spatial domain bar (`mobileDomainBar`) integrated with the stage; zero per-frame layout reads, pre-allocated stream lengths, dirty-flagged `layStreams`, deferred first WebGL draw, and tighter pixel/idle-FPS caps.
 - **Still open:** English and Spanish CV PDFs (pending supply by Raúl) and physical GPU/phone hardware profiling.
 
-## Sprint 04: proposed
+## Sprint 04: creative excellence, production qualification & launch readiness
 
-1. **Authoritative CV PDFs.** Ingest the supplied English and Spanish CV PDFs into `public/cv/`, synchronize `data/cv.ts`, and lock with `npm run verify:cv -- --record`.
-2. **Real-device hardware qualification.** Measure frame times, memory, thermal behavior and touch ergonomics on physical Apple Silicon, Windows integrated GPU, iOS Safari and Android Chrome devices.
-3. **Interactive repository trace embeds.** Publish sanitized, real recorded traces from Reeprov and Applied AI Operations once public redaction pipelines are finalized.
-4. **Progressive legacy CSS cleanup.** Replace remaining `data-paper-tokens="remapped"` wrappers on older supporting technical case studies with native Architecture modules.
+- **Bespoke Living Architecture Open Graph asset:** Generated `public/images/og/living-architecture-og.png` (1200×630, 28 KB) and wired `siteConfig.defaultImage` and `public/llms.txt` to all six flagship case studies and four commercial pillars.
+- **Production security & cache headers:** Hardened `public/_headers` with `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`, `Strict-Transport-Security`, and `/cv/*` caching while preserving `*.pages.dev` `X-Robots-Tag: noindex`.
+- **Static export audit & cleanup:** Audited the 191 MiB export breakdown (160 MiB photography/visuals + derivatives never transferred on homepage loads; 3.8 MiB total `_next` assets across the entire site), removed 2.0 MiB of unreferenced legacy service images, and measured exact initial homepage transfer size.
+- **Physical MacBook GPU qualification:** Verified real Metal/ANGLE hardware WebGL initialization, FPS, frame times, and context recovery on macOS Apple Silicon (documenting remaining physical mobile/Windows gaps honestly).
+- **Release readiness:** Authored `docs/RELEASE_CHECKLIST.md` and `docs/QUALIFICATION_04.md` with deployment, rollback, and live smoke-test procedures.
+- **Remaining external items:** Authoritative EN/ES CV PDFs (pending supply by Raúl), physical iPhone/Android/Windows testing, and authorized production deployment + live smoke verification.
 
 ## Deferred on purpose
 

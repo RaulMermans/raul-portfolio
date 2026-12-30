@@ -1,3 +1,11 @@
+# Security headers for all routes.
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+
 # Next.js fingerprints these assets, so long browser caching is safe.
 /_next/static/*
   Cache-Control: public, max-age=31536000, immutable
@@ -5,6 +13,10 @@
 # Photography and other public images keep stable URLs across releases.
 /images/*
   Cache-Control: public, max-age=86400
+
+# CV PDFs keep a shorter cache so updates propagate quickly once published.
+/cv/*
+  Cache-Control: public, max-age=3600
 
 # Keep the Pages hostnames out of search results during staging and after cutover.
 https://:project.pages.dev/*
