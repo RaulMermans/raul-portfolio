@@ -30,7 +30,7 @@ export default function CaseStudyCategoryPage({ categorySlug }: CaseStudyCategor
   return (
     <>
       <Header locale={locale} />
-      <main id="main-content" className="case-study-category-detail">
+      <main id="main-content" className="case-study-category-detail" data-theme="architecture" data-paper-tokens="remapped" data-type="migrating">
         <header className="case-study-category-detail__header">
           <Link href={localizePath('/case-studies', locale)} className="case-study-category-detail__back">
             {backLabel}

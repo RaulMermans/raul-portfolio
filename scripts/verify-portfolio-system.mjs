@@ -132,11 +132,26 @@ for (const contractAttribute of [
   requireText(caseStudyHero, contractAttribute)
 }
 
+const flagshipCaseStudyPages = [
+  'reeprov',
+  'cortex-aion',
+  'applied-ai-operations',
+  'iris',
+  'halo-control',
+  'opstwin',
+]
+
+for (const slug of flagshipCaseStudyPages) {
+  const page = `app/(es)/case-studies/${slug}/page.tsx`
+  if (!read(page).includes('FlagshipCaseStudy')) {
+    failures.push(`${slug} must render FlagshipCaseStudy in the Living Architecture theme.`)
+  }
+}
+
 const fullCaseStudyPages = [
   'ai-sports',
   'remoria',
   'relay',
-  'opstwin',
   'searchsignal',
   'campaign-pulse',
   'demandos',

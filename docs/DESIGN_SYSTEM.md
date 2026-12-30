@@ -8,8 +8,8 @@ Components consume semantic tokens (`--surface-*`, `--text-*`, `--accent`, `--bo
 
 | Theme | Where | Applied with |
 | --- | --- | --- |
-| Architecture (dark) | Home, header and footer on every page, CV, technical, about, services, case-study index, apps index | `data-theme="architecture"` |
-| Editorial paper (light) | Case-study details, app details, photography, visuals, creative, legal | default |
+| Architecture (dark) | Home, header and footer on every page, CV, technical, about, services, case-study index, apps index, flagship & technical case studies, app details | `data-theme="architecture"` |
+| Editorial paper (light) | Creative case studies (Remoria, AI Sports, Campaign Sandbox), photography, visuals, creative, legal | default |
 
 The paper theme is the archive. Its pages keep their art direction until they are migrated (see [ROADMAP](ROADMAP.md)). Do not mix themes inside one `main`.
 
@@ -22,13 +22,12 @@ Older pages in the architecture theme also carry `data-type="migrating"`. It app
 | Order | Pages | State | What is left |
 | --- | --- | --- | --- |
 | 1 | Home, header, footer, CV | Native | Nothing |
-| 2 | Technical, about, apps index, case-study index | Theme and type aligned | Remove numbering and eyebrows, centred titles, card tracks |
-| 3 | Service pages | Theme and type aligned | Rewrite structure around problem, response, evidence |
-| 4 | AI, software and data case studies, app details | Paper | Move to the theme one family at a time, keeping evidence and screenshots |
-| 5 | Creative, photography, visuals, creative case studies | Paper, by design | Stay editorial under the shared header and footer |
-| 6 | Legal | Paper | Move with step 4 |
-
-Until step 4 is done, opening a technical case study from the dark index changes to a light page. That is the most visible remaining break.
+| 2 | Technical, about, apps index, case-study index | Theme and type aligned | Progressive cleanup of legacy wrappers |
+| 3 | Service pages (4 commercial pillars + brand systems) | Native Architecture | Nothing |
+| 4 | Flagship engineering case studies (Reeprov, Cortex Aion, Applied AI Operations, IRIS, HALO Control, OpsTwin) | Native Architecture | Nothing |
+| 5 | Supporting technical case studies & app details | Theme and type aligned (`data-paper-tokens="remapped"`) | Optional progressive cleanup of legacy CSS rules |
+| 6 | Creative, photography, visuals, creative case studies | Paper, by design | Stay editorial under the shared header and footer |
+| 7 | Legal | Paper | Low-priority cleanup |
 
 ## Architecture palette
 

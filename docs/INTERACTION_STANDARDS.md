@@ -39,7 +39,7 @@ A packet that reaches a gate waits, changes tone and continues. On a route only 
 
 ## Demonstrations
 
-Two journeys live in `lib/journeys` (calculation), `data/journeys.ts` (text) and `components/journeys` (page). Their contract:
+Three deterministic demonstrations live in `lib/journeys` (calculation), `data/journeys.ts` + `data/ops-simulation.ts` (text) and `components/journeys` (page): the Data Journey, the Agent Execution Journey, and the OpsTwin-inspired Operational Scenario Simulation (`#ops-simulation`, also embedded in `/case-studies/opstwin`). Their contract:
 
 1. Every figure on screen is calculated from the fixture by tested code. None is typed into the text.
 2. Same input, same result. No model, no network, no clock and no randomness.
@@ -74,9 +74,10 @@ The scene is a dynamic import without textures, shadow maps or post-processing. 
 | Scene chunk, gzip, loaded when idle | 145 KB | 140 KB | 140 KB |
 | HTML, gzip | 35 KB | 18 KB | 30 KB |
 | Layout shift | 0.01 | 0 | 0 |
-| Frames per second, at most | 60 while the view moves, 30 otherwise | 40 | 60 / 30 |
-| Canvas pixels, at most | 4.6 million, ratio at most 2 | Square stage | Full screen |
+| Frames per second, at most | 60 while the view moves, 20 while flowing idle | 40 | 60 / 30 (Sprint 03: 60 / 20) |
+| Canvas pixels, at most | 2.8 million, ratio at most 1.75 | Square stage | 4.6M (Sprint 03: 2.8M) |
 | Draw calls while off screen | 0 | 0 | 0 |
+| Per-frame layout reads / allocations | 0 | — | Sprint 03: cached label widths, pre-allocated stream lengths, dirty-flagged `layStreams` |
 
 The page grew because of the parts, the problem explorer and two journeys in two languages. The full-screen canvas costs more pixels than the earlier square, which the pixel limit contains. Frame times on real graphics hardware have not been measured.
 

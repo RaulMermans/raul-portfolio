@@ -330,6 +330,9 @@ export default function RelayCaseStudyPage() {
       <main
         id="main-content"
         className={`case-study-page-new case-study-page-new--relay case-study-page-new--${presentationFamily} ${styles.page}`}
+        data-theme="architecture"
+        data-paper-tokens="remapped"
+        data-type="migrating"
       >
         <section
           className={styles.hero}

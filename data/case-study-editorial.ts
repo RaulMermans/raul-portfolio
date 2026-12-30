@@ -17,11 +17,14 @@ type EditorialMeta = {
 }
 
 export const CASE_STUDY_ORDER = [
+  'reeprov',
+  'cortex-aion',
+  'applied-ai-operations',
   'iris',
-  'local-ai-coding-agent',
   'halo-control',
-  'demandos',
   'opstwin',
+  'local-ai-coding-agent',
+  'demandos',
   'searchsignal',
   'data-brief-ai',
   'relay',
@@ -38,6 +41,69 @@ export const CASE_STUDY_ORDER = [
 ] as const
 
 export const caseStudyEditorial: Record<string, EditorialMeta> = {
+  reeprov: {
+    category: { en: 'AI reliability & replay', es: 'Fiabilidad de IA y repetición' },
+    proofTags: { en: ['Public beta 0.2.0-beta.1', 'Apache-2.0', 'INC-2041 synthetic test'], es: ['Beta pública 0.2.0-beta.1', 'Apache-2.0', 'Prueba sintética INC-2041'] },
+    snapshot: {
+      en: {
+        problem: 'An agent trace shows what happened after a failure, but rarely lets engineers safely reproduce why or verify a fix before release.',
+        system: 'Local-first capture, deterministic replay, checkpoint branching and side-by-side evaluation for external agents.',
+        proof: 'Public Apache-2.0 repository (0.2.0-beta.1) and documented synthetic incident INC-2041 moving from 1/5 to 5/5 checks.',
+        value: 'Turns agent debugging into a repeatable regression workflow without triggering live side effects.',
+        limitation: 'Local-first public beta; synthetic acceptance evidence is not a production success rate and published SDK packages remain 0.1.0-beta.1.',
+      },
+      es: {
+        problem: 'Una traza muestra qué ocurrió tras un fallo de un agente, pero rara vez permite reproducirlo con seguridad ni probar la corrección antes de publicar.',
+        system: 'Captura local-first, repetición determinista, bifurcación en puntos de control y evaluación comparativa para agentes externos.',
+        proof: 'Repositorio público Apache-2.0 (0.2.0-beta.1) e incidente sintético documentado INC-2041 pasando de 1/5 a 5/5 comprobaciones.',
+        value: 'Convierte la depuración de agentes en un flujo repetible de regresión sin efectos secundarios en vivo.',
+        limitation: 'Beta pública local-first; la prueba sintética no es una tasa de éxito en producción y los paquetes SDK publicados siguen en 0.1.0-beta.1.',
+      },
+    },
+    related: ['applied-ai-operations', 'iris', 'halo-control'],
+  },
+  'cortex-aion': {
+    category: { en: 'Governed BI & AI', es: 'BI gobernada e IA' },
+    proofTags: { en: ['Release candidate 0.9.0-rc.1', 'Read-only adapters', 'CI verified'], es: ['Versión candidata 0.9.0-rc.1', 'Adaptadores de solo lectura', 'Verificado en CI'] },
+    snapshot: {
+      en: {
+        problem: 'Dashboards report drops in revenue without explaining whether customers left, a pipeline broke, or a metric definition changed.',
+        system: 'Governed metric layer with quarantine reconciliation, read-only Databricks/Data Factory adapters, and an evidence-only AI analyst.',
+        proof: 'Automated CI for workflows, statistics, backup and recovery, plus historical 105,275-record academic lakehouse reconciliation.',
+        value: 'Keeps business reporting auditable from source table to AI explanation and human approval.',
+        limitation: 'Screens show synthetic data, the private Azure instance supports a single owner, and no repository licence file is published yet.',
+      },
+      es: {
+        problem: 'Los paneles muestran caídas de ingresos sin explicar si se fueron clientes, falló un pipeline o cambió una definición de métrica.',
+        system: 'Capa gobernada de métricas con conciliación en cuarentena, adaptadores de solo lectura y analista de IA ligado a evidencia.',
+        proof: 'CI automatizada para flujos, estadística, copia y recuperación, junto a una conciliación académica histórica de 105.275 registros.',
+        value: 'Mantiene el reporting auditable desde la tabla de origen hasta la explicación con IA y la aprobación humana.',
+        limitation: 'Las pantallas usan datos sintéticos, la instancia privada en Azure admite un único propietario y el repositorio aún no tiene archivo de licencia.',
+      },
+    },
+    related: ['relay', 'demandos', 'opstwin'],
+  },
+  'applied-ai-operations': {
+    category: { en: 'Governed AI workflows', es: 'Flujos de IA gobernados' },
+    proofTags: { en: ['Release candidate 1.0.0-rc.1', 'MIT', 'Injection gate test'], es: ['Versión candidata 1.0.0-rc.1', 'MIT', 'Prueba de inyección'] },
+    snapshot: {
+      en: {
+        problem: 'Models draft well from case files but are unsafe at executing consequential writes directly.',
+        system: 'Governed workflow engine that pauses before external writes, binds human approval to exact payloads, and logs edits as regression tests.',
+        proof: 'Documented injected-instruction test where a small local model obeyed the injection in its draft, but the gate held and wrote nothing.',
+        value: 'Reduces repetitive operational drafting while keeping write authority explicit, auditable and idempotent.',
+        limitation: 'Tested on synthetic workflows; not yet published on npm and external adoption is unverified.',
+      },
+      es: {
+        problem: 'Los modelos redactan bien a partir de expedientes, pero son inseguros ejecutando escrituras relevantes de forma directa.',
+        system: 'Motor de flujos gobernados que se detiene antes de escribir, vincula la aprobación al contenido exacto y guarda ediciones como pruebas de regresión.',
+        proof: 'Prueba documentada de instrucción inyectada donde un modelo local obedeció la inyección en el borrador, pero el control lo retuvo sin escribir nada.',
+        value: 'Reduce trabajo repetitivo de redacción manteniendo la autoridad de escritura explícita, auditable e idempotente.',
+        limitation: 'Probado en flujos sintéticos; aún no está en npm y su uso fuera del proyecto no está verificado.',
+      },
+    },
+    related: ['reeprov', 'iris', 'relay'],
+  },
   'halo-control': {
     category: { en: 'Local AI infrastructure', es: 'Infraestructura de IA local' },
     proofTags: { en: ['Public architecture', 'Synthetic Control Room', 'Physical pilot record'], es: ['Arquitectura pública', 'Control Room sintética', 'Registro del piloto físico'] },

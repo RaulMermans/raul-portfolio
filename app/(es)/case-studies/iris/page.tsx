@@ -1,17 +1,18 @@
 import type { Metadata } from 'next'
-import IndependentSystemCaseStudy from '@/components/case-studies/IndependentSystemCaseStudy'
-import { getIndependentSystem } from '@/data/independent-systems'
+import FlagshipCaseStudy from '@/components/case-studies/FlagshipCaseStudy'
+import { getProjectEvidence } from '@/data/project-evidence'
 import { buildPageMetadata } from '@/lib/metadata'
 
-const system = getIndependentSystem('iris', 'es')
+const record = getProjectEvidence('iris')
+
 export const metadata: Metadata = buildPageMetadata({
   title: 'IRIS',
-  description: system.summary,
+  description: record.summary.es,
   path: '/case-studies/iris',
   locale: 'es',
-  image: { url: system.socialImage, width: 1200, height: 800, alt: 'IRIS' },
+  image: { url: '/images/case-studies/iris/architecture.png', width: 1200, height: 800, alt: 'IRIS' },
 })
 
 export default function Page() {
-  return <IndependentSystemCaseStudy slug="iris" />
+  return <FlagshipCaseStudy id="iris" />
 }

@@ -1,11 +1,23 @@
 import { expect, test } from '@playwright/test'
 
-const caseStudySlugs = [
+const flagshipSlugs = new Set([
+  'reeprov',
+  'cortex-aion',
+  'applied-ai-operations',
   'iris',
-  'local-ai-coding-agent',
   'halo-control',
-  'demandos',
   'opstwin',
+])
+
+const caseStudySlugs = [
+  'reeprov',
+  'cortex-aion',
+  'applied-ai-operations',
+  'iris',
+  'halo-control',
+  'opstwin',
+  'local-ai-coding-agent',
+  'demandos',
   'searchsignal',
   'data-brief-ai',
   'relay',
@@ -39,7 +51,7 @@ for (const locale of ['es', 'en'] as const) {
         await page.goto(`${prefix}/case-studies/${slug}`, { waitUntil: 'domcontentloaded' })
 
         const titleSizes = await page
-          .locator('main .data-brief-section h2, main .searchsignal-heading h2, main .searchsignal-final h2')
+          .locator('main .data-brief-section h2, main .searchsignal-heading h2, main .searchsignal-final h2, main[data-flagship-case-study] section h2')
           .evaluateAll(headings =>
             headings.map(heading => Number.parseFloat(getComputedStyle(heading).fontSize))
           )
@@ -157,12 +169,20 @@ for (const locale of ['es', 'en'] as const) {
 
       await expect(hero.locator(`a[href="${expectedIndex}"]`)).toHaveCount(0)
 
-      const snapshotFacts = page.locator('.case-study-snapshot__facts > div')
-      await expect(
-        snapshotFacts,
-        `${slug} should expose five snapshot facts`
-      ).toHaveCount(5)
-      await expect(snapshotFacts.locator('dt')).toHaveText(expectedLabels)
+      if (flagshipSlugs.has(slug)) {
+        await expect(page.locator('main')).toHaveAttribute('data-theme', 'architecture')
+        await expect(page.locator('#problem')).toBeAttached()
+        await expect(page.locator('#architecture')).toBeAttached()
+        await expect(page.locator('#evidence')).toBeAttached()
+        await expect(page.locator('#limitations')).toBeAttached()
+      } else {
+        const snapshotFacts = page.locator('.case-study-snapshot__facts > div')
+        await expect(
+          snapshotFacts,
+          `${slug} should expose five snapshot facts`
+        ).toHaveCount(5)
+        await expect(snapshotFacts.locator('dt')).toHaveText(expectedLabels)
+      }
 
       expect(
         await page.locator('.case-study-next-new__card').count(),
@@ -467,8 +487,8 @@ for (const locale of ['es', 'en'] as const) {
 
     await page.goto(`${prefix}/case-studies/halo-control/`, { waitUntil: 'domcontentloaded' })
     await expect(page.getByText(locale === 'en'
-      ? /Operator-supervised AMD Halo hardware pilot exercised/
-      : /Piloto supervisado en hardware AMD Halo/)).toBeVisible()
+      ? /Supervised physical pilot/
+      : /Piloto físico supervisado/)).toBeVisible()
 
     await page.goto(`${prefix}/case-studies/local-ai-coding-agent/`, { waitUntil: 'domcontentloaded' })
     await expect(page.getByText(locale === 'en'

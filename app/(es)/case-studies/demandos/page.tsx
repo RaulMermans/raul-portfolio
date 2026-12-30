@@ -607,6 +607,9 @@ export default function DemandOsPage() {
       <main
         id="main-content"
         className="case-study-page-new case-study-page-new--data-brief case-study-page-new--demandos"
+        data-theme="architecture"
+        data-paper-tokens="remapped"
+        data-type="migrating"
       >
         <section
           className="data-brief-hero demandos-hero"

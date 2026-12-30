@@ -35,6 +35,6 @@ test.describe('Canonical document contract', () => {
     const groups = page.locator('.case-study-gallery-group')
     await expect(groups).toHaveCount(1)
     await expect(groups.nth(0).getByRole('heading')).toHaveText('Selected systems and archive')
-    await expect(groups.nth(0).locator('[data-mobile-audit="case-study-card"]').first()).toHaveAttribute('href', '/en/case-studies/iris/')
+    await expect(groups.nth(0).locator('[data-mobile-audit="case-study-card"]').first()).toHaveAttribute('href', '/en/case-studies/reeprov/')
   })
 })

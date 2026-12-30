@@ -77,16 +77,27 @@ for (const locale of ['en', 'es'] as const) {
       const path = `${prefix}/case-studies/${slug}/`
       await page.goto(path, { waitUntil: 'networkidle' })
       await expect(page.locator('h1')).toHaveText(independentSystems[slug].title)
-      const tagline = await page.locator('.data-brief-hero__subtitle').boundingBox()
-      expect(tagline!.height).toBeLessThanOrEqual(page.viewportSize()!.height * 0.35)
-      if ('repository' in independentSystems[slug]) {
-        await expect(page.locator(`main a[href="${independentSystems[slug].repository}"]`)).toHaveCount(1)
+      const isFlagship = slug === 'iris' || slug === 'halo-control'
+      if (isFlagship) {
+        const tagline = await page.locator('[data-case-study-hero-tagline]').boundingBox()
+        expect(tagline!.height).toBeLessThanOrEqual(page.viewportSize()!.height * 0.35)
+        if ('repository' in independentSystems[slug]) {
+          await expect(page.locator(`main a[href="${independentSystems[slug].repository}"]`).first()).toBeVisible()
+        }
+        await expect(page.locator('[data-case-study-mini-nav] a')).toHaveCount(5)
+        await expect(page.locator('#limitations')).toBeAttached()
       } else {
-        await expect(page.locator('main .data-brief-hero .data-brief-actions a')).toHaveCount(0)
+        const tagline = await page.locator('.data-brief-hero__subtitle').boundingBox()
+        expect(tagline!.height).toBeLessThanOrEqual(page.viewportSize()!.height * 0.35)
+        if ('repository' in independentSystems[slug]) {
+          await expect(page.locator(`main a[href="${independentSystems[slug].repository}"]`)).toHaveCount(1)
+        } else {
+          await expect(page.locator('main .data-brief-hero .data-brief-actions a')).toHaveCount(0)
+        }
+        await expect(page.locator('.case-study-snapshot')).toHaveCount(1)
+        await expect(page.locator('[data-case-study-mini-nav] a')).toHaveCount(5)
+        await expect(page.locator('#boundaries')).toBeAttached()
       }
-      await expect(page.locator('.case-study-snapshot')).toHaveCount(1)
-      await expect(page.locator('[data-case-study-mini-nav] a')).toHaveCount(5)
-      await expect(page.locator('#boundaries')).toBeAttached()
       const altLocale = locale === 'en' ? 'es' : 'en'
       const equivalent = switchLocalePath(path, altLocale)
       await expect(page.locator(`a[href="${equivalent}/"]`).first()).toBeAttached()
@@ -122,7 +133,7 @@ for (const locale of ['en', 'es'] as const) {
     await expect(page.locator('[data-mobile-audit="case-study-card"]')).toHaveCount(PROJECT_EXPERIENCE.length)
     const hrefs = await page.locator('[data-mobile-audit="case-study-card"]').evaluateAll((cards) => cards.map((card) => card.getAttribute('href')))
     expect(new Set(hrefs).size).toBe(PROJECT_EXPERIENCE.length)
-    for (const [category, count] of [['creative-work', 3], ['ai-systems', 6], ['software-products', 4], ['data-analytics', 5]] as const) {
+    for (const [category, count] of [['creative-work', 3], ['ai-systems', 8], ['software-products', 4], ['data-analytics', 6]] as const) {
       const selector = page.locator(`[data-category-selector="${category}"]`)
       await selector.click()
       await expect(selector).toHaveAttribute('aria-pressed', 'true')

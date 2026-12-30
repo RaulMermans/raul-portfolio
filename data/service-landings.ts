@@ -55,10 +55,10 @@ const englishLandings: ServiceLanding[] = [
     locale: 'en',
     href: '/en/services/web-development',
     alternateHref: '/services/desarrollo-web',
-    title: 'Web Development & Digital Experiences',
-    eyebrow: 'Web Development',
+    title: 'Custom Software & Technical Collaboration',
+    eyebrow: 'Custom Software',
     description:
-      'I design and build accessible websites and landing pages with clear content, responsive layouts, and an obvious next step.',
+      'I design and build internal software, engineering prototypes and web products around how a team actually works, with clean data models, permissions and maintainable code.',
     metaTitle: 'Web Development and Digital Experiences: Raúl Mermans',
     metaDescription:
       'Web development for brand sites, landing pages, and digital experiences. Build clear, responsive, accessible websites with strong structure and conversion paths.',
@@ -179,7 +179,7 @@ const englishLandings: ServiceLanding[] = [
     cta: {
       title: 'Need a site that makes the offer clear?',
       body: 'Send a short note about the business, audience, current site, and the next step you want visitors to take.',
-      emailLabel: 'Send a Web Brief',
+      emailLabel: 'Discuss a project',
       linkedinLabel: 'Connect on LinkedIn',
     },
   },
@@ -188,10 +188,10 @@ const englishLandings: ServiceLanding[] = [
     locale: 'en',
     href: '/en/services/ai-integrations',
     alternateHref: '/services/integraciones-ia',
-    title: 'AI Systems & Workflow Design',
-    eyebrow: 'AI Systems',
+    title: 'Automation & Software Integration',
+    eyebrow: 'Automation & Integration',
     description:
-      'I design AI workflows for specific tasks, with clear inputs, tool limits, evaluation, and human approval where it matters.',
+      'I connect existing business software, automate repetitive operational workflows, and place human approval gates wherever a mistake would be costly.',
     metaTitle: 'AI Systems and Workflow Design: Raúl Mermans',
     metaDescription:
       'AI systems, agentic workflows and internal tools with evaluation, governance and human review.',
@@ -339,7 +339,7 @@ const englishLandings: ServiceLanding[] = [
     cta: {
       title: 'Have a creative system worth extending?',
       body: 'Send a short note with the process, tool, workflow, or brand system you want to improve with AI. I’ll review the context and suggest the clearest next step.',
-      emailLabel: 'Send Creative Systems Brief',
+      emailLabel: 'Discuss a project',
       linkedinLabel: 'Connect on LinkedIn',
     },
   },
@@ -549,7 +549,7 @@ const englishLandings: ServiceLanding[] = [
     cta: {
       title: 'Have a creative system worth extending?',
       body: 'Send a short note with the process, tool, workflow, or brand system you want to improve with AI. I’ll review the context and suggest the clearest next step.',
-      emailLabel: 'Send Creative Systems Brief',
+      emailLabel: 'Discuss a project',
       linkedinLabel: 'Connect on LinkedIn',
     },
   },
@@ -558,10 +558,10 @@ const englishLandings: ServiceLanding[] = [
     locale: 'en',
     href: '/en/services/product-prototypes',
     alternateHref: '/services/prototipos-producto-ia',
-    title: 'AI Systems & Digital Products',
-    eyebrow: 'Product Prototyping',
+    title: 'AI Systems & Applications',
+    eyebrow: 'AI Systems',
     description:
-      'I prototype AI agents and digital tools with defined tasks, tool limits, and review points. The prototype tests the workflow before a larger build.',
+      'I design and develop AI assistants, agentic workflows and intelligent internal applications with bounded tools, evaluation and explicit reliability checks.',
     metaTitle: 'AI Systems and Digital Products: Raúl Mermans',
     metaDescription:
       'Fast product prototypes, internal tools, dashboards, and AI-powered workflow surfaces for testing service ideas and system logic.',
@@ -692,7 +692,7 @@ const englishLandings: ServiceLanding[] = [
     cta: {
       title: 'Have a creative system worth extending?',
       body: 'Send a short note with the process, tool, workflow, or brand system you want to improve with AI. I’ll review the context and suggest the clearest next step.',
-      emailLabel: 'Send Creative Systems Brief',
+      emailLabel: 'Discuss a project',
       linkedinLabel: 'Connect on LinkedIn',
     },
   },
@@ -704,10 +704,10 @@ const spanishLandings: ServiceLanding[] = [
     locale: 'es',
     href: '/services/desarrollo-web',
     alternateHref: '/en/services/web-development',
-    title: 'Desarrollo Web y Experiencias Digitales',
-    eyebrow: 'Desarrollo Web',
+    title: 'Software a medida y colaboración técnica',
+    eyebrow: 'Software a medida',
     description:
-      'Diseño y construyo webs y páginas de campaña accesibles, con contenido claro, diseños adaptables y un siguiente paso evidente.',
+      'Diseño y construyo software interno, prototipos de ingeniería y productos web adaptados a cómo trabaja el equipo, con modelos de datos claros, permisos y código mantenible.',
     metaTitle: 'Desarrollo Web y Experiencias Digitales: Raúl Mermans',
     metaDescription:
       'Desarrollo web para sitios de marca, landing pages y experiencias digitales. Webs claras, responsive y accesibles con estructura y caminos de conversión.',
@@ -828,7 +828,7 @@ const spanishLandings: ServiceLanding[] = [
     cta: {
       title: '¿Necesitas una web que haga clara la propuesta?',
       body: 'Envía una nota breve sobre el negocio, la audiencia, la web actual y el siguiente paso que quieres que dé la persona.',
-      emailLabel: 'Enviar brief web',
+      emailLabel: 'Hablar de un proyecto',
       linkedinLabel: 'Conectar en LinkedIn',
     },
   },
@@ -837,10 +837,10 @@ const spanishLandings: ServiceLanding[] = [
     locale: 'es',
     href: '/services/integraciones-ia',
     alternateHref: '/en/services/ai-integrations',
-    title: 'Sistemas de IA y diseño de flujos',
-    eyebrow: 'Sistemas de IA',
+    title: 'Automatización e integración de software',
+    eyebrow: 'Automatización e integración',
     description:
-      'Diseño flujos de IA para tareas concretas, con entradas claras, límites para las herramientas, evaluación y aprobación humana cuando hace falta.',
+      'Conecto el software existente del negocio, automatizo flujos operativos repetitivos y sitúo controles de aprobación humana donde un error saldría caro.',
     metaTitle: 'Sistemas de IA y diseño de flujos: Raúl Mermans',
     metaDescription:
       'Sistemas de IA, flujos agénticos y herramientas internas con evaluación, gobierno y revisión humana.',
@@ -988,7 +988,7 @@ const spanishLandings: ServiceLanding[] = [
     cta: {
       title: '¿Tienes un sistema creativo que merece desarrollarse?',
       body: 'Envía una nota breve con el proceso, herramienta, flujo o sistema de marca que quieres mejorar con IA. Revisaré el contexto y te propondré el siguiente paso más claro.',
-      emailLabel: 'Enviar brief creativo',
+      emailLabel: 'Hablar de un proyecto',
       linkedinLabel: 'Conectar en LinkedIn',
     },
   },
@@ -1198,7 +1198,7 @@ const spanishLandings: ServiceLanding[] = [
     cta: {
       title: '¿Tienes un sistema creativo que merece desarrollarse?',
       body: 'Envía una nota breve con el proceso, herramienta, flujo o sistema de marca que quieres mejorar con IA. Revisaré el contexto y te propondré el siguiente paso más claro.',
-      emailLabel: 'Enviar brief creativo',
+      emailLabel: 'Hablar de un proyecto',
       linkedinLabel: 'Conectar en LinkedIn',
     },
   },
@@ -1207,10 +1207,10 @@ const spanishLandings: ServiceLanding[] = [
     locale: 'es',
     href: '/services/prototipos-producto-ia',
     alternateHref: '/en/services/product-prototypes',
-    title: 'Sistemas de IA y productos digitales',
-    eyebrow: 'Prototipado de Producto',
+    title: 'Sistemas y aplicaciones de IA',
+    eyebrow: 'Sistemas de IA',
     description:
-      'Prototipo agentes de IA y herramientas digitales con tareas definidas, límites para las herramientas y puntos de revisión. El prototipo prueba el flujo antes de una construcción mayor.',
+      'Diseño y desarrollo asistentes de IA, flujos agénticos y aplicaciones internas inteligentes con herramientas acotadas, evaluación y controles explícitos de fiabilidad.',
     metaTitle: 'Sistemas de IA y productos digitales: Raúl Mermans',
     metaDescription:
       'Prototipos rápidos, herramientas internas, paneles y superficies de flujo con IA para probar ideas de servicio y lógica de sistema.',
@@ -1341,7 +1341,7 @@ const spanishLandings: ServiceLanding[] = [
     cta: {
       title: '¿Tienes un sistema creativo que merece desarrollarse?',
       body: 'Envía una nota breve con el proceso, herramienta, flujo o sistema de marca que quieres mejorar con IA. Revisaré el contexto y te propondré el siguiente paso más claro.',
-      emailLabel: 'Enviar brief creativo',
+      emailLabel: 'Hablar de un proyecto',
       linkedinLabel: 'Conectar en LinkedIn',
     },
   },

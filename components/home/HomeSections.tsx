@@ -119,14 +119,14 @@ export function SelectedWork({ locale }: SectionProps) {
 const practiceCopy = {
   en: {
     title: 'Business first, then software',
-    body: 'I came to engineering through marketing, customers and commercial operations. I still start with the decision someone has to make, then design the system around it.',
+    body: 'I came to applied AI engineering from marketing, CRM and commercial operations across Spain and the US. That background keeps me anchored on the decision someone actually has to make: I connect the data, design the workflow, build the interface and test where it breaks before anything goes live.',
     about: 'About me', cv: 'View CV',
     creative: 'I also photograph and design. That practice has its own place on this site.', creativeLink: 'Photography and visual work',
     alt: 'Raúl Mermans holding a camera in front of dry hills.',
   },
   es: {
     title: 'Primero el negocio, después el software',
-    body: 'Llegué a la ingeniería desde el marketing, los clientes y las operaciones comerciales. Sigo empezando por la decisión que alguien tiene que tomar y diseño el sistema a su alrededor.',
+    body: 'Llegué a la ingeniería de IA aplicada desde el marketing, el CRM y las operaciones comerciales entre España y Estados Unidos. Ese recorrido me mantiene centrado en la decisión real que alguien tiene que tomar: conecto los datos, diseño el flujo, construyo la interfaz y compruebo dónde falla antes de ponerlo en marcha.',
     about: 'Sobre mí', cv: 'Ver CV',
     creative: 'También hago fotografía y diseño. Esa práctica tiene su propio espacio en esta web.', creativeLink: 'Fotografía y trabajo visual',
     alt: 'Raúl Mermans con una cámara delante de unas colinas secas.',

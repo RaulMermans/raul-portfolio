@@ -9258,3 +9258,136 @@ nav.case-study-mini-nav[data-case-study-mini-nav] a:focus-visible {
     padding-inline: var(--space-3);
   }
 }
+
+/* =============================================
+   LIVING ARCHITECTURE DARK-THEME MIGRATION OVERRIDES
+   Keeps legacy technical case studies WCAG AA compliant under
+   data-theme="architecture" without altering editorial paper routes.
+   ============================================= */
+main.case-study-page-new[data-theme='architecture'] {
+  background: var(--void) !important;
+  color: var(--titanium) !important;
+}
+
+main.case-study-page-new[data-theme='architecture'] section {
+  background: var(--void) !important;
+  color: var(--titanium) !important;
+}
+
+main.case-study-page-new[data-theme='architecture'] section:is(
+  .data-brief-section--dark,
+  .data-brief-section--light,
+  .searchsignal-band--dark,
+  .searchsignal-insight,
+  .blogagent-limitations,
+  .blogagent-closing,
+  #similar-system
+) {
+  background: var(--graphite) !important;
+  color: var(--titanium) !important;
+}
+
+main.case-study-page-new[data-theme='architecture'] :is(h1, h2, h3, h4, strong) {
+  color: var(--titanium) !important;
+}
+
+main.case-study-page-new[data-theme='architecture'] :is(p, li, dd, figcaption) {
+  color: var(--titanium-soft) !important;
+}
+
+main.case-study-page-new[data-theme='architecture'] :is(.ui-eyebrow, .case-study-hero-foundation__label) {
+  background: transparent !important;
+  color: var(--titanium-soft) !important;
+}
+
+main.case-study-page-new[data-theme='architecture'] :is(
+  article,
+  aside,
+  blockquote,
+  code,
+  .blogagent-lesson,
+  .demandos-comparison-table,
+  .demandos-comparison-table [role='row'],
+  .data-brief-principle-card,
+  .data-brief-card,
+  .data-brief-metric-card,
+  .campaign-pulse-flow > div,
+  .demandos-flow > li,
+  .benchmark-proof-strip > div,
+  .territoryops-stack > span,
+  .territoryops-roadmap > span,
+  .blogagent-component-grid > article
+) {
+  background: var(--graphite-raised) !important;
+  color: var(--titanium) !important;
+  border-color: var(--steel) !important;
+}
+
+main.case-study-page-new[data-theme='architecture'] :is(
+  article > span,
+  aside > span,
+  blockquote,
+  .blogagent-lesson span,
+  .blogagent-lesson .data-brief-eyebrow,
+  .demandos-comparison-table span,
+  .territoryops-roadmap > span,
+  .territoryops-roadmap small,
+  .data-brief-principle-card > span,
+  .campaign-pulse-flow > div > span,
+  .demandos-flow > li > span,
+  .benchmark-proof-strip > div > span,
+  .blogagent-component-grid > article > span,
+  .territoryops-stack > span
+) {
+  color: var(--titanium-soft) !important;
+}
+
+main.case-study-page-new[data-theme='architecture'] .campaign-pulse-reference a {
+  color: var(--intelligence-bright) !important;
+}
+
+main.case-study-page-new[data-theme='architecture'] .searchsignal-actions__secondary,
+main.case-study-page-new[data-theme='architecture'] .searchsignal-actions .ui-button {
+  background: var(--graphite-raised) !important;
+  color: var(--titanium) !important;
+  border-color: var(--titanium-soft) !important;
+}
+
+main.case-study-page-new[data-theme='architecture'] .case-study-snapshot__facts {
+  background: var(--steel) !important;
+}
+
+main.case-study-page-new[data-theme='architecture'] .case-study-snapshot__facts > div {
+  background: var(--void) !important;
+}
+
+main.case-study-page-new[data-theme='architecture'] .case-study-snapshot__facts > div:first-child {
+  background: var(--graphite) !important;
+}
+
+main.case-study-page-new[data-theme='architecture'] .case-study-snapshot__facts dt,
+main.case-study-page-new[data-theme='architecture'] .case-study-snapshot__facts > div:first-child dt {
+  color: var(--titanium-soft) !important;
+}
+
+main.case-study-page-new[data-theme='architecture'] .case-study-snapshot__facts dt span,
+main.case-study-page-new[data-theme='architecture'] .case-study-snapshot__facts > div:first-child dt span {
+  color: var(--intelligence-bright) !important;
+}
+
+main.case-study-page-new[data-theme='architecture'] .case-study-snapshot__facts dd,
+main.case-study-page-new[data-theme='architecture'] .case-study-snapshot__facts > div:first-child dd {
+  color: var(--titanium) !important;
+}
+
+main.case-study-page-new[data-theme='architecture'] .data-brief-button--primary {
+  background: var(--titanium) !important;
+  color: var(--void) !important;
+  border-color: var(--titanium) !important;
+}
+
+main.case-study-page-new[data-theme='architecture'] .data-brief-button:not(.data-brief-button--primary) {
+  background: transparent !important;
+  color: var(--titanium) !important;
+  border-color: var(--titanium-soft) !important;
+}

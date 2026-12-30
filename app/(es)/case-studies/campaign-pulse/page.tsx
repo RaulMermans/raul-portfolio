@@ -572,6 +572,9 @@ export default function CampaignPulsePage() {
       <main
         id="main-content"
         className="case-study-page-new case-study-page-new--campaign-pulse"
+        data-theme="architecture"
+        data-paper-tokens="remapped"
+        data-type="migrating"
       >
         <section
           className="campaign-pulse-hero"
