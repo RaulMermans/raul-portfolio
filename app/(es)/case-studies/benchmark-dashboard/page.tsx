@@ -696,6 +696,9 @@ export default function BenchmarkDashboardPage() {
       <main
         id="main-content"
         className="case-study-page-new case-study-page-new--benchmark"
+        data-theme="architecture"
+        data-paper-tokens="remapped"
+        data-type="migrating"
       >
         {/* ── HERO ── */}
         <section

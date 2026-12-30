@@ -62,6 +62,8 @@ export default function ArchitectureStage({ locale, view, onHover, onSelect, pos
   const canvas = useRef<HTMLCanvasElement>(null)
   const leaders = useRef(new Map<DomainId, SVGPolylineElement>())
   const names = useRef<HTMLDivElement>(null)
+  const plateWidths = useRef(new Map<HTMLElement, number>())
+  const stageWidth = useRef(0)
   const scene = useRef<ArchitectureScene | null>(null)
   const drag = useRef<{ id: number; x: number; y: number; moved: boolean } | null>(null)
   const visible = useRef(true)
@@ -72,9 +74,18 @@ export default function ArchitectureStage({ locale, view, onHover, onSelect, pos
   const text = copy[locale]
   const webgl = renderer === 'webgl'
 
-  /** Labels follow the structure, whichever renderer draws it. */
+  const measureLabelWidths = useCallback(() => {
+    stageWidth.current = stage.current?.clientWidth ?? 0
+    plateWidths.current.clear()
+    for (const label of names.current?.querySelectorAll<HTMLElement>('[data-part-label]') ?? []) {
+      const plate = label.firstElementChild as HTMLElement | null
+      if (plate) plateWidths.current.set(plate, plate.offsetWidth)
+    }
+  }, [])
+
+  /** Labels follow the structure, whichever renderer draws it. Zero layout reads per frame. */
   const placeLabels = useCallback((locate: Locate) => {
-    const size = stage.current?.clientWidth
+    const size = stageWidth.current || stage.current?.clientWidth || 0
     if (!size) return
     const { framed } = viewRef.current
     if (!framed) {
@@ -91,7 +102,8 @@ export default function ArchitectureStage({ locale, view, onHover, onSelect, pos
       if (!anchor) continue
       const [x, y] = locate(anchor, structure)
       const plate = label.firstElementChild as HTMLElement
-      plate.style.translate = `${Math.min(0, size - x - plate.offsetWidth).toFixed(1)}px`
+      const width = plateWidths.current.get(plate) ?? 0
+      plate.style.translate = `${Math.min(0, size - x - width).toFixed(1)}px`
       label.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`
     }
   }, [])
@@ -142,8 +154,8 @@ export default function ArchitectureStage({ locale, view, onHover, onSelect, pos
     }
     // The text and the drawing come first. The scene loads once the main thread is free.
     const schedule = () => {
-      if ('requestIdleCallback' in window) idle = window.requestIdleCallback(() => void start(), { timeout: 2500 })
-      else idle = globalThis.setTimeout(() => void start(), 600) as unknown as number
+      if ('requestIdleCallback' in window) idle = window.requestIdleCallback(() => void start(), { timeout: 3000 })
+      else idle = globalThis.setTimeout(() => void start(), 800) as unknown as number
     }
     const onMotionChange = () => (motion.matches ? stop() : schedule())
     const onContextLost = (event: Event) => { event.preventDefault(); stop() }
@@ -153,7 +165,11 @@ export default function ArchitectureStage({ locale, view, onHover, onSelect, pos
       if (entry.isIntersecting && !scene.current) schedule()
       sync()
     }, { rootMargin: '80px' })
-    const resize = new ResizeObserver(() => (scene.current ? scene.current.resize() : placeOnDrawing()))
+    const resize = new ResizeObserver(() => {
+      measureLabelWidths()
+      if (scene.current) scene.current.resize()
+      else placeOnDrawing()
+    })
 
     intersection.observe(element)
     resize.observe(element)
@@ -175,13 +191,14 @@ export default function ArchitectureStage({ locale, view, onHover, onSelect, pos
       scene.current?.dispose()
       scene.current = null
     }
-  }, [placeLabels, placeOnDrawing])
+  }, [placeLabels, placeOnDrawing, measureLabelWidths])
 
   useLayoutEffect(() => {
     viewRef.current = view
+    measureLabelWidths()
     scene.current?.setView(view)
     if (!webgl) placeOnDrawing()
-  }, [view, webgl, placeOnDrawing])
+  }, [view, webgl, placeOnDrawing, measureLabelWidths])
 
   useEffect(() => {
     pausedRef.current = paused

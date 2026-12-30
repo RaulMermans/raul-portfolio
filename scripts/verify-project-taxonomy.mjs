@@ -13,9 +13,9 @@ const orderBlock = editorial.match(/CASE_STUDY_ORDER\s*=\s*\[([\s\S]*?)\]\s+as c
 if (!orderBlock) throw new Error('Could not read CASE_STUDY_ORDER.')
 
 const caseStudySlugs = [...orderBlock[1].matchAll(/'([^']+)'/g)].map((match) => match[1])
-const featuredOrder = ['iris', 'local-ai-coding-agent', 'halo-control', 'demandos', 'opstwin', 'searchsignal', 'data-brief-ai', 'relay', 'website-auditor', 'campaign-sandbox']
+const featuredOrder = ['reeprov', 'cortex-aion', 'applied-ai-operations', 'iris', 'halo-control', 'opstwin']
 if (featuredOrder.some((slug, index) => caseStudySlugs[index] !== slug)) {
-  failures.push('CASE_STUDY_ORDER must lead with the ten selected systems in strategic order')
+  failures.push('CASE_STUDY_ORDER must lead with the six flagship engineering systems in strategic order')
 }
 const listedSlugs = new Set([
   ...[...caseStudies.matchAll(/\bslug:\s*'([^']+)'/g)].map((match) => match[1]),

@@ -1,9 +1,10 @@
 'use client'
 
+import Link from 'next/link'
 import type { ReactNode } from 'react'
 import { journeys } from '@/data/journeys'
-import { getSystem } from '@/data/living-architecture'
-import type { Locale } from '@/lib/i18n'
+import { getSystem, getSystemHref } from '@/data/living-architecture'
+import { type Locale, localizePath } from '@/lib/i18n'
 import styles from './Journeys.module.css'
 
 /** What a real system does with the same idea, and the public source for it. */
@@ -12,15 +13,23 @@ export function Proof({ locale, items }: { locale: Locale; items: readonly { sys
   return (
     <div className={styles.proof}>
       <h4>{c.proof}</h4>
-      {items.map(({ system, text, limit }) => (
-        <div key={system}>
-          <p>{text}{limit && <> {limit}</>}</p>
-          <p className={styles.links}>
-            <a href={getSystem(system).repository} target="_blank" rel="noopener noreferrer">{getSystem(system).name}<span className="visually-hidden"> ({c.newTab})</span></a>
-            <a href={`#system-${system}`}>{c.inStructure}<span className="visually-hidden">: {getSystem(system).name}</span></a>
-          </p>
-        </div>
-      ))}
+      {items.map(({ system, text, limit }) => {
+        const record = getSystem(system)
+        const dest = getSystemHref(record)
+        return (
+          <div key={system}>
+            <p>{text}{limit && <> {limit}</>}</p>
+            <p className={styles.links}>
+              {dest.external ? (
+                <a href={dest.href} target="_blank" rel="noopener noreferrer">{record.name}<span className="visually-hidden"> ({c.newTab})</span></a>
+              ) : (
+                <Link href={localizePath(dest.href, locale)}>{record.name}</Link>
+              )}
+              <a href={`#system-${system}`}>{c.inStructure}<span className="visually-hidden">: {record.name}</span></a>
+            </p>
+          </div>
+        )
+      })}
     </div>
   )
 }

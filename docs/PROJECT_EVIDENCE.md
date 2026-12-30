@@ -1,6 +1,8 @@
 # Project evidence
 
-What the site may claim about each system, and where that claim comes from. Reviewed on 26 December 2026 against public repositories and this site's case studies. Update this file and `data/living-architecture.ts` together.
+What the site may claim about each system, and where that claim comes from. Reviewed on 30 December 2026 against public repositories and this site's case studies.
+
+**Single source of truth in code:** `data/project-evidence.ts` holds the typed evidence record for every flagship and supporting system (name, summary, business problem, capabilities, architecture domains, technologies, evidence, verified metrics, engineering decisions, limitations, maturity, release info, and last verification date). `data/living-architecture.ts`, the six flagship case studies (`components/case-studies/FlagshipCaseStudy.tsx`), the Business Mission Explorer, Search, and CV references all derive from it. Update this register and `data/project-evidence.ts` together.
 
 | System | Stage | Domains | Public evidence | Do not claim |
 | --- | --- | --- | --- | --- |

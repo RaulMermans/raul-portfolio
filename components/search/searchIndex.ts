@@ -2,6 +2,7 @@ import { getCaseStudies } from '@/data/case-studies'
 import { cv } from '@/data/cv'
 import { journeys } from '@/data/journeys'
 import { DOMAINS, ENGAGEMENTS, SUPPORTING_SYSTEMS, FLAGSHIPS, SYSTEMS } from '@/data/living-architecture'
+import { opsSimulationCopy } from '@/data/ops-simulation'
 import { type Locale, localizePath } from '@/lib/i18n'
 
 export type SearchItem = { id: string; group: string; title: string; detail: string; href: string; text: string }
@@ -29,6 +30,7 @@ export function buildSearchIndex(locale: Locale): SearchItem[] {
     ...ENGAGEMENTS.map(({ id, goal, situation }) => ({ id: `mission-${id}`, group: c.problems, title: goal[locale], detail: situation[locale], href: `${home}#mission-${id}` })),
     { id: 'data-journey', group: c.journeys, title: journeys[locale].data.title, detail: journeys[locale].data.question, href: `${home}#data-journey` },
     { id: 'agent-journey', group: c.journeys, title: journeys[locale].agent.title, detail: journeys[locale].agent.question, href: `${home}#agent-journey` },
+    { id: 'ops-simulation', group: c.journeys, title: opsSimulationCopy[locale].title, detail: opsSimulationCopy[locale].question, href: `${home}#ops-simulation` },
     ...getCaseStudies(locale).map(({ slug, title, description, href }) => ({ id: `case-${slug}`, group: c.cases, title, detail: description, href })),
   ]
   // What the open panel says, so that a word from the page leads back to it.

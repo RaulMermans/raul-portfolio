@@ -89,7 +89,7 @@ export function AppDetailPageView({ params, locale = 'en' }: AppDetailPageViewPr
   return (
     <>
       <Header locale={locale} />
-      <main className={styles.page}>
+      <main className={styles.page} data-theme="architecture" data-paper-tokens="remapped" data-type="migrating">
         <section className={styles.detailHero}>
           <div className={styles.container}>
             <Link

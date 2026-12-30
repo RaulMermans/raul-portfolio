@@ -16,8 +16,8 @@ Read `docs/EXPERIENCE_ARCHITECTURE.md` (what the structure means) and `docs/INTE
 5. No invented telemetry. The model is illustrative and labelled as such.
 6. `resolveView` in `lib/architecture/view.ts` decides what every choice shows. Camera poses come from `poseFor`, the drawing's pan and zoom from `framingFor`. Under WebGL the scene is picked by ray (`pick`), so the angle may change; labels must follow through `onFrame`.
 7. Every new state needs an address in `selection.ts`, a way back and a keyboard path.
-8. A journey obeys the contract in `docs/INTERACTION_STANDARDS.md`. Figures come from `lib/journeys`, never from the text.
-9. `three` stays behind the dynamic import in `ArchitectureStage.tsx`. No second animation or 3D library.
+8. Every demonstration (`DataJourney`, `AgentJourney`, `OpsSimulation`) obeys the contract in `docs/INTERACTION_STANDARDS.md`. Figures come from `lib/journeys`, never from the text.
+9. `three` stays behind the dynamic import in `ArchitectureStage.tsx`. No second animation or 3D library. Never read layout properties (such as `offsetWidth`) inside `onFrame` or allocate arrays per frame inside `scene.ts`.
 
 ## Budget
 

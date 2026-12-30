@@ -115,7 +115,7 @@ export default function SearchSignalPage() {
 
   return <>
     <Header locale={locale} />
-    <main id="main-content" className="searchsignal-case-study case-study-page-new case-study-page-new--data-brief case-study-page-new--searchsignal">
+    <main id="main-content" className="searchsignal-case-study case-study-page-new case-study-page-new--data-brief case-study-page-new--searchsignal" data-theme="architecture" data-paper-tokens="remapped" data-type="migrating">
       <section
         className="data-brief-hero searchsignal-hero"
         aria-labelledby="searchsignal-title"

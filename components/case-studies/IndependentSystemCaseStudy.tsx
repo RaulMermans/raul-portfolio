@@ -22,7 +22,7 @@ export default function IndependentSystemCaseStudy({ slug }: { slug: Independent
   return (
     <>
       <Header locale={locale} />
-      <main id="main-content" className="case-study-page-new case-study-page-new--data-brief">
+      <main id="main-content" className="case-study-page-new case-study-page-new--data-brief" data-theme="architecture" data-paper-tokens="remapped" data-type="migrating">
         <section className="data-brief-hero" data-case-study-hero data-presentation-family={getPresentationFamilyForProject(slug)} aria-labelledby="system-title">
           <div className="data-brief-hero__content">
             <CaseStudyHeroLabel locale={locale} />

@@ -587,6 +587,9 @@ export default function TerritoryOpsSpainPage() {
       <main
         id="main-content"
         className="case-study-page-new case-study-page-new--benchmark case-study-page-new--territoryops"
+        data-theme="architecture"
+        data-paper-tokens="remapped"
+        data-type="migrating"
       >
         <section
           className="benchmark-hero territoryops-hero"

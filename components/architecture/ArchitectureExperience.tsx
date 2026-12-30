@@ -37,7 +37,7 @@ const copy = {
     path: 'Show its path', whole: 'Whole system', where: 'Position in the structure', close: 'Close', read: 'Read the full panel',
     evidence: 'Evidence', limit: 'Limit', caseStudy: 'Read case study', repository: 'View repository',
     missions: 'Start from a problem', missionsIntro: 'Choose the one that sounds like yours. The structure shows what it takes, in order, and which systems show how I approach it.',
-    needs: 'What it takes', shown: 'Systems that show the approach', discuss: 'Discuss this',
+    needs: 'What it takes', components: 'Example system components', shown: 'Systems that show the approach', discuss: 'Discuss this', mobileStrip: 'Inspect a discipline',
     journeys: { data: 'Follow a record through it', agent: 'Follow an agent run through it' },
   },
   es: {
@@ -51,7 +51,7 @@ const copy = {
     path: 'Mostrar su recorrido', whole: 'Sistema completo', where: 'Posición en la estructura', close: 'Cerrar', read: 'Leer el panel completo',
     evidence: 'Evidencia', limit: 'Límite', caseStudy: 'Leer caso de estudio', repository: 'Ver repositorio',
     missions: 'Empieza por un problema', missionsIntro: 'Elige el que más se parezca al tuyo. La estructura muestra qué hace falta, en orden, y qué sistemas enseñan cómo lo abordo.',
-    needs: 'Qué hace falta', shown: 'Sistemas que muestran el enfoque', discuss: 'Hablar de esto',
+    needs: 'Qué hace falta', components: 'Componentes de sistema de ejemplo', shown: 'Sistemas que muestran el enfoque', discuss: 'Hablar de esto', mobileStrip: 'Explorar una disciplina',
     journeys: { data: 'Seguir un registro por dentro', agent: 'Seguir la ejecución de un agente' },
   },
 } as const
@@ -160,6 +160,12 @@ function MissionPanel({ mission, locale, state, narrow, go }: { mission: Engagem
           </li>
         ))}
       </ol>
+      <h4>{c.components}</h4>
+      <ul className={styles.componentList}>
+        {mission.components[locale].map((component) => (
+          <li key={component}>{component}</li>
+        ))}
+      </ul>
       <h4>{c.shown}</h4>
       <ul className={styles.systems}>
         {mission.systems.map(getSystem).map((system) => (
@@ -388,6 +394,30 @@ export default function ArchitectureExperience({ locale }: { locale: Locale }) {
               </aside>
             )}
         />
+        <nav className={styles.mobileDomainBar} aria-label={c.mobileStrip} data-mobile-domain-bar>
+          <button
+            type="button"
+            className={styles.mobileDomainButton}
+            aria-pressed={!state.inspected && !state.system && !view.framed}
+            onClick={showWhole}
+          >
+            {c.whole}
+          </button>
+          {DOMAINS.map((domain) => {
+            const active = state.inspected === domain.id || view.framed === domain.id
+            return (
+              <button
+                key={domain.id}
+                type="button"
+                className={styles.mobileDomainButton}
+                aria-pressed={active}
+                onClick={() => onStageSelect({ domain: domain.id, part: null })}
+              >
+                {domain.name[locale]}
+              </button>
+            )
+          })}
+        </nav>
       </div>
 
       <section id="architecture" className={styles.ledger} data-zone="architecture" aria-labelledby="architecture-title">

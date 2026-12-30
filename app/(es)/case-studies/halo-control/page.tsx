@@ -1,17 +1,18 @@
 import type { Metadata } from 'next'
-import IndependentSystemCaseStudy from '@/components/case-studies/IndependentSystemCaseStudy'
-import { getIndependentSystem } from '@/data/independent-systems'
+import FlagshipCaseStudy from '@/components/case-studies/FlagshipCaseStudy'
+import { getProjectEvidence } from '@/data/project-evidence'
 import { buildPageMetadata } from '@/lib/metadata'
 
-const system = getIndependentSystem('halo-control', 'es')
+const record = getProjectEvidence('halo-control')
+
 export const metadata: Metadata = buildPageMetadata({
   title: 'HALO Control',
-  description: system.summary,
+  description: record.summary.es,
   path: '/case-studies/halo-control',
   locale: 'es',
-  image: { url: system.socialImage, width: 1440, height: 940, alt: 'Control Room sintética de HALO Control' },
+  image: { url: '/images/case-studies/halo-control/proof/control-room.png', width: 1440, height: 940, alt: 'Control Room sintética de HALO Control' },
 })
 
 export default function Page() {
-  return <IndependentSystemCaseStudy slug="halo-control" />
+  return <FlagshipCaseStudy id="halo-control" />
 }

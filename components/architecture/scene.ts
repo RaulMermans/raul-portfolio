@@ -78,11 +78,11 @@ const TONES: Record<Tone, Color> = {
 }
 const TITANIUM = new Color(PALETTE.titanium)
 
-const MAX_PIXEL_RATIO = 2
+const MAX_PIXEL_RATIO = 1.75
 /** The canvas fills the screen, so large screens get a lower ratio and not more work. */
-const MAX_PIXELS = 4_600_000
-/** Full rate while the view or the pointer moves, half of it for the slow flow of information. */
-const INTERVAL = { moving: 1000 / 60, flowing: 1000 / 30 } as const
+const MAX_PIXELS = 2_800_000
+/** Full rate while the view or the pointer moves, calm 20fps for the slow flow of information. */
+const INTERVAL = { moving: 1000 / 60, flowing: 1000 / 20 } as const
 const PACKET_SPEED = 0.95
 const PACKET_SPACING = 2.4
 const MOVE_SECONDS = 1.25
@@ -238,7 +238,7 @@ type Level = {
   solids: { attribute: InstancedBufferAttribute; parts: (PartId | undefined)[] }[]
 }
 
-type Stream = { flow: Flow; inner: boolean; nodes: Vector3[]; strength: number; first: number; packets: number; firstPacket: number }
+type Stream = { flow: Flow; inner: boolean; nodes: Vector3[]; lengths: Float32Array; totalLength: number; turnDistance: number; strength: number; first: number; packets: number; firstPacket: number }
 
 export function createArchitectureScene(canvas: HTMLCanvasElement, { measure, onFirstFrame, onFrame }: SceneOptions): ArchitectureScene {
   const attributes: WebGLContextAttributes = {
@@ -339,7 +339,18 @@ export function createArchitectureScene(canvas: HTMLCanvasElement, { measure, on
   for (const flow of [...CONDUITS, ...INNER_FLOWS]) {
     const length = flow.path.slice(1).reduce((sum, { at }, index) => sum + Math.hypot(...at.map((value, axis) => value - flow.path[index].at[axis])), 0)
     const packets = clamp(Math.round(length / PACKET_SPACING), 1, 4)
-    streams.push({ flow, inner: INNER_FLOWS.includes(flow), nodes: flow.path.map(() => new Vector3()), strength: 0, first: segments, packets, firstPacket: packetCount })
+    streams.push({
+      flow,
+      inner: INNER_FLOWS.includes(flow),
+      nodes: flow.path.map(() => new Vector3()),
+      lengths: new Float32Array(Math.max(1, flow.path.length - 1)),
+      totalLength: length,
+      turnDistance: 0,
+      strength: 0,
+      first: segments,
+      packets,
+      firstPacket: packetCount,
+    })
     segments += flow.path.length - 1
     packetCount += packets
   }
@@ -364,41 +375,48 @@ export function createArchitectureScene(canvas: HTMLCanvasElement, { measure, on
   const at = new Vector3()
 
   const layStreams = () => {
-    for (const { flow, inner, nodes, strength, first } of streams) {
+    for (const stream of streams) {
+      const { flow, inner, nodes, lengths, strength, first } = stream
       flow.path.forEach(({ at: [x, y, z], on }, index) => nodes[index].set(x, y + levelOf.get(on)!.lift, z))
+      let total = 0
+      let turnDist = 0
+      const turnAt = flow.turn?.at ?? 0
       for (let i = 0; i < nodes.length - 1; i += 1) {
         const length = direction.subVectors(nodes[i + 1], nodes[i]).length()
+        lengths[i] = length
+        total += length
+        if (i < turnAt) turnDist += length
         turnTo.setFromUnitVectors(forward, direction.divideScalar(length || 1))
         const thick = (inner ? 0.028 : 0.05) * Math.min(1, strength * 1.5)
         pipes.setMatrixAt(first + i, matrix.compose(middle.lerpVectors(nodes[i], nodes[i + 1], 0.5), turnTo, scale.set(thick, thick, length)))
         const tone = flow.turn && i >= flow.turn.at ? flow.turn.tone : flow.tone
         pipes.setColorAt(first + i, color.copy(TONES[tone]).multiplyScalar(0.35 + 0.6 * strength))
       }
+      stream.totalLength = total
+      stream.turnDistance = turnDist
     }
     pipes.instanceMatrix.needsUpdate = true
     if (pipes.instanceColor) pipes.instanceColor.needsUpdate = true
   }
 
   const movePackets = (time: number) => {
-    for (const { flow, inner, nodes, strength, packets: count, firstPacket } of streams) {
-      const lengths = nodes.slice(1).map((node, i) => node.distanceTo(nodes[i]))
-      const length = lengths.reduce((sum, value) => sum + value, 0)
+    for (const { flow, inner, nodes, lengths, totalLength, turnDistance, strength, packets: count, firstPacket } of streams) {
       const speed = inner ? PACKET_SPEED * 0.8 : PACKET_SPEED
       const wait = flow.turn?.wait ?? 0
-      const turn = lengths.slice(0, flow.turn?.at ?? 0).reduce((sum, value) => sum + value, 0)
-      const cycle = length / speed + wait
+      const cycle = totalLength / speed + wait
+      const segmentCount = nodes.length - 1
       for (let i = 0; i < count; i += 1) {
         const elapsed = (time + (i * cycle) / count) % cycle
         // Information stops where its state is decided, then continues with the new state.
-        const travelled = wait ? Math.min(elapsed * speed, turn) + Math.max(0, (elapsed - turn / speed - wait) * speed) : elapsed * speed
-        let rest = Math.min(travelled, length - 0.001)
+        const travelled = wait ? Math.min(elapsed * speed, turnDistance) + Math.max(0, (elapsed - turnDistance / speed - wait) * speed) : elapsed * speed
+        let rest = Math.min(travelled, totalLength - 0.001)
         let segment = 0
-        while (segment < lengths.length - 1 && rest > lengths[segment]) { rest -= lengths[segment]; segment += 1 }
+        while (segment < segmentCount - 1 && rest > lengths[segment]) { rest -= lengths[segment]; segment += 1 }
         const [a, b] = [nodes[segment], nodes[segment + 1]]
         at.lerpVectors(a, b, lengths[segment] ? rest / lengths[segment] : 0)
         turnTo.setFromUnitVectors(forward, direction.subVectors(b, a).normalize())
-        const tone = flow.turn && travelled > turn ? flow.turn.tone : flow.tone
-        const fade = clamp(Math.min(travelled, length - travelled) * 4, 0, 1) * strength * (inner ? 0.72 : 1)
+        const tone = flow.turn && travelled > turnDistance ? flow.turn.tone : flow.tone
+        const fade = clamp(Math.min(travelled, totalLength - travelled) * 4, 0, 1) * strength * (inner ? 0.72 : 1)
         const thin = 0.15 * fade
         // Raw records are loose cubes. Once they have a known form they travel as bars.
         packets.setMatrixAt(firstPacket + i, matrix.compose(at, turnTo, scale.set(thin, thin, (tone === 'raw' || tone === 'fault' ? 0.16 : 0.44) * fade)))
@@ -442,10 +460,13 @@ export function createArchitectureScene(canvas: HTMLCanvasElement, { measure, on
     camera.updateProjectionMatrix()
   }
 
+  let streamsDirty = true
+
   const update = (dt: number) => {
     for (const level of levels) {
       const state = view.domains[level.structure.id]
-      level.lift = damp(level.lift, liftFor(level.structure, view.framed), 4.5, dt)
+      const nextLift = damp(level.lift, liftFor(level.structure, view.framed), 4.5, dt)
+      if (nextLift !== level.lift) { level.lift = nextLift; streamsDirty = true }
       level.presence = damp(level.presence, PRESENCE[state], 5, dt)
       level.lit = damp(level.lit, state === 'focus' ? 1 : 0, 6, dt)
       level.group.position.y = level.lift
@@ -474,7 +495,8 @@ export function createArchitectureScene(canvas: HTMLCanvasElement, { measure, on
       const active = stream.inner
         ? state === 'focus' ? 1 : state === 'idle' ? 0.55 : 0
         : view.flows.has(stream.flow.id) ? 1 : 0.1
-      stream.strength = damp(stream.strength, active, 5, dt)
+      const nextStrength = damp(stream.strength, active, 5, dt)
+      if (nextStrength !== stream.strength) { stream.strength = nextStrength; streamsDirty = true }
     }
     if (progress < 1) progress = Math.min(1, progress + dt / MOVE_SECONDS)
     pointer.easedX = damp(pointer.easedX, pointer.x, 3, dt)
@@ -490,7 +512,7 @@ export function createArchitectureScene(canvas: HTMLCanvasElement, { measure, on
       pitch: base.pitch + pointer.easedY * 0.03 + turn.easedPitch,
     }
     placeCamera()
-    layStreams()
+    if (streamsDirty) { layStreams(); streamsDirty = false }
     movePackets(clock)
   }
 
@@ -501,13 +523,13 @@ export function createArchitectureScene(canvas: HTMLCanvasElement, { measure, on
   }
   const draw = () => { renderer.render(scene, camera); onFrame(locate) }
 
-  const resize = () => {
+  const resize = (shouldDraw = true) => {
     if (!canvas.clientWidth) return
     rect = measure()
     renderer.setPixelRatio(Math.min(pixelRatio, Math.sqrt(MAX_PIXELS / (canvas.clientWidth * canvas.clientHeight))))
     renderer.setSize(canvas.clientWidth, canvas.clientHeight, false)
     placeCamera()
-    draw()
+    if (shouldDraw) draw()
   }
 
   const tick = (now: number) => {
@@ -541,7 +563,7 @@ export function createArchitectureScene(canvas: HTMLCanvasElement, { measure, on
     if (next) { last = performance.now(); frame = window.requestAnimationFrame(tick) } else settle()
   }
 
-  resize()
+  resize(false)
   update(0)
 
   return {

@@ -12,13 +12,22 @@ View that moves in on a domain, exchange with the business, context recovery, ty
 
 Six distinct forms with named parts, a camera that moves in, routes for problems and systems, addresses and history for every state, two calculated journeys, problem explorer, search. Results and open items: [QUALIFICATION_02](QUALIFICATION_02.md).
 
-## Sprint 03: proposed
+## Sprint 03: commercial intelligence, engineering evidence & unified experience
 
-1. **CV facts.** The current English and Spanish PDFs, supplied by Raúl. The page and the download follow [CONTENT_STRATEGY](CONTENT_STRATEGY.md).
-2. **Real devices.** Frame times, heat and touch on a phone, integrated graphics and a Mac. Adjust budgets to the results.
-3. **Flagship pages.** Case studies for Reeprov, Cortex Aion, Applied AI Operations and Virtual Insanity in the new theme. Today they lead to their repositories.
-4. **Theme migration.** Case-study and app details, one page family at a time. This removes the most visible break. Order in [DESIGN_SYSTEM](DESIGN_SYSTEM.md).
-5. **Services.** Rewrite the five pages around problem, response and evidence, and link each to its route in the structure.
+- **Centralized project evidence:** `data/project-evidence.ts` unifies project facts, verified metrics, limitations and stages across the architecture explorer, homepage, flagship case studies, mission explorer, search and CV references.
+- **Six flagship engineering case studies:** Dedicated Living Architecture pages for Reeprov, Cortex Aion, Applied AI Operations, IRIS, HALO Control and OpsTwin, each with a distinctive interactive architecture visual.
+- **Interactive business simulation:** Deterministic OpsTwin-inspired 8-hour shift simulation (`#ops-simulation`) on the homepage and inside the OpsTwin case study.
+- **Unified dark theme:** Technical case studies, app details and services migrated into the Living Architecture dark palette; creative, photography and visuals retain independent editorial art direction.
+- **Commercial positioning:** Services redesigned into native Living Architecture pages around four coherent pillars (AI Systems & Applications, Data & Business Intelligence, Automation & Software Integration, Custom Software & Technical Collaboration), with expanded Business Mission Explorer components.
+- **Mobile & performance recovery:** Mobile spatial domain bar (`mobileDomainBar`) integrated with the stage; zero per-frame layout reads, pre-allocated stream lengths, dirty-flagged `layStreams`, deferred first WebGL draw, and tighter pixel/idle-FPS caps.
+- **Still open:** English and Spanish CV PDFs (pending supply by Raúl) and physical GPU/phone hardware profiling.
+
+## Sprint 04: proposed
+
+1. **Authoritative CV PDFs.** Ingest the supplied English and Spanish CV PDFs into `public/cv/`, synchronize `data/cv.ts`, and lock with `npm run verify:cv -- --record`.
+2. **Real-device hardware qualification.** Measure frame times, memory, thermal behavior and touch ergonomics on physical Apple Silicon, Windows integrated GPU, iOS Safari and Android Chrome devices.
+3. **Interactive repository trace embeds.** Publish sanitized, real recorded traces from Reeprov and Applied AI Operations once public redaction pipelines are finalized.
+4. **Progressive legacy CSS cleanup.** Replace remaining `data-paper-tokens="remapped"` wrappers on older supporting technical case studies with native Architecture modules.
 
 ## Deferred on purpose
 

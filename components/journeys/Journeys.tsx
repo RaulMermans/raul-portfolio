@@ -2,6 +2,7 @@ import { journeys } from '@/data/journeys'
 import type { Locale } from '@/lib/i18n'
 import AgentJourney from './AgentJourney'
 import DataJourney from './DataJourney'
+import OpsSimulation from './OpsSimulation'
 import styles from './Journeys.module.css'
 
 export default function Journeys({ locale }: { locale: Locale }) {
@@ -14,6 +15,7 @@ export default function Journeys({ locale }: { locale: Locale }) {
       </header>
       <DataJourney locale={locale} />
       <AgentJourney locale={locale} />
+      <OpsSimulation locale={locale} />
     </section>
   )
 }

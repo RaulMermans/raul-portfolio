@@ -92,17 +92,24 @@ assert_contains out/index.html "ingeniero de IA aplicada"
 assert_contains out/index.html "Inteligencia, hecha ingeniería."
 assert_contains out/index.html "href=\"/cv/\""
 
-assert_contains out/en/services/ai-integrations/index.html "AI Systems &amp; Workflow Design"
+assert_contains out/en/services/ai-integrations/index.html "Automation &amp; Software Integration"
 assert_contains out/en/services/creative-automation/index.html "Data &amp; Business Intelligence"
 assert_contains out/en/services/brand-systems/index.html "Brand Systems and Creative Direction"
-assert_contains out/en/services/product-prototypes/index.html "AI Systems &amp; Digital Products"
+assert_contains out/en/services/product-prototypes/index.html "AI Systems &amp; Applications"
 assert_contains out/en/services/web-development/index.html "href=\"/services/desarrollo-web/\""
 
-assert_contains out/services/integraciones-ia/index.html "Sistemas de IA y diseño de flujos"
+assert_contains out/services/integraciones-ia/index.html "Automatización e integración de software"
 assert_contains out/services/automatizacion-creativa/index.html "Datos e inteligencia de negocio"
 assert_contains out/services/sistemas-de-marca/index.html "Sistemas de Marca y Dirección Creativa"
-assert_contains out/services/prototipos-producto-ia/index.html "Sistemas de IA y productos digitales"
+assert_contains out/services/prototipos-producto-ia/index.html "Sistemas y aplicaciones de IA"
 assert_contains out/services/desarrollo-web/index.html "href=\"/en/services/web-development/\""
+
+assert_file out/case-studies/reeprov/index.html
+assert_file out/en/case-studies/reeprov/index.html
+assert_file out/case-studies/cortex-aion/index.html
+assert_file out/en/case-studies/cortex-aion/index.html
+assert_file out/case-studies/applied-ai-operations/index.html
+assert_file out/en/case-studies/applied-ai-operations/index.html
 
 assert_contains out/en/case-studies/index.html "View case study: AI Sports Campaign"
 assert_contains out/en/case-studies/index.html "View case study: BlogAgent"
@@ -164,11 +171,14 @@ function assertCaseStudyLinkOrder(file, localePrefix, slugs) {
 }
 
 const caseStudySlugs = [
+  'reeprov',
+  'cortex-aion',
+  'applied-ai-operations',
   'iris',
-  'local-ai-coding-agent',
   'halo-control',
-  'demandos',
   'opstwin',
+  'local-ai-coding-agent',
+  'demandos',
   'searchsignal',
   'data-brief-ai',
   'relay',

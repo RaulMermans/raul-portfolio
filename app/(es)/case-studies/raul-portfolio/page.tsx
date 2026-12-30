@@ -298,7 +298,7 @@ export default function RaulPortfolioPage() {
   return (
     <>
       <Header locale={locale} />
-      <main id="main-content" className="case-study-page-new case-study-page-new--portfolio">
+      <main id="main-content" className="case-study-page-new case-study-page-new--portfolio" data-theme="architecture" data-paper-tokens="remapped" data-type="migrating">
         <section
           className="portfolio-hero"
           aria-labelledby="portfolio-title"

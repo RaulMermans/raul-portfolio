@@ -32,8 +32,8 @@ for (const locale of serviceLandingLinks) {
 }
 
 const webDevelopmentLandings = [
-  ['/en/services/web-development', 'Web Development & Digital Experiences'],
-  ['/services/desarrollo-web', 'Desarrollo Web y Experiencias Digitales'],
+  ['/en/services/web-development', 'Custom Software & Technical Collaboration'],
+  ['/services/desarrollo-web', 'Software a medida y colaboración técnica'],
 ] as const
 
 for (const [path, title] of webDevelopmentLandings) {
