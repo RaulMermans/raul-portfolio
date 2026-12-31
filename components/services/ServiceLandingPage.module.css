@@ -207,8 +207,9 @@
 
 .useCases li {
   padding: var(--space-3) var(--space-4);
-  border-left: 2px solid var(--intelligence);
-  background: var(--void);
+  border-left: 2px solid var(--text-primary);
+  border-radius: 0 10px 10px 0;
+  background: var(--surface-raised);
   font-size: var(--text-sm);
   color: var(--text-secondary);
 }

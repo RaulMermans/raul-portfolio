@@ -1,0 +1,411 @@
+.shell {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-ui);
+}
+
+.labBar {
+  position: sticky;
+  top: 0;
+  z-index: 400;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  padding: 0.65rem var(--section-inline-padding);
+  background: #111214;
+  color: #ECECEC;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.labLeft {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+  font-size: 0.8125rem;
+}
+
+.labBack { color: #A1A1AA; text-decoration: none; }
+.labBack:hover { color: #FFFFFF; }
+.labTech { color: #71717A; font-family: var(--font-code); font-size: 0.75rem; }
+
+.labTabs { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+
+.labTab {
+  min-height: 36px;
+  padding: 0 0.8rem;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: var(--radius-button);
+  background: transparent;
+  color: #A1A1AA;
+  font-family: var(--font-ui);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.labTab:hover { color: #FFFFFF; border-color: rgba(255, 255, 255, 0.32); }
+.labTab[aria-selected='true'] { background: #ECECEC; color: #111214; border-color: #ECECEC; }
+
+.stage { flex: 1; display: flex; flex-direction: column; }
+
+/* ================================================================
+   CONCEPT 1: THE LIVING SCULPTURE (#ECECEC Swiss Gallery)
+   ================================================================ */
+.c1 {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(1.75rem, 4vw, 3.5rem) var(--section-inline-padding);
+  background: #ECECEC;
+  color: #111111;
+}
+
+.c1Top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.5rem;
+  max-width: 82rem;
+  width: 100%;
+  margin: 0 auto 2rem;
+}
+
+.c1Role { margin: 0 0 0.5rem; color: #555555; font-size: 0.875rem; }
+
+.c1Title {
+  margin: 0;
+  font-family: var(--font-ui) !important;
+  font-size: clamp(3rem, 8.2vw, 7.5rem);
+  font-weight: 500 !important;
+  letter-spacing: -0.055em !important;
+  line-height: 0.9 !important;
+}
+
+.c1Nav { display: flex; flex-wrap: wrap; gap: 1.5rem; padding-top: 0.5rem; }
+.c1Nav a { color: #555555; font-size: 0.9rem; text-decoration: none; }
+.c1Nav a:hover { color: #111111; }
+
+.c1StageGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  align-items: center;
+  gap: 2.5rem clamp(2rem, 4vw, 4.5rem);
+  max-width: 82rem;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.c1SculptureFrame {
+  padding: clamp(1rem, 2.5vw, 2rem);
+  border-radius: 16px;
+  background: #FFFFFF;
+}
+
+.c1Svg { display: block; width: 100%; height: auto; }
+.c1Controls { display: grid; gap: 1.5rem; align-content: center; }
+.c1Lead { margin: 0; font-size: 1.125rem; line-height: 1.55; color: #262626; }
+.c1Formations { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+
+.c1Tab {
+  min-height: 40px;
+  padding: 0 0.95rem;
+  border: 1px solid rgba(17, 17, 17, 0.18);
+  border-radius: var(--radius-button);
+  background: transparent;
+  color: #404040;
+  font-family: var(--font-ui);
+  font-size: 0.84rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.c1Tab[aria-selected='true'] { background: #111111; color: #FFFFFF; border-color: #111111; }
+.c1Caption { margin: 0; color: #555555; font-size: 0.9rem; line-height: 1.55; min-height: 3rem; }
+.c1Actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem; }
+.c1Primary { display: inline-flex; align-items: center; min-height: var(--touch-min); padding: 0 1.35rem; background: #111111; color: #FFFFFF; font-size: 0.875rem; font-weight: 500; text-decoration: none; }
+.c1Ghost { color: #111111; font-size: 0.875rem; font-weight: 500; text-decoration: underline; text-underline-offset: 0.35em; }
+
+/* ================================================================
+   CONCEPT 2: THE HUMAN MACHINE (#0D0E10 Computational Portrait)
+   ================================================================ */
+.c2 {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  padding: clamp(2rem, 5vw, 4rem) var(--section-inline-padding);
+  background: #0D0E10;
+  color: #F4F2EC;
+}
+
+.c2Grid {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+  align-items: center;
+  gap: 3rem clamp(2.5rem, 5vw, 5.5rem);
+  max-width: 82rem;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.c2Left { display: grid; gap: 1.75rem; }
+
+.c2TopMeta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid rgba(244, 242, 236, 0.12);
+  color: #A1A1AA;
+  font-size: 0.875rem;
+}
+
+.c2Title {
+  margin: 0;
+  font-family: var(--font-ui) !important;
+  font-size: clamp(2.6rem, 5.5vw, 5rem);
+  font-weight: 500 !important;
+  letter-spacing: -0.045em !important;
+  line-height: 0.98 !important;
+}
+
+.c2Body { margin: 0; max-width: 32rem; color: #B4B4BC; font-size: 1.05rem; line-height: 1.6; }
+.c2Modes { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+
+.c2ModeBtn {
+  min-height: 40px;
+  padding: 0 0.95rem;
+  border: 1px solid rgba(244, 242, 236, 0.2);
+  border-radius: var(--radius-button);
+  background: transparent;
+  color: #A1A1AA;
+  font-family: var(--font-ui);
+  font-size: 0.84rem;
+  cursor: pointer;
+}
+
+.c2ModeBtn[aria-selected='true'] { background: #F4F2EC; color: #0D0E10; border-color: #F4F2EC; font-weight: 500; }
+.c2Actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem; }
+.c2Primary { display: inline-flex; align-items: center; min-height: var(--touch-min); padding: 0 1.35rem; background: #F4F2EC; color: #0D0E10; font-size: 0.875rem; font-weight: 500; text-decoration: none; }
+.c2Link { color: #D4D4D8; font-size: 0.875rem; text-decoration: underline; text-decoration-color: rgba(255, 255, 255, 0.25); text-underline-offset: 0.35em; }
+
+.c2PortraitWrap { display: grid; gap: 0.75rem; justify-items: end; }
+.c2Canvas, .c2StaticImg { display: block; width: min(100%, 34rem); height: auto; border-radius: 14px; border: 1px solid rgba(255, 255, 255, 0.1); }
+.c2StaticImg { filter: grayscale(100%) contrast(1.08); aspect-ratio: 4 / 5; object-fit: cover; }
+.c2Hint { color: #71717A; font-family: var(--font-code); font-size: 0.75rem; }
+
+/* ================================================================
+   CONCEPT 3: THE INTELLIGENCE CANVAS (Warm Stone Swiss Grid)
+   ================================================================ */
+.c3 {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(1.5rem, 3.5vw, 3rem) var(--section-inline-padding);
+  background: #F3F0E8;
+  color: #151412;
+}
+
+.c3Bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  max-width: 82rem;
+  width: 100%;
+  margin: 0 auto 2.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid rgba(21, 20, 18, 0.12);
+  font-size: 0.875rem;
+}
+
+.c3LensRow { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+
+.c3LensBtn {
+  min-height: 36px;
+  padding: 0 0.85rem;
+  border: 1px solid rgba(21, 20, 18, 0.16);
+  border-radius: var(--radius-button);
+  background: transparent;
+  color: #57534E;
+  font-family: var(--font-ui);
+  font-size: 0.8125rem;
+  cursor: pointer;
+}
+
+.c3LensBtn[aria-selected='true'] { background: #151412; color: #F3F0E8; border-color: #151412; }
+.c3Cv { color: #151412; font-weight: 500; text-decoration: none; }
+
+.c3Hero {
+  max-width: 82rem;
+  width: 100%;
+  margin: 0 auto 2.5rem;
+}
+
+.c3Display {
+  display: grid;
+  margin: 0;
+  font-family: var(--font-ui) !important;
+  font-size: clamp(3.2rem, 10.5vw, 9.5rem);
+  font-weight: 500 !important;
+  letter-spacing: -0.055em !important;
+  line-height: 0.88 !important;
+}
+
+.c3Indent { padding-left: clamp(0rem, 12vw, 14rem); }
+.c3Note { max-width: 34rem; margin: 1.5rem 0 0; color: #57534E; font-size: 1.05rem; line-height: 1.55; }
+
+.c3Tiles {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  max-width: 82rem;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.c3Tile {
+  border-radius: 12px;
+  background: #FFFFFF;
+  border: 1px solid rgba(21, 20, 18, 0.1);
+}
+
+.c3TileLead { background: #151412; color: #F3F0E8; }
+
+.c3TileLink {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2.5rem;
+  height: 100%;
+  padding: 1.35rem;
+  color: inherit;
+  text-decoration: none;
+}
+
+.c3TileMeta { font-family: var(--font-code); font-size: 0.72rem; opacity: 0.65; }
+.c3TileLink strong { font-size: 1.2rem; font-weight: 500; letter-spacing: -0.025em; }
+
+/* ================================================================
+   CONCEPT 4: THE DIGITAL WORKSHOP (Spatial Draggable Workbench)
+   ================================================================ */
+.c4 {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(1.75rem, 3.5vw, 3rem) var(--section-inline-padding);
+  background-color: #ECEBE6;
+  background-image:
+    linear-gradient(rgba(17, 17, 17, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(17, 17, 17, 0.05) 1px, transparent 1px);
+  background-size: 32px 32px;
+  color: #141413;
+}
+
+.c4[data-blueprint='true'] {
+  background-color: #092556;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  color: #F1F5F9;
+}
+
+.c4Header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  max-width: 82rem;
+  width: 100%;
+  margin: 0 auto 2rem;
+}
+
+.c4Title { margin: 0; font-family: var(--font-ui) !important; font-size: clamp(2.25rem, 4.5vw, 4rem); font-weight: 500 !important; letter-spacing: -0.045em !important; line-height: 0.95 !important; }
+.c4Sub { margin: 0.5rem 0 0; opacity: 0.72; font-size: 0.9375rem; }
+.c4Tools { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+.c4Btn, .c4BtnPrimary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 1rem;
+  border: 1px solid currentColor;
+  border-radius: var(--radius-button);
+  background: transparent;
+  color: inherit;
+  font-family: var(--font-ui);
+  font-size: 0.84rem;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.c4BtnPrimary { background: currentColor; }
+.c4BtnPrimary { background: #141413; color: #FFFFFF; border-color: #141413; }
+.c4[data-blueprint='true'] .c4BtnPrimary { background: #F1F5F9; color: #092556; border-color: #F1F5F9; }
+
+.c4Bench {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.25rem;
+  max-width: 82rem;
+  width: 100%;
+  margin: 0 auto 2rem;
+  padding: 1.25rem 0;
+}
+
+.c4Artifact {
+  padding: 0.75rem;
+  border-radius: 14px;
+  background: #FFFFFF;
+  color: #141413;
+  border: 1px solid rgba(20, 20, 19, 0.12);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+  cursor: grab;
+}
+
+.c4Artifact:active { cursor: grabbing; }
+.c4Artifact[data-selected='true'] { border-color: #141413; box-shadow: 0 18px 42px rgba(0, 0, 0, 0.16); }
+
+.c4Thumb { aspect-ratio: 4 / 3; border-radius: 8px; overflow: hidden; background: #111214; margin-bottom: 0.75rem; }
+.c4Thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.c4CardMeta strong { display: block; font-size: 0.95rem; font-weight: 500; }
+.c4CardMeta span { font-family: var(--font-code); font-size: 0.72rem; color: #666666; }
+
+.c4Inspector {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  max-width: 82rem;
+  width: 100%;
+  margin: 0 auto;
+  padding: 1.25rem 1.5rem;
+  border-radius: 12px;
+  background: #111214;
+  color: #F4F4F5;
+}
+
+.c4Inspector strong { display: block; font-size: 1rem; margin-bottom: 0.25rem; }
+.c4Inspector p { margin: 0; color: #A1A1AA; font-size: 0.875rem; max-width: 38rem; }
+.c4InspectLink { display: inline-flex; align-items: center; min-height: var(--touch-min); padding: 0 1.25rem; background: #F4F4F5; color: #111214; font-size: 0.875rem; font-weight: 500; text-decoration: none; }
+
+@media (max-width: 960px) {
+  .c1StageGrid,
+  .c2Grid,
+  .c3Tiles,
+  .c4Bench { grid-template-columns: minmax(0, 1fr); }
+  .c2PortraitWrap { justify-items: start; }
+  .c3Indent { padding-left: 0; }
+}

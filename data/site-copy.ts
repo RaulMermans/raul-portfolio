@@ -6,9 +6,8 @@ export const siteCopy = {
     header: {
       logoLabel: 'Home',
       nav: [
-        { label: 'Architecture', href: '/#architecture' },
         { label: 'Work', href: '/#work' },
-        { label: 'Services', href: '/#services' },
+        { label: 'Photography', href: '/photography' },
         { label: 'About', href: '/about' },
         { label: 'CV', href: '/cv' },
         { label: 'Contact', href: '/#contact' },
@@ -301,9 +300,8 @@ export const siteCopy = {
     header: {
       logoLabel: 'Inicio',
       nav: [
-        { label: 'Arquitectura', href: '/#architecture' },
         { label: 'Proyectos', href: '/#work' },
-        { label: 'Servicios', href: '/#services' },
+        { label: 'Fotografía', href: '/photography' },
         { label: 'Sobre mí', href: '/about' },
         { label: 'CV', href: '/cv' },
         { label: 'Contacto', href: '/#contact' },

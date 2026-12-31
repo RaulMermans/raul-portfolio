@@ -137,7 +137,8 @@ export function PhotographyEssay({ locale, series }: { locale: Locale; series: P
 
   return (
     <>
-      <main id="main-content" className={styles.page} data-photography-essay={series.slug}>
+      <Header locale={locale} />
+      <main id="main-content" className={styles.page} data-photography-essay={series.slug} style={{ paddingTop: '68px' }}>
         <article>
           <div className={styles.essayOpening} data-cover-layout={series.coverLayout}>
             <header className={styles.essayIntro}>
@@ -184,6 +185,7 @@ export function PhotographyEssay({ locale, series }: { locale: Locale; series: P
           </nav>
         </article>
       </main>
+      <Footer locale={locale} />
     </>
   )
 }
