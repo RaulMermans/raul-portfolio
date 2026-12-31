@@ -31,8 +31,10 @@ export const siteConfig = {
   defaultDescription:
     'Raúl Mermans designs and develops AI systems, data infrastructure and software for complex business challenges.',
   defaultImage: {
-    url: '/images/sections/case-studies-bg.webp',
-    alt: 'Portfolio de Raúl Mermans: sistemas de IA, producto y datos',
+    url: '/images/og/living-architecture-og.png',
+    alt: 'Raúl Mermans — Applied AI Engineer. Living Architecture: AI systems, data infrastructure and software.',
+    width: 1200,
+    height: 630,
   },
 } as const
 

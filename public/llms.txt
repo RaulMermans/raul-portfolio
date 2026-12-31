@@ -5,6 +5,7 @@ Raúl Mermans is an Applied AI Engineer in Madrid. He designs and develops AI sy
 - Home (English): https://www.raulmermans.com/en/
 - Inicio (español): https://www.raulmermans.com/
 - CV: https://www.raulmermans.com/en/cv/
+- About: https://www.raulmermans.com/en/about/
 - Contact: https://www.raulmermans.com/en/#contact
 
 ## Disciplines
@@ -16,16 +17,19 @@ Raúl Mermans is an Applied AI Engineer in Madrid. He designs and develops AI sy
 - Automation: connecting software so people stop repeating the same work
 - Decision Intelligence: turning information into better commercial and operational decisions
 
-## Selected systems
+## Flagship engineering case studies
 
-- Reeprov (public beta): https://github.com/RaulMermans/reeprov
-- Cortex Aion (release candidate, synthetic demonstration data): https://github.com/RaulMermans/cortex-aion
-- Applied AI Operations (release candidate): https://github.com/RaulMermans/applied-ai-operations
-- Case-study archive, with the stage and limits of each project: https://www.raulmermans.com/en/case-studies/
+- Reeprov (public beta 0.2.0-beta.1): https://www.raulmermans.com/en/case-studies/reeprov/
+- Cortex Aion (release candidate 0.9.0-rc.1): https://www.raulmermans.com/en/case-studies/cortex-aion/
+- Applied AI Operations (release candidate 1.0.0-rc.1): https://www.raulmermans.com/en/case-studies/applied-ai-operations/
+- IRIS (private system, public architecture IRIS-OS): https://www.raulmermans.com/en/case-studies/iris/
+- HALO Control (private system, supervised single-host pilot): https://www.raulmermans.com/en/case-studies/halo-control/
+- OpsTwin (MIT prototype + interactive operational scenario simulation): https://www.raulmermans.com/en/case-studies/opstwin/
+- Full case-study archive: https://www.raulmermans.com/en/case-studies/
 
-## Independent work
+## Independent engineering & technical collaboration
 
-- AI systems and applications: https://www.raulmermans.com/en/services/product-prototypes/
-- Integrations, automation and reliability: https://www.raulmermans.com/en/services/ai-integrations/
-- Data and business intelligence: https://www.raulmermans.com/en/services/creative-automation/
-- Internal software: https://www.raulmermans.com/en/services/web-development/
+- AI Systems & Applications: https://www.raulmermans.com/en/services/product-prototypes/
+- Data & Business Intelligence: https://www.raulmermans.com/en/services/creative-automation/
+- Automation & Software Integration: https://www.raulmermans.com/en/services/ai-integrations/
+- Custom Software & Technical Collaboration: https://www.raulmermans.com/en/services/web-development/
