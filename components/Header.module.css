@@ -8,9 +8,13 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-5);
-  min-height: var(--header-height);
+  min-height: 68px;
   padding-inline: var(--section-inline-padding);
-  border-bottom: 1px solid transparent;
+  background: rgba(236, 236, 236, 0.9);
+  color: #111111;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(17, 17, 17, 0.08);
   transition: transform var(--transition-base) var(--ease-out);
 }
 

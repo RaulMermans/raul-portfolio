@@ -89,6 +89,7 @@ export const PUBLIC_ROUTE_REGISTRY: readonly PublicRoute[] = [
   { route: '/privacy', locales: ['es', 'en'], pageFamily: 'utility', mobileRequired: true, visualRegressionRequired: false },
   { route: '/terms', locales: ['es', 'en'], pageFamily: 'utility', mobileRequired: true, visualRegressionRequired: false },
   { route: '/overflow/[slug]', locales: ['es', 'en'], pageFamily: 'utility', mobileRequired: true, visualRegressionRequired: false },
+  { route: '/hero-lab', locales: ['es'], pageFamily: 'utility', mobileRequired: true, visualRegressionRequired: false },
 ] as const
 
 export type ProjectExperience = {

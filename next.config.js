@@ -7,7 +7,6 @@ const withBundleAnalyzer = process.env.ANALYZE === 'true'
 const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
-  transpilePackages: ['swiper'],
   output: 'export',
   trailingSlash: true,
   turbopack: {

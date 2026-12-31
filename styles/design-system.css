@@ -105,20 +105,20 @@
   --transition-base: 0.3s;
   --transition-slow: 0.6s;
 
-  /* Shared surfaces */
-  --surface-page: var(--cream);
-  --surface-raised: var(--cream-light);
-  --surface-muted: var(--cream-warm);
-  --surface-inverse: var(--ink);
-  --surface-accent-subtle: rgba(170, 56, 40, 0.06);
-  --text-primary: var(--ink);
-  --text-secondary: var(--ink-soft);
-  --text-muted: var(--ink-muted);
-  --border-light: 1px solid var(--cream-dark);
-  --border-dark: 1px solid var(--ink);
-  --border-faint: 1px solid rgba(255, 255, 255, 0.15);
-  --shadow-raised: 0 18px 48px rgba(26, 23, 20, 0.08);
-  --shadow-accent: 0 10px 24px rgba(170, 56, 40, 0.12);
+  /* Shared surfaces — unified architectural gallery light canvas across all routes */
+  --surface-page: #ECECEC;
+  --surface-raised: #FFFFFF;
+  --surface-muted: #E4E4E4;
+  --surface-inverse: #111214;
+  --surface-accent-subtle: rgba(17, 17, 17, 0.05);
+  --text-primary: #111111;
+  --text-secondary: #525252;
+  --text-muted: #737373;
+  --border-light: 1px solid rgba(17, 17, 17, 0.1);
+  --border-dark: 1px solid rgba(17, 17, 17, 0.18);
+  --border-faint: 1px solid rgba(255, 255, 255, 0.14);
+  --shadow-raised: 0 18px 48px rgba(17, 17, 17, 0.06);
+  --shadow-accent: 0 10px 24px rgba(17, 17, 17, 0.08);
 
   /* Shared breakpoint labels for docs and JS/CSS parity */
   --mobile-xs: 480px;
@@ -134,23 +134,27 @@
  * the attribute stay on the paper archive.
  */
 [data-theme='architecture'] {
-  color-scheme: dark;
+  color-scheme: light;
 
-  --surface-page: var(--void);
-  --surface-raised: var(--graphite);
-  --surface-muted: #10151B;
-  --surface-inverse: var(--graphite);
-  --surface-accent-subtle: rgba(119, 156, 203, 0.1);
-  --text-primary: var(--titanium);
-  --text-secondary: var(--titanium-soft);
-  --text-muted: var(--titanium-muted);
-  --accent: var(--intelligence-bright);
-  --accent-visual: var(--intelligence);
-  --accent-inverse: var(--intelligence-bright);
-  --border-light: 1px solid var(--graphite-raised);
-  --border-dark: 1px solid var(--steel);
-  /* Control outlines need 3:1 against the void. */
-  --border-control: 1px solid #5B6878;
+  --surface-page: #ECECEC;
+  --surface-raised: #FFFFFF;
+  --surface-muted: #E3E3E3;
+  --surface-inverse: #111214;
+  --surface-accent-subtle: rgba(17, 17, 17, 0.05);
+  --text-primary: #111111;
+  --text-secondary: #525252;
+  --text-muted: #737373;
+  --accent: #111111;
+  --accent-visual: #111111;
+  --accent-inverse: #ECECEC;
+  --intelligence-bright: #1E40AF;
+  --signal-bright: #166534;
+  --fault-bright: #9A3412;
+  --border-light: 1px solid rgba(17, 17, 17, 0.1);
+  --border-dark: 1px solid rgba(17, 17, 17, 0.18);
+  --border-subtle: rgba(17, 17, 17, 0.1);
+  --border-default: rgba(17, 17, 17, 0.18);
+  --border-control: 1px solid rgba(17, 17, 17, 0.24);
 
   --font-ui: var(--font-geist), "Helvetica Neue", Arial, sans-serif;
   --font-heading: var(--font-geist), "Helvetica Neue", Arial, sans-serif;
@@ -158,8 +162,8 @@
   --font-section: var(--font-geist), "Helvetica Neue", Arial, sans-serif;
   --font-prose: var(--font-geist), "Helvetica Neue", Arial, sans-serif;
   --font-code: var(--font-geist-mono), "Courier New", monospace;
-  --heading-line-height: 1.08;
-  --tracking-tight: -0.03em;
+  --heading-line-height: 1.04;
+  --tracking-tight: -0.035em;
   --tracking-wide: 0.02em;
 
   background: var(--surface-page);
@@ -168,19 +172,18 @@
 }
 
 /*
- * Pages that still name paper primitives directly instead of semantic tokens.
- * Remove the attribute from a page once its styles use semantic tokens.
+ * Legacy pages that still reference paper primitives stay seamlessly unified on #ECECEC.
  */
 [data-theme='architecture'][data-paper-tokens='remapped'] {
-  --ink: var(--titanium);
-  --ink-soft: var(--titanium-soft);
-  --ink-muted: var(--titanium-soft);
-  --ink-faint: var(--titanium-muted);
-  --cream: var(--void);
-  --cream-light: var(--void);
-  --cream-warm: var(--graphite);
-  --cream-dark: var(--steel);
-  --cream-darker: var(--steel);
+  --ink: #111111;
+  --ink-soft: #525252;
+  --ink-muted: #737373;
+  --ink-faint: #737373;
+  --cream: #ECECEC;
+  --cream-light: #FFFFFF;
+  --cream-warm: #E3E3E3;
+  --cream-dark: rgba(17, 17, 17, 0.12);
+  --cream-darker: rgba(17, 17, 17, 0.18);
 }
 
 /*
@@ -192,10 +195,10 @@ main[data-type='migrating'] { --font-code: var(--font-ui); }
 main[data-type='migrating'] *:not(code, kbd, pre) { text-transform: none !important; }
 main[data-type='migrating'] :is(p, span, a, button, small, dt, dd, li, time):not(h1 *, h2 *) { letter-spacing: normal !important; }
 
-/* Overscroll and page transitions keep the canvas colour of the route. */
+/* Overscroll and page transitions keep the unified gallery canvas colour. */
 html:has(main[data-theme='architecture']),
 body:has(main[data-theme='architecture']) {
-  background: var(--void);
+  background: #ECECEC;
 }
 
 [data-theme='architecture'] ::selection,
@@ -224,34 +227,37 @@ main[data-theme='architecture'] .ui-page-intro__content > .ui-button { justify-s
 
 [data-theme='architecture'] .ui-button {
   border: var(--border-control);
-  color: var(--text-primary);
+  background: transparent;
+  color: #111111;
   font-family: var(--font-ui);
   font-size: var(--text-sm);
   font-weight: 500;
-  letter-spacing: -0.005em;
+  letter-spacing: -0.01em;
   text-transform: none;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
 }
 
 [data-theme='architecture'] .ui-button:hover {
-  border-color: var(--titanium);
-  background: var(--surface-raised);
-  color: var(--titanium);
+  border-color: #111111;
+  background: rgba(17, 17, 17, 0.06);
+  color: #111111;
+  transform: translateY(-1px);
 }
 
 [data-theme='architecture'] .ui-button--primary {
-  border-color: var(--titanium);
-  background: var(--titanium);
-  color: var(--void);
+  border-color: #111111;
+  background: #111111;
+  color: #FFFFFF;
 }
 
 [data-theme='architecture'] .ui-button--primary:hover {
-  border-color: var(--intelligence-bright);
-  background: var(--intelligence-bright);
-  color: var(--void);
+  border-color: #2A2A2A;
+  background: #2A2A2A;
+  color: #FFFFFF;
 }
 
 [data-theme='architecture'] :focus-visible {
-  outline: 2px solid var(--intelligence-bright);
+  outline: 2px solid #111111;
   outline-offset: 3px;
 }
 
@@ -968,62 +974,132 @@ main.home-editorial {
   }
 }
 
-/* Shared footer in the architecture theme: same structure, one type family, no ornament. */
+/* Monumental artsy closing poster footer — unified across every route */
 .footer[data-theme='architecture'] {
-  border-top: var(--border-light);
-  background: var(--surface-page);
-  color: var(--text-primary);
+  border-top: 1px solid rgba(17, 17, 17, 0.12);
+  background: #111214;
+  color: #ECECEC;
 }
 
-[data-theme='architecture'] .footer__top { min-height: 0; padding-bottom: var(--space-7); border-bottom: var(--border-light); }
-[data-theme='architecture'] .footer__top-panel,
-[data-theme='architecture'] .footer__column { border-color: transparent; }
-[data-theme='architecture'] .footer__column { padding-block: 0; }
+.footer__poster {
+  max-width: 82rem;
+  margin: 0 auto;
+  padding: clamp(3.5rem, 6vw, 5.5rem) var(--section-inline-padding) clamp(2rem, 4vw, 3rem);
+  display: grid;
+  gap: clamp(3rem, 6vw, 5rem);
+}
 
-[data-theme='architecture'] .footer__back-panel { min-height: 0; padding-top: 0; justify-content: flex-start; }
-[data-theme='architecture'] .footer__back-top {
-  flex-direction: row;
-  align-self: flex-start;
-  gap: var(--space-2);
+.footer__poster-top {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+  gap: 2.5rem 4rem;
+  padding-bottom: clamp(2.5rem, 4vw, 3.5rem);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.footer__poster-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
   min-height: var(--touch-min);
-  color: var(--text-secondary);
-  font: 400 var(--text-sm)/1 var(--font-ui);
+  width: fit-content;
+  color: rgba(236, 236, 236, 0.65);
+  font-size: 0.875rem;
+  text-decoration: none;
 }
 
-[data-theme='architecture'] .footer__back-top span:last-child,
-[data-theme='architecture'] .footer__legal a,
-[data-theme='architecture'] .footer__year {
-  color: inherit;
-  font: inherit;
-  letter-spacing: normal;
-  text-transform: none;
+.footer__poster-back:hover { color: #FFFFFF; }
+
+.footer__poster-nav {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2rem 3rem;
 }
 
-[data-theme='architecture'] .footer__column h2 {
-  margin-bottom: var(--space-3);
-  color: var(--text-primary);
-  font: 500 var(--text-sm)/1.4 var(--font-ui);
-  letter-spacing: -0.005em;
-  text-transform: none;
+.footer__poster-col h2 {
+  margin: 0 0 1rem;
+  color: rgba(236, 236, 236, 0.5);
+  font-family: var(--font-code);
+  font-size: 0.72rem;
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
 }
 
-[data-theme='architecture'] .footer__column a { min-height: 2.5rem; color: var(--text-secondary); font-size: var(--text-sm); }
-[data-theme='architecture'] .footer__column a:hover { color: var(--accent); transform: none; }
+.footer__poster-col ul {
+  display: grid;
+  gap: 0.15rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
 
-[data-theme='architecture'] .footer__name-lockup {
-  color: var(--text-primary);
-  font-size: var(--text-3xl);
+.footer__poster-col a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.25rem;
+  color: rgba(236, 236, 236, 0.82);
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+
+.footer__poster-col a:hover { color: #FFFFFF; }
+
+.footer__poster-hero {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.footer__giant-name {
+  margin: 0;
+  color: #ECECEC;
+  font-family: var(--font-ui);
+  font-size: clamp(3.4rem, 13.2vw, 12.2rem);
   font-weight: 500;
   letter-spacing: -0.055em;
-  line-height: 0.98;
-  text-transform: none;
+  line-height: 0.86;
+  white-space: nowrap;
+  user-select: none;
 }
 
-[data-theme='architecture'] .footer__meta { gap: var(--space-2); color: var(--text-secondary); font-size: var(--text-sm); }
-[data-theme='architecture'] .footer__legal a { display: inline-flex; align-items: center; min-height: var(--touch-min); }
+.footer__poster-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  color: rgba(236, 236, 236, 0.58);
+  font-size: 0.8125rem;
+}
 
-@media (max-width: 720px) {
-  [data-theme='architecture'] .footer__column { padding-block: var(--space-5); }
+.footer__poster-legal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.5rem;
+}
+
+.footer__poster-legal a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-min);
+  color: inherit;
+  text-decoration: none;
+}
+
+.footer__poster-legal a:hover { color: #FFFFFF; }
+
+@media (max-width: 820px) {
+  .footer__poster-top,
+  .footer__poster-nav {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .footer__giant-name {
+    white-space: normal;
+    font-size: clamp(3.2rem, 15vw, 5.5rem);
+  }
 }
 
 /* The curriculum prints as a document. The site around it does not. */

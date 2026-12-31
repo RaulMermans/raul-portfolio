@@ -8484,8 +8484,11 @@ main.case-study-page-new {
 
 .case-study-next-new {
   display: block;
-  padding: clamp(4rem, 7vw, 6.5rem) var(--section-inline-padding);
-  border-top: 1px solid rgb(from var(--ink) r g b / 0.12);
+  min-height: auto;
+  background: var(--surface-page, #ececec);
+  color: var(--text-primary, #111111);
+  padding: clamp(3.5rem, 6vw, 5.5rem) var(--section-inline-padding);
+  border-top: 1px solid rgba(17, 17, 17, 0.1);
 }
 
 .case-study-next-new__container {
@@ -9176,19 +9179,22 @@ nav.case-study-mini-nav[data-case-study-mini-nav]
 
 nav.case-study-mini-nav[data-case-study-mini-nav] {
   position: relative;
+  top: 0;
   z-index: 1;
   inline-size: 100%;
   min-block-size: var(--touch-min);
-  padding-inline: var(--section-inline-padding);
-  border-block: 1px solid var(--case-study-section-rule);
-  background: var(--cream-light);
-  color: var(--ink);
+  padding: 0.5rem var(--section-inline-padding);
+  border-block: 1px solid rgba(17, 17, 17, 0.1);
+  background: var(--surface-page, #ececec);
+  backdrop-filter: none;
+  color: var(--text-secondary, #555555);
   scrollbar-width: thin;
 }
 
 nav.case-study-mini-nav[data-case-study-mini-nav] > ul.case-study-mini-nav__list {
   gap: 0;
   margin-inline: auto;
+  max-width: var(--section-content-max, 78rem);
   padding: 0;
 }
 
@@ -9210,12 +9216,16 @@ nav.case-study-mini-nav[data-case-study-mini-nav] .data-brief-mini-nav__separato
 }
 
 nav.case-study-mini-nav[data-case-study-mini-nav] a {
-  padding: var(--space-3) var(--space-2);
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  padding: var(--space-2) var(--space-2);
 }
 
 nav.case-study-mini-nav[data-case-study-mini-nav] a:hover,
 nav.case-study-mini-nav[data-case-study-mini-nav] a:focus-visible {
-  color: var(--accent);
+  background: transparent;
+  color: var(--text-primary, #111111);
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: var(--space-2);

@@ -9,6 +9,7 @@
 }
 
 .hero {
+  min-height: auto;
   padding: calc(var(--header-height) + var(--space-7)) var(--section-inline-padding) var(--space-7);
   border-bottom: 1px solid var(--border-subtle);
 }
@@ -136,7 +137,9 @@
 }
 
 .band {
-  padding: var(--space-8) var(--section-inline-padding);
+  min-height: auto;
+  scroll-margin-top: calc(var(--header-height) + 1.5rem);
+  padding: var(--space-7) var(--section-inline-padding);
   border-bottom: 1px solid var(--border-subtle);
 }
 
@@ -243,7 +246,8 @@
 .decisionCard {
   padding: var(--space-5);
   border: 1px solid var(--border-subtle);
-  background: var(--void);
+  border-radius: 12px;
+  background: var(--surface-raised);
   display: grid;
   gap: var(--space-3);
 }
@@ -286,10 +290,11 @@
 .techList li {
   padding: var(--space-2) var(--space-3);
   border: 1px solid var(--border-subtle);
-  background: var(--void);
+  border-radius: 6px;
+  background: var(--surface-raised);
   font-family: var(--font-code);
   font-size: var(--text-xs);
-  color: var(--titanium-soft);
+  color: var(--text-secondary);
 }
 
 .metricGrid {
@@ -307,7 +312,8 @@
 .metricBox {
   padding: var(--space-4);
   border: 1px solid var(--border-subtle);
-  background: var(--void);
+  border-radius: 12px;
+  background: var(--surface-raised);
 }
 
 .metricBox dt {
@@ -390,7 +396,8 @@
 .archBox {
   padding: var(--space-5);
   border: 1px solid var(--border-default);
-  background: var(--void);
+  border-radius: 14px;
+  background: var(--surface-raised);
   display: grid;
   gap: var(--space-5);
 }
@@ -435,9 +442,9 @@
 }
 
 .tabButton[aria-pressed='true'] {
-  border-color: var(--titanium);
-  background: var(--titanium);
-  color: var(--void);
+  border-color: var(--text-primary);
+  background: var(--text-primary);
+  color: var(--surface-raised);
 }
 
 .flowStrip {
