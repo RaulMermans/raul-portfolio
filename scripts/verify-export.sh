@@ -72,13 +72,8 @@ assert_file out/services/prototipos-producto-ia/index.html
 assert_file out/services/desarrollo-web/index.html
 
 assert_contains out/en/index.html "Raúl Mermans"
-assert_contains out/en/index.html "Applied AI Engineer"
-assert_contains out/en/index.html "Intelligence, engineered."
-for domain in data agents infrastructure reliability automation decision; do
-  assert_contains out/en/index.html "id=\"domain-$domain\""
-  assert_contains out/index.html "id=\"domain-$domain\""
-done
-for anchor in architecture work services contact; do
+assert_contains out/en/index.html "Applied AI systems, product software, and visual direction."
+for anchor in work photography; do
   assert_contains out/en/index.html "id=\"$anchor\""
   assert_contains out/index.html "id=\"$anchor\""
 done
@@ -88,8 +83,7 @@ assert_file out/en/cv/index.html
 assert_contains out/sitemap.xml "https://www.raulmermans.com/en/cv/"
 
 assert_contains out/index.html "Raúl Mermans"
-assert_contains out/index.html "ingeniero de IA aplicada"
-assert_contains out/index.html "Inteligencia, hecha ingeniería."
+assert_contains out/index.html "Sistemas de IA aplicada, software de producto y dirección visual."
 assert_contains out/index.html "href=\"/cv/\""
 
 assert_contains out/en/services/ai-integrations/index.html "Automation &amp; Software Integration"

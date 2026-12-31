@@ -67,7 +67,6 @@ forbidText('out/en/index.html', '619 51 29 61')
 
 requireText('components/case-studies/BoldText.tsx', 'keyword.replace(/[.*+?^${}()|[\\]\\\\]/g')
 forbidText('components/case-studies/BoldText.tsx', 'dangerouslySetInnerHTML')
-requireText('components/SectionCards.tsx', 'inert={!isActiveSlide || undefined}')
 requireText('components/StructuredData.tsx', "'SiteGraph'")
 requireText('components/StructuredData.tsx', '`${siteConfig.url}/#person`')
 forbidText('app/sitemap.ts', 'new Date()')
