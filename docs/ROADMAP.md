@@ -39,6 +39,19 @@ Six distinct forms with named parts, a camera that moves in, routes for problems
 - **Privacy-conscious analytics:** Implemented cookieless, zero-PII `lib/analytics.ts` alongside Cloudflare Web Analytics guidance in `docs/ANALYTICS.md`.
 - **External validation protocol:** Authored `docs/VALIDATION_PROTOCOL.md` for 3 real external participants (recruiter, engineer, business owner), keeping the external gate explicitly open.
 
+## Sprint 06: production launch & V1 closure
+
+- **Production deployment:** Merged PR `#37` (`4fd7f9c`) to `main` without `[CF-Pages-Skip]` to publish Sprints 03–05 live to `https://www.raulmermans.com`, followed by live smoke testing and real Apple M3 Pro GPU verification.
+- **Authoritative CV synchronization:** Updated `data/cv.ts` in both languages with verified employers, dates, UAX Master's in Big Data, IE University BBA + UCF exchange, merged OSS contributions (OpenLIT, OpenJudge, Lemonade), and technical skills (personal phone number omitted; downloadable PDFs held until phone-redacted files are supplied).
+- **Distribution handoff:** Authored `docs/LAUNCH_KIT.md` with launch announcement, outreach templates, audience mapping, and cookieless UTM attribution links.
+
+## V1 Maintenance Backlog (Post-V1, Not Scheduled as a Sprint)
+
+- Publish phone-redacted `public/cv/raul-mermans-cv-{en,es}.pdf` and lock with `npm run verify:cv -- --record`.
+- Conduct the 3 external usability sessions defined in `docs/VALIDATION_PROTOCOL.md` and record real findings in `docs/VALIDATION_RESULTS.md`.
+- Measure real physical iPhone Safari, Android Chrome, and Windows integrated-GPU behavior as devices become available.
+- Progressively retire remaining `data-paper-tokens="remapped"` CSS wrappers on older supporting technical case studies when touching those pages.
+
 ## Deferred on purpose
 
 - A configurator for business problems, lead capture, prices.
