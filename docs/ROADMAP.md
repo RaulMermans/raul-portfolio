@@ -31,6 +31,14 @@ Six distinct forms with named parts, a camera that moves in, routes for problems
 - **Release readiness:** Authored `docs/RELEASE_CHECKLIST.md` and `docs/QUALIFICATION_04.md` with deployment, rollback, and live smoke-test procedures.
 - **Remaining external items:** Authoritative EN/ES CV PDFs (pending supply by Raúl), physical iPhone/Android/Windows testing, and authorized production deployment + live smoke verification.
 
+## Sprint 05: market activation & professional conversion
+
+- **Release closure finding:** Live verification on `www.raulmermans.com` identified that `[CF-Pages-Skip]` on PR `#35` and PR `#36` kept Cloudflare Pages on the Sprint 02 build despite green `main` CI (`3106c09`).
+- **Positioning & commercial conversion:** Sharpened 5-second hero positioning for Applied AI / AI Solutions / Forward Deployed Engineering & independent collaboration; added 8 focused, illustrative initial engagement formats across the four service pillars (`data/engagement-formats.ts`).
+- **Professional distribution:** Generated 6 bespoke 1200×630 flagship Open Graph PNGs (`/images/og/flagship-*.png`), added a restrained share & next-steps section on every flagship case study, and authored `docs/DISTRIBUTION_GUIDE.md`.
+- **Privacy-conscious analytics:** Implemented cookieless, zero-PII `lib/analytics.ts` alongside Cloudflare Web Analytics guidance in `docs/ANALYTICS.md`.
+- **External validation protocol:** Authored `docs/VALIDATION_PROTOCOL.md` for 3 real external participants (recruiter, engineer, business owner), keeping the external gate explicitly open.
+
 ## Deferred on purpose
 
 - A configurator for business problems, lead capture, prices.

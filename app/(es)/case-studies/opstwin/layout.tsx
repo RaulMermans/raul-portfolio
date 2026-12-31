@@ -4,7 +4,7 @@ import { absoluteRouteUrl, absoluteUrl, buildPageMetadata, siteConfig } from '@/
 
 const title = 'OpsTwin | Simulación operativa para equipos de servicio'
 const description = 'OpsTwin compara cambios de plantilla y de flujo en una operación de servicio ficticia mediante simulación emparejada. Muestra evidencia, incertidumbre y carga de trabajo sin recomendar una acción.'
-const image = '/images/case-studies/opstwin/proof/guided-setup.png'
+const image = '/images/og/flagship-opstwin.png'
 const keywords = ['OpsTwin', 'simulación operativa', 'apoyo a decisiones', 'simulación de eventos discretos', 'operaciones de servicio', 'simulación emparejada', 'FastAPI', 'SimPy']
 
 export const metadata: Metadata = buildPageMetadata({
@@ -12,7 +12,7 @@ export const metadata: Metadata = buildPageMetadata({
   description,
   path: '/case-studies/opstwin',
   locale: 'es',
-  image: { url: image, alt: 'Espacio guiado de simulación operativa de OpsTwin', width: 1440, height: 1200 },
+  image: { url: image, alt: 'OpsTwin — Raúl Mermans', width: 1200, height: 630 },
   type: 'article',
   keywords,
   absoluteTitle: true,

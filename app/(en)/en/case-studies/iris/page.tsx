@@ -10,7 +10,7 @@ export const metadata: Metadata = buildPageMetadata({
   description: record.summary.en,
   path: '/case-studies/iris',
   locale: 'en',
-  image: { url: '/images/case-studies/iris/architecture.png', width: 1200, height: 800, alt: 'IRIS' },
+  image: { url: '/images/og/flagship-iris.png', width: 1200, height: 630, alt: 'IRIS — Raúl Mermans' },
 })
 
 export default function Page() {

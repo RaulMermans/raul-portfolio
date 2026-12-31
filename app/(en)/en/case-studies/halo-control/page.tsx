@@ -10,7 +10,7 @@ export const metadata: Metadata = buildPageMetadata({
   description: record.summary.en,
   path: '/case-studies/halo-control',
   locale: 'en',
-  image: { url: '/images/case-studies/halo-control/proof/control-room.png', width: 1440, height: 940, alt: 'Synthetic HALO Control Room' },
+  image: { url: '/images/og/flagship-halo-control.png', width: 1200, height: 630, alt: 'HALO Control — Raúl Mermans' },
 })
 
 export default function Page() {

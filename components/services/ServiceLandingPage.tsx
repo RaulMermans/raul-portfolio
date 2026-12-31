@@ -5,6 +5,7 @@ import { GITHUB_URL, LINKEDIN_URL, PUBLIC_CONTACT_EMAIL, PUBLIC_CONTACT_MAILTO }
 import { absoluteRouteUrl, siteConfig } from '@/lib/metadata'
 import { localizePath } from '@/lib/i18n'
 import { getCaseStudies } from '@/data/case-studies'
+import { ENGAGEMENT_FORMATS_BY_SERVICE } from '@/data/engagement-formats'
 import { getProjectsForService } from '@/data/portfolio-experience'
 import { getCanonicalServiceSlug, type ServiceLanding } from '@/data/service-landings'
 import styles from './ServiceLandingPage.module.css'
@@ -29,6 +30,8 @@ function getLabels(locale: ServiceLanding['locale']) {
       positioning: 'Ingeniero de IA aplicada independiente · Colaboración técnica',
       problemsTitle: 'Problemas que ayudo a resolver',
       deliverablesTitle: 'Entregables de ejemplo',
+      formatsTitle: 'Posibles formatos para empezar',
+      formatsNote: 'Formatos ilustrativos de colaboración inicial; no son paquetes cerrados de agencia ni presupuestos estándar.',
       capabilitiesTitle: 'Capacidades y aplicaciones',
       processTitle: 'Cómo empieza y avanza un proyecto',
       proofTitle: 'Evidencia de ingeniería relacionada',
@@ -47,6 +50,8 @@ function getLabels(locale: ServiceLanding['locale']) {
     positioning: 'Independent Applied AI Engineer · Technical collaboration',
     problemsTitle: 'Problems I can help address',
     deliverablesTitle: 'Example deliverables',
+    formatsTitle: 'Possible initial engagement formats',
+    formatsNote: 'Illustrative ways to start a focused technical collaboration — not pre-packaged agency retainers or fixed-price offers.',
     capabilitiesTitle: 'Relevant capabilities & use cases',
     processTitle: 'How a project begins and progresses',
     proofTitle: 'Supporting engineering evidence',
@@ -130,6 +135,7 @@ export default function ServiceLandingPage({ service }: ServiceLandingPageProps)
   const relatedStudies = getProjectsForService(canonicalSlug)
     .map((project) => caseStudiesBySlug.get(project.slug))
     .filter((study): study is NonNullable<typeof study> => Boolean(study))
+  const engagementFormats = ENGAGEMENT_FORMATS_BY_SERVICE[canonicalSlug] ?? []
   const emailHref = `${PUBLIC_CONTACT_MAILTO}?subject=${encodeURIComponent(
     service.locale === 'es'
       ? `Proyecto: ${service.title}`
@@ -231,6 +237,26 @@ export default function ServiceLandingPage({ service }: ServiceLandingPageProps)
             </div>
           </div>
         </section>
+
+        {engagementFormats.length > 0 && (
+          <section className={styles.band} aria-labelledby="service-formats-title">
+            <div className={styles.inner}>
+              <h2 id="service-formats-title">{labels.formatsTitle}</h2>
+              <p className={styles.sectionNote}>{labels.formatsNote}</p>
+              <ul className={styles.ruledList}>
+                {engagementFormats.map((format) => (
+                  <li key={format.title.en}>
+                    <h3>{format.title[service.locale]}</h3>
+                    <div className={styles.formatDetail}>
+                      <p>{format.situation[service.locale]}</p>
+                      <p className={styles.formatOutcome}>{format.outcome[service.locale]}</p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
+        )}
 
         <section id="related-proof" className={styles.band} aria-labelledby="service-proof-title">
           <div className={styles.inner}>

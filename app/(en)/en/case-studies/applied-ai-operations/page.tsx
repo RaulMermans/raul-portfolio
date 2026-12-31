@@ -10,9 +10,7 @@ export const metadata: Metadata = buildPageMetadata({
   description: record.summary.en,
   path: '/case-studies/applied-ai-operations',
   locale: 'en',
-  image: record.image
-    ? { url: record.image.src, width: record.image.width, height: record.image.height, alt: record.image.alt.en }
-    : undefined,
+  image: { url: '/images/og/flagship-applied-ai-operations.png', width: 1200, height: 630, alt: 'Applied AI Operations — Raúl Mermans' },
 })
 
 export default function EnglishAppliedAiOperationsCaseStudyPage() {

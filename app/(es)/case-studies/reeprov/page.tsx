@@ -10,9 +10,7 @@ export const metadata: Metadata = buildPageMetadata({
   description: record.summary.es,
   path: '/case-studies/reeprov',
   locale: 'es',
-  image: record.image
-    ? { url: record.image.src, width: record.image.width, height: record.image.height, alt: record.image.alt.es }
-    : undefined,
+  image: { url: '/images/og/flagship-reeprov.png', width: 1200, height: 630, alt: 'Reeprov — Raúl Mermans' },
 })
 
 export default function ReeprovCaseStudyPage() {

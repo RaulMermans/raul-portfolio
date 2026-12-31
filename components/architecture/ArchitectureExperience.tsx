@@ -29,7 +29,7 @@ const copy = {
   en: {
     name: 'Raúl Mermans', role: 'Applied AI Engineer',
     title: 'Intelligence, engineered.',
-    summary: 'I design and develop AI systems, data infrastructure and software that turn complex business challenges into practical solutions.',
+    summary: 'I design and build applied AI systems, data pipelines and internal software — connecting commercial operations with reliable engineering.',
     explore: 'Explore the architecture', cv: 'View CV', contact: 'Start a conversation',
     heading: 'Six disciplines, one structure',
     intro: 'An intelligent system is rarely one model. Infrastructure carries it, data feeds it, agents and workflows do the work, and a person decides. Reliability is the frame that holds every level.',
@@ -43,7 +43,7 @@ const copy = {
   es: {
     name: 'Raúl Mermans', role: 'Ingeniero de IA aplicada',
     title: 'Inteligencia, hecha ingeniería.',
-    summary: 'Diseño y desarrollo sistemas de IA, infraestructura de datos y software que convierten retos de negocio complejos en soluciones prácticas.',
+    summary: 'Diseño y construyo sistemas de IA aplicada, pipelines de datos y software interno, uniendo operaciones comerciales con ingeniería fiable.',
     explore: 'Explorar la arquitectura', cv: 'Ver CV', contact: 'Iniciar una conversación',
     heading: 'Seis disciplinas, una estructura',
     intro: 'Un sistema inteligente rara vez es un solo modelo. La infraestructura lo sostiene, los datos lo alimentan, los agentes y los flujos hacen el trabajo y una persona decide. La fiabilidad es el marco que sujeta cada nivel.',

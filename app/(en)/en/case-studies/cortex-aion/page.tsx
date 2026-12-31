@@ -10,9 +10,7 @@ export const metadata: Metadata = buildPageMetadata({
   description: record.summary.en,
   path: '/case-studies/cortex-aion',
   locale: 'en',
-  image: record.image
-    ? { url: record.image.src, width: record.image.width, height: record.image.height, alt: record.image.alt.en }
-    : undefined,
+  image: { url: '/images/og/flagship-cortex-aion.png', width: 1200, height: 630, alt: 'Cortex Aion — Raúl Mermans' },
 })
 
 export default function EnglishCortexAionCaseStudyPage() {

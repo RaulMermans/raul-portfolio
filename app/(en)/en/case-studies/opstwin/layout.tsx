@@ -4,7 +4,7 @@ import { absoluteRouteUrl, absoluteUrl, buildPageMetadata, siteConfig } from '@/
 
 const title = 'OpsTwin | Operational simulation for service teams'
 const description = 'OpsTwin compares staffing and workflow changes in a fictional service operation through matched simulation. It shows evidence, uncertainty, and workload without recommending an action.'
-const image = '/images/case-studies/opstwin/proof/guided-setup.png'
+const image = '/images/og/flagship-opstwin.png'
 const keywords = ['OpsTwin', 'operational simulation', 'decision support', 'discrete-event simulation', 'service operations', 'matched simulation', 'FastAPI', 'SimPy']
 
 export const metadata: Metadata = buildPageMetadata({
@@ -12,7 +12,7 @@ export const metadata: Metadata = buildPageMetadata({
   description,
   path: '/case-studies/opstwin',
   locale: 'en',
-  image: { url: image, alt: 'OpsTwin guided operational simulation workspace', width: 1440, height: 1200 },
+  image: { url: image, alt: 'OpsTwin — Raúl Mermans', width: 1200, height: 630 },
   type: 'article',
   keywords,
   absoluteTitle: true,
