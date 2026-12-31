@@ -1,16 +1,18 @@
 # Living Architecture — Production Release Checklist
 
+> **V1 Production Release Record (2026-12-31):** Deployed commit `cc94667` to `https://www.raulmermans.com` via Cloudflare Pages deployment `8936f1f9-c1e3-4340-93a0-ce901d0d09fe`. Rollback target: `4fd7f9c`. See `docs/QUALIFICATION_V1.md` for full live verification evidence.
+
 ## 1. Pre-Release Gate (Automated & Local)
 
-- [ ] `npm run type-check` passes with 0 errors.
-- [ ] `npm run lint` passes with 0 errors and 0 warnings.
-- [ ] `npm run build` succeeds and generates all static routes (`105/105`).
-- [ ] `npm run verify:export` passes.
-- [ ] `npm run verify:cloudflare-pages` passes (well within Cloudflare Pages Free 25 MiB per-file limit).
-- [ ] `npm run verify:experience-system`, `verify:route-registry`, `verify:project-taxonomy`, `lint:design-system`, `test:experience-guards`, `verify:cv`, and `verify:canonical` all pass.
-- [ ] `npm audit` reports 0 production vulnerabilities.
-- [ ] Hosted GitHub Actions CI (`Quality and static export checks` + `Critical browser and accessibility checks`) is 100% green on the release PR.
-- [ ] All changed Linux visual baselines have been individually reviewed.
+- [x] `npm run type-check` passes with 0 errors.
+- [x] `npm run lint` passes with 0 errors and 0 warnings.
+- [x] `npm run build` succeeds and generates all static routes (`105/105`).
+- [x] `npm run verify:export` passes.
+- [x] `npm run verify:cloudflare-pages` passes (well within Cloudflare Pages Free 25 MiB per-file limit).
+- [x] `npm run verify:experience-system`, `verify:route-registry`, `verify:project-taxonomy`, `lint:design-system`, `test:experience-guards`, `verify:cv`, and `verify:canonical` all pass.
+- [x] `npm audit` reports 0 production vulnerabilities.
+- [x] Hosted GitHub Actions CI (`Quality and static export checks` + `Critical browser and accessibility checks`) is 100% green on the release PR (`52939384924`).
+- [x] All changed Linux visual baselines have been individually reviewed.
 
 ## 2. Deployment Instructions (Cloudflare Pages)
 
