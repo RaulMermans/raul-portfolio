@@ -9,9 +9,9 @@
   --cream-darker: #D5D1C7;
   --ink: #151616;
   --ink-soft: #303130;
-  --ink-muted: #5B5B56;
+  --ink-muted: #4A4A4A;
   /* Faint UI text still meets WCAG AA against the paper surface. */
-  --ink-faint: #5B5B56;
+  --ink-faint: #4A4A4A;
   --accent: #AA3828;
   --accent-visual: #DC4F37;
   --accent-inverse: #FFB5A0;
@@ -112,8 +112,8 @@
   --surface-inverse: #111214;
   --surface-accent-subtle: rgba(17, 17, 17, 0.05);
   --text-primary: #111111;
-  --text-secondary: #525252;
-  --text-muted: #737373;
+  --text-secondary: #4A4A4A;
+  --text-muted: #595959;
   --border-light: 1px solid rgba(17, 17, 17, 0.1);
   --border-dark: 1px solid rgba(17, 17, 17, 0.18);
   --border-faint: 1px solid rgba(255, 255, 255, 0.14);
@@ -142,8 +142,8 @@
   --surface-inverse: #111214;
   --surface-accent-subtle: rgba(17, 17, 17, 0.05);
   --text-primary: #111111;
-  --text-secondary: #525252;
-  --text-muted: #737373;
+  --text-secondary: #4A4A4A;
+  --text-muted: #595959;
   --accent: #111111;
   --accent-visual: #111111;
   --accent-inverse: #ECECEC;
@@ -177,8 +177,8 @@
 [data-theme='architecture'][data-paper-tokens='remapped'] {
   --ink: #111111;
   --ink-soft: #525252;
-  --ink-muted: #737373;
-  --ink-faint: #737373;
+  --ink-muted: #595959;
+  --ink-faint: #595959;
   --cream: #ECECEC;
   --cream-light: #FFFFFF;
   --cream-warm: #E3E3E3;

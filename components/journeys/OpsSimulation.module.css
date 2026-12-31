@@ -147,7 +147,7 @@
 .sliderValue {
   font-family: var(--font-code);
   font-size: var(--text-sm);
-  color: var(--titanium);
+  color: var(--text-primary);
 }
 
 .sliderValue span {
@@ -192,7 +192,7 @@
 .metricCell {
   padding: var(--space-3);
   border: 1px solid var(--border-subtle);
-  background: var(--void);
+  background: var(--surface-page);
 }
 
 .metricCell dt {
