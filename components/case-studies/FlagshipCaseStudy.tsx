@@ -1,5 +1,6 @@
 'use client'
 
+import { useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
@@ -13,6 +14,8 @@ import { getDomain } from '@/data/living-architecture'
 import { getPresentationFamilyForProject } from '@/data/portfolio-experience'
 import { type FlagshipEvidenceId, STAGES, getProjectEvidence } from '@/data/project-evidence'
 import { useCaseStudySetup } from '@/hooks'
+import { trackPortfolioEvent } from '@/lib/analytics'
+import { PUBLIC_CONTACT_MAILTO } from '@/lib/contact'
 import { getLocaleFromPath, localizePath } from '@/lib/i18n'
 import styles from './FlagshipCaseStudy.module.css'
 
@@ -46,6 +49,12 @@ const labels = {
     inArchitecture: 'See in Living Architecture',
     navLabel: 'Case study sections',
     domainRoleTitle: 'Role in the Living Architecture',
+    nextStepsTitle: 'Discuss or share this case study',
+    nextStepsBody: 'Building a similar system, evaluating applied AI reliability, or hiring for an Applied AI / Solutions Engineering role?',
+    discussProject: 'Discuss a similar project',
+    viewCv: 'View CV',
+    copyLink: 'Copy direct link',
+    copied: 'Link copied',
   },
   es: {
     verified: 'Verificado',
@@ -67,6 +76,12 @@ const labels = {
     inArchitecture: 'Ver en Living Architecture',
     navLabel: 'Secciones del caso',
     domainRoleTitle: 'Papel en Living Architecture',
+    nextStepsTitle: 'Comentar o compartir este caso',
+    nextStepsBody: '¿Construyendo un sistema similar, evaluando fiabilidad de IA aplicada o buscando perfil de Applied AI / Solutions Engineering?',
+    discussProject: 'Hablar de un proyecto similar',
+    viewCv: 'Ver CV',
+    copyLink: 'Copiar enlace directo',
+    copied: 'Enlace copiado',
   },
 } as const
 
@@ -77,7 +92,17 @@ export default function FlagshipCaseStudy({ id }: { id: FlagshipEvidenceId }) {
   const record = getProjectEvidence(id)
   const slug = record.caseStudySlug ?? record.id
   const variant = VARIANT_BY_ID[id]
+  const [copied, setCopied] = useState(false)
   useCaseStudySetup()
+
+  const copyDirectLink = async () => {
+    try {
+      await navigator.clipboard.writeText(window.location.href)
+      setCopied(true)
+      trackPortfolioEvent('share_link_copy', { target: id, locale })
+      window.setTimeout(() => setCopied(false), 2200)
+    } catch { /* clipboard unavailable */ }
+  }
 
   const navItems: Array<[string, string]> = [
     [c.problem, '#problem'],
@@ -308,6 +333,41 @@ export default function FlagshipCaseStudy({ id }: { id: FlagshipEvidenceId }) {
                   </div>
                 </div>
               </div>
+            </div>
+          </div>
+        </section>
+
+        <section className={`${styles.band} ${styles.bandRaised}`} aria-labelledby="flagship-next-steps-title">
+          <div className={styles.container}>
+            <div className={styles.sectionLead}>
+              <h2 id="flagship-next-steps-title">{c.nextStepsTitle}</h2>
+              <p>{c.nextStepsBody}</p>
+            </div>
+            <div className={styles.heroActions}>
+              <a
+                className="ui-button ui-button--primary"
+                href={`${PUBLIC_CONTACT_MAILTO}?subject=${encodeURIComponent(`${record.name} — ${locale === 'es' ? 'Consulta' : 'Discussion'}`)}`}
+                onClick={() => trackPortfolioEvent('contact_click', { target: id, locale, context: 'flagship_footer' })}
+              >
+                {c.discussProject}
+              </a>
+              <Link className="ui-button" href={localizePath('/cv', locale)}>
+                {c.viewCv}
+              </Link>
+              {record.repositoryUrl && (
+                <a
+                  className="ui-button"
+                  href={record.repositoryUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => trackPortfolioEvent('repository_click', { target: id, locale })}
+                >
+                  {c.repository}
+                </a>
+              )}
+              <button type="button" className="ui-button" onClick={copyDirectLink}>
+                {copied ? c.copied : c.copyLink}
+              </button>
             </div>
           </div>
         </section>

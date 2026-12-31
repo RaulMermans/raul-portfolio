@@ -11,6 +11,7 @@ import {
   simulateOperations,
 } from '@/lib/journeys/ops-simulation'
 import { type Locale, localizePath } from '@/lib/i18n'
+import { trackPortfolioEvent } from '@/lib/analytics'
 import { Proof } from './JourneyShell'
 import styles from './OpsSimulation.module.css'
 
@@ -48,6 +49,7 @@ export default function OpsSimulation({ locale, embedded = false }: OpsSimulatio
 
   const update = <K extends keyof OpsParams>(key: K, value: number) => {
     setParams((current) => ({ ...current, [key]: value }))
+    trackPortfolioEvent('simulation_interact', { target: key, locale })
   }
 
   const metricRows = [
