@@ -196,8 +196,11 @@ export default function FlagshipCaseStudy({ id }: { id: FlagshipEvidenceId }) {
             <div className={styles.sectionLead}>
               <h2 id="architecture-title">{c.architecture}</h2>
             </div>
-            <FlagshipArchitectureVisual id={id} locale={locale} />
-            {id === 'reeprov' && <ReeprovStoryStepper locale={locale} />}
+            {id === 'reeprov' ? (
+              <ReeprovStoryStepper locale={locale} />
+            ) : (
+              <FlagshipArchitectureVisual id={id} locale={locale} />
+            )}
           </div>
         </section>
 
