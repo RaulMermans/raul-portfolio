@@ -47,7 +47,7 @@ body {
   line-height: 1.6;
   background: var(--cream);
   color: var(--ink);
-  overflow-x: hidden;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   min-height: 100vh;
@@ -545,7 +545,7 @@ html.homepage .footer {
   }
 
   body {
-    overflow-x: hidden;
+    overflow-x: clip;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
@@ -924,7 +924,7 @@ html.homepage .footer {
 
   /* Prevent horizontal scroll */
   body {
-    overflow-x: hidden;
+    overflow-x: clip;
     position: relative;
   }
 
@@ -2519,7 +2519,7 @@ html.homepage .footer {
 .legal-page-wrapper {
   min-height: 100vh;
   background: var(--cream);
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 /* Override section styles for legal pages */
@@ -2890,7 +2890,7 @@ html.homepage .footer {
 .photography-layout {
   min-height: 100vh;
   min-height: 100svh;
-  overflow-x: hidden;
+  overflow-x: clip;
   overflow-y: auto;
   background: var(--cream);
 }
@@ -3446,7 +3446,7 @@ html.homepage .footer {
   width: 100%;
   min-height: 100vh;
   min-height: 100svh;
-  overflow-x: hidden;
+  overflow-x: clip;
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
   scrollbar-width: thin;
@@ -5033,7 +5033,7 @@ a[href^='/']:hover {
   background: var(--cream);
   padding: var(--space-8) var(--space-8) var(--space-9) var(--space-8);
   width: 100%;
-  overflow-x: hidden;
+  overflow-x: clip;
   overflow-y: visible;
   /* Ensure no overlap with main content */
   position: relative;
@@ -5481,13 +5481,13 @@ a[href^='/']:hover {
 @media (max-width: 768px) {
   /* Prevent horizontal scroll */
   body {
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 
   main,
   section {
     max-width: 100%;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 
   /* Ensure all images are responsive */
@@ -8919,7 +8919,7 @@ body:has(.case-studies-main) .page-transition {
   padding: var(--space-10) var(--space-8);
   width: 100%;
   max-width: 100%;
-  overflow-x: hidden;
+  overflow-x: clip;
   box-sizing: border-box;
 }
 
@@ -8940,7 +8940,7 @@ body:has(.case-studies-main) .page-transition {
   width: 100%;
   max-width: 100%;
   box-sizing: border-box;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 .section__label {
@@ -8961,7 +8961,7 @@ body:has(.case-studies-main) .page-transition {
     padding: var(--space-8) var(--space-6);
     width: 100%;
     max-width: 100vw;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 
   .section__inner {
@@ -9314,7 +9314,7 @@ body:has(.case-studies-main) .page-transition {
   width: 100%;
   max-width: 100%;
   box-sizing: border-box;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 .approach__system-label {
@@ -9481,7 +9481,7 @@ body:has(.case-studies-main) .page-transition {
   width: 100%;
   max-width: 100%;
   box-sizing: border-box;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 .aesthetic__header {
@@ -9546,7 +9546,7 @@ body:has(.case-studies-main) .page-transition {
   width: 100%;
   max-width: 100%;
   box-sizing: border-box;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 .voice__label {
@@ -9605,7 +9605,7 @@ body:has(.case-studies-main) .page-transition {
   width: 100%;
   max-width: 100%;
   box-sizing: border-box;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 .obsession__label {
@@ -10057,7 +10057,7 @@ body:has(.case-studies-main) .page-transition {
 /* Prevent horizontal scroll on all devices */
 html,
 body {
-  overflow-x: hidden;
+  overflow-x: clip;
   max-width: 100vw;
   position: relative;
   width: 100%;
@@ -10074,7 +10074,7 @@ body {
 body:has(.case-study-hero),
 body:has(.section--light),
 body:has(.section--dark) {
-  overflow-x: hidden;
+  overflow-x: clip;
   width: 100%;
   max-width: 100vw;
 }
@@ -10086,7 +10086,7 @@ body:has(.section--dark) {
 .next {
   width: 100%;
   max-width: 100vw;
-  overflow-x: hidden;
+  overflow-x: clip;
   box-sizing: border-box;
 }
 
@@ -10519,7 +10519,7 @@ body:has(.section--dark) {
     min-height: 100vh;
     min-height: 100dvh;
     overflow-y: auto;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 
   .gallery {

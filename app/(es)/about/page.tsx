@@ -163,7 +163,7 @@ export default function AboutPage() {
               fill
               priority
               sizes="100vw"
-              style={{ objectFit: 'cover', objectPosition: 'center 24%' }}
+              style={{ objectFit: 'cover', objectPosition: 'center 42%' }}
             />
             <div className={styles.heroScrim} />
           </motion.div>
