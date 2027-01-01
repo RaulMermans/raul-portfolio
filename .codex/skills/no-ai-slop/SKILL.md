@@ -17,6 +17,8 @@ Every pattern below is **permanently banned** from this repository. Do NOT reint
    - Never put a generic closing CTA band with 4 boxy buttons (`Hablar de un proyecto similar | Ver CV | Ver repositorio | Copiar enlace directo`). The fixed `<Header>` and monumental `<Footer>` already provide Contact, CV, and GitHub on every page.
 4. **No `"Sorpréndeme"` / `"Surprise Me"` gimmick buttons or empty hover-trail sandboxes.**
 5. **No pill-chip sub-navigation bars (`border-radius: 999px`) or legacy beige strips (`#F1EEE6`)** colliding with the `#ECECEC` gallery canvas.
+6. **No underlined `email ↗` lines, boxy footer buttons, coordinate/clock telemetry bars, cursor-glow spotlights, or stickman SVG gimmicks** in the Footer.
+7. **No artificial rainbow iridescence, fake checkered Blender floors, or boxy grey pillars** in 3D WebGL scenes.
 
 ## 2. Banned Copy & Positioning
 

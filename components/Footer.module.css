@@ -4,67 +4,21 @@
   background: #090a0d !important;
   color: #f8f8f6;
   font-family: var(--font-ui);
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .inner {
   position: relative;
-  z-index: 2;
   max-width: 78rem;
   margin: 0 auto;
   padding: clamp(4.5rem, 8vh, 6.5rem) var(--section-inline-padding) clamp(2rem, 4vh, 3rem);
   display: grid;
-  gap: clamp(3.5rem, 7vh, 5.5rem);
-}
-
-.topSplit {
-  display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  gap: 3rem clamp(2rem, 5vw, 5rem);
-  align-items: start;
-}
-
-.statementCol {
-  display: grid;
-  gap: 1.25rem;
-  align-content: start;
-}
-
-.statement {
-  margin: 0;
-  max-width: 24rem;
-  color: #ffffff;
-  font-size: clamp(1.45rem, 2.5vw, 2.15rem);
-  font-weight: 500;
-  letter-spacing: -0.035em;
-  line-height: 1.15;
-  text-wrap: balance;
-}
-
-.emailTextLink {
-  justify-self: start;
-  display: inline-flex;
-  align-items: center;
-  min-height: 36px;
-  color: rgba(248, 248, 246, 0.78);
-  font-size: 0.98rem;
-  font-weight: 500;
-  text-decoration: none;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.25);
-  padding-bottom: 2px;
-  transition: color 0.2s ease, border-color 0.2s ease;
-}
-
-.emailTextLink:hover,
-.emailTextLink:focus-visible {
-  color: #ffffff;
-  border-bottom-color: #ffffff;
+  gap: clamp(4rem, 8vh, 6.5rem);
 }
 
 .navGrid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 2rem clamp(1.25rem, 3vw, 2.5rem);
+  gap: 2.5rem clamp(1.5rem, 4vw, 4rem);
 }
 
 .col {
@@ -80,7 +34,7 @@
   font-weight: 500;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: rgba(248, 248, 246, 0.44);
+  color: rgba(248, 248, 246, 0.42);
 }
 
 .col ul {
@@ -92,27 +46,13 @@
 }
 
 .link {
-  position: relative;
   display: inline-flex;
   align-items: center;
   min-height: 34px;
-  color: rgba(248, 248, 246, 0.82);
-  font-size: 0.92rem;
+  color: rgba(248, 248, 246, 0.78);
+  font-size: 0.94rem;
   text-decoration: none;
   transition: color 0.2s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.link::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 4px;
-  height: 1px;
-  background: #ffffff;
-  transform: scaleX(0);
-  transform-origin: left center;
-  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .link:hover,
@@ -121,16 +61,9 @@
   transform: translateX(4px);
 }
 
-.link:hover::after,
-.link:focus-visible::after {
-  transform: scaleX(1);
-}
-
-/* Monumental Wordmark + Seated Character anchored directly to letter 'M' */
 .wordmarkStage {
-  position: relative;
-  padding-top: clamp(3.2rem, 6vw, 5.2rem);
-  overflow: visible;
+  overflow: hidden;
+  padding-top: 1rem;
 }
 
 .giantName {
@@ -141,7 +74,7 @@
   width: 100%;
   color: rgba(255, 255, 255, 0.94);
   font-family: var(--font-ui) !important;
-  font-size: clamp(2.8rem, 11.4vw, 10.6rem);
+  font-size: clamp(2.8rem, 11.6vw, 10.8rem);
   font-weight: 500;
   letter-spacing: -0.055em;
   line-height: 0.9;
@@ -154,38 +87,6 @@
   will-change: transform;
 }
 
-.charPerch {
-  position: relative;
-}
-
-.characterAnchor {
-  position: absolute;
-  left: 44%;
-  bottom: 51%;
-  transform: translateX(-50%);
-  z-index: 4;
-  pointer-events: auto;
-  line-height: 0;
-}
-
-.characterBtn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0;
-  border: 0;
-  border-radius: var(--radius-button);
-  background: transparent;
-  cursor: pointer;
-}
-
-.characterSvg {
-  display: block;
-  width: 0.62em;
-  height: auto;
-  overflow: visible;
-}
-
 .bottomBar {
   display: flex;
   flex-wrap: wrap;
@@ -193,9 +94,9 @@
   justify-content: space-between;
   gap: 0.75rem 1.5rem;
   padding-top: 1.5rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.09);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
   font-size: 0.8rem;
-  color: rgba(248, 248, 246, 0.56);
+  color: rgba(248, 248, 246, 0.54);
 }
 
 .legal {
@@ -207,7 +108,7 @@
 
 .legal a,
 .backTextLink {
-  color: rgba(248, 248, 246, 0.68);
+  color: rgba(248, 248, 246, 0.66);
   text-decoration: none;
   transition: color 0.2s ease;
 }
@@ -219,16 +120,10 @@
   color: #ffffff;
 }
 
-@media (max-width: 900px) {
-  .topSplit {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 2.5rem;
-  }
-}
-
-@media (max-width: 700px) {
+@media (max-width: 720px) {
   .navGrid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
   }
   .giantName {
     justify-content: flex-start;
