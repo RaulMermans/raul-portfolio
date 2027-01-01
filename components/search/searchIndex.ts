@@ -26,7 +26,7 @@ export function buildSearchIndex(locale: Locale): SearchItem[] {
     { id: 'about', group: c.start, title: c.about, detail: cv[locale].role, href: localizePath('/about', locale) },
     { id: 'photography', group: c.start, title: c.photography, detail: '', href: localizePath('/photography', locale) },
     ...SYSTEMS.filter(({ id }) => shown.has(id)).map(({ id, name, summary }) => ({ id: `system-${id}`, group: c.systems, title: name, detail: summary[locale], href: `${home}#system-${id}` })),
-    ...DOMAINS.map(({ id, name, summary }) => ({ id: `domain-${id}`, group: c.disciplines, title: name[locale], detail: summary[locale], href: `${home}#domain-${id}` })),
+    ...DOMAINS.map(({ id, name, summary }) => ({ id: `domain-${id}`, group: c.disciplines, title: name[locale], detail: summary[locale], href: localizePath('/case-studies', locale) })),
     ...ENGAGEMENTS.map(({ id, goal, situation }) => ({ id: `mission-${id}`, group: c.problems, title: goal[locale], detail: situation[locale], href: `${home}#mission-${id}` })),
     { id: 'data-journey', group: c.journeys, title: journeys[locale].data.title, detail: journeys[locale].data.question, href: `${home}#data-journey` },
     { id: 'agent-journey', group: c.journeys, title: journeys[locale].agent.title, detail: journeys[locale].agent.question, href: `${home}#agent-journey` },

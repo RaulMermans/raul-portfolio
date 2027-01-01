@@ -50,7 +50,8 @@ Use quantitative checks:
 - exact lines: count rendered client rects or authored visual-line elements;
 - overflow: compare `documentElement.scrollWidth` with `innerWidth`;
 - sticky/header collisions: compare element rectangles at relevant scroll positions;
-- synchronized UI: verify selected/pressed state plus dependent content.
+- synchronized UI: verify selected/pressed state plus dependent content;
+- dead anchor audit: verify every internal `href="#..."` and `href="/#..."` target ID actually exists in the DOM of the destination route (no stale `#part-*` or `#domain-*` anchors pointing to removed sections).
 
 Use a 1 CSS pixel tolerance for intended shared coordinates unless subpixel rendering requires
 a documented exception.

@@ -117,7 +117,7 @@ export default function FlagshipCaseStudy({ id }: { id: FlagshipEvidenceId }) {
               <ul className={styles.domainList}>
                 {record.domains.map((domainId) => (
                   <li key={domainId}>
-                    <Link href={`${localizePath('/', locale)}#domain-${domainId}`}>
+                    <Link href={localizePath('/case-studies', locale)}>
                       {getDomain(domainId).name[locale]}
                     </Link>
                   </li>
