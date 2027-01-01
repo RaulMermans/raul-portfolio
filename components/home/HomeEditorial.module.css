@@ -29,7 +29,7 @@
   align-items: center;
   justify-content: center;
   padding: 6rem var(--section-inline-padding) 6rem;
-  background: radial-gradient(ellipse 68% 62% at 50% 48%, #181c24 0%, #0a0b0e 72%);
+  background: #05030c;
   color: #f8f8f6;
   overflow: hidden;
   text-align: center;
@@ -81,22 +81,12 @@
   text-shadow: 0 2px 18px rgba(0, 0, 0, 0.7);
 }
 
-/* Smooth transition out of dark hero into light gallery */
-.heroDissolve {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: clamp(5rem, 11vh, 8.5rem);
-  z-index: 2;
-  pointer-events: none;
-  background: linear-gradient(to bottom, rgba(10, 11, 14, 0) 0%, rgba(10, 11, 14, 0.65) 55%, #f5f5f3 100%);
-}
-
-/* 2. Selected Work */
+/* 2. Selected Work — Crisp Architectural Surface Rise */
 .workBand {
+  position: relative;
+  z-index: 3;
   min-height: auto;
-  padding: clamp(4.5rem, 8.5vh, 7rem) 0 clamp(5rem, 9vh, 7.5rem);
+  padding: clamp(5rem, 9vh, 7.5rem) 0 clamp(5rem, 9vh, 7.5rem);
   background: var(--bg);
   scroll-margin-top: 76px;
 }
@@ -171,11 +161,11 @@
 .projectMediaLink { display: block; text-decoration: none; }
 
 .projectMedia {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 0.75rem;
   aspect-ratio: 16 / 10;
-  padding: clamp(1rem, 2vw, 1.75rem);
+  padding: clamp(0.85rem, 1.8vw, 1.5rem);
   border-radius: 16px;
   overflow: hidden;
   background: var(--dark);
@@ -184,6 +174,43 @@
 .projectMediaHero {
   aspect-ratio: 21 / 10;
   max-height: 36rem;
+}
+
+.mechanismBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.55rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  color: rgba(248, 248, 246, 0.62);
+  font-family: var(--font-code);
+  font-size: 0.72rem;
+  letter-spacing: 0.02em;
+}
+
+.mechanismNode {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.mechanismArrow {
+  color: rgba(255, 255, 255, 0.28);
+}
+
+.mechanismFinal {
+  color: #a7f3d0;
+}
+
+.projectImageSlot {
+  position: relative;
+  min-height: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .projectMedia img {
@@ -238,30 +265,10 @@
 .servicesBand {
   position: relative;
   min-height: auto;
-  padding: clamp(6.5rem, 11vh, 9.5rem) 0 clamp(6.5rem, 11vh, 9.5rem);
+  padding: clamp(5.5rem, 9.5vh, 8rem) 0 clamp(5.5rem, 9.5vh, 8rem);
   background: var(--dark);
   color: #f8f8f6;
   scroll-margin-top: 76px;
-}
-
-.servicesFadeTop {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: clamp(3.5rem, 7vh, 5.5rem);
-  pointer-events: none;
-  background: linear-gradient(to bottom, #f5f5f3 0%, rgba(10, 11, 14, 0) 100%);
-}
-
-.servicesFadeBottom {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  height: clamp(3.5rem, 7vh, 5.5rem);
-  pointer-events: none;
-  background: linear-gradient(to top, #f5f5f3 0%, rgba(10, 11, 14, 0) 100%);
 }
 
 .servicesLayout {
@@ -345,21 +352,43 @@
 
 .servicePreviewBox {
   position: relative;
-  min-height: 22rem;
+  min-height: 23.5rem;
+  padding: 1.25rem;
   background: #0d0f14;
+  display: grid;
 }
 
-.serviceVisualLayer {
+.serviceVisualStage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 21rem;
+}
+
+.servicePhotoWrap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 21rem;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.servicePhotoCaption {
   position: absolute;
-  inset: 1.25rem;
-  opacity: 0;
-  transform: scale(1.03);
-  transition: opacity 0.4s var(--ease-craft), transform 0.5s var(--ease-craft);
-}
-
-.serviceVisualLayerActive {
-  opacity: 1;
-  transform: scale(1);
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.8rem 1rem;
+  background: linear-gradient(to top, rgba(9, 10, 13, 0.88), rgba(9, 10, 13, 0));
+  font-family: var(--font-code);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  color: rgba(248, 248, 246, 0.88);
 }
 
 .servicePanelFooter {

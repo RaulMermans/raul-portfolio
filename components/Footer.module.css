@@ -1,0 +1,132 @@
+.artFooter {
+  position: relative;
+  overflow: hidden;
+  background: #090a0d !important;
+  color: #f8f8f6;
+  font-family: var(--font-ui);
+}
+
+.inner {
+  position: relative;
+  max-width: 78rem;
+  margin: 0 auto;
+  padding: clamp(4.5rem, 8vh, 6.5rem) var(--section-inline-padding) clamp(2rem, 4vh, 3rem);
+  display: grid;
+  gap: clamp(4rem, 8vh, 6.5rem);
+}
+
+.navGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2.5rem clamp(1.5rem, 4vw, 4rem);
+}
+
+.col {
+  display: grid;
+  align-content: start;
+  gap: 1rem;
+}
+
+.col h2 {
+  margin: 0;
+  font-family: var(--font-code);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(248, 248, 246, 0.68);
+}
+
+.col ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.45rem;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+  color: rgba(248, 248, 246, 0.78);
+  font-size: 0.94rem;
+  text-decoration: none;
+  transition: color 0.2s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.link:hover,
+.link:focus-visible {
+  color: #ffffff;
+  transform: translateX(4px);
+}
+
+.wordmarkStage {
+  overflow: hidden;
+  padding-top: 1rem;
+}
+
+.giantName {
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  width: 100%;
+  color: rgba(255, 255, 255, 0.94);
+  font-family: var(--font-ui) !important;
+  font-size: clamp(2.8rem, 11.6vw, 10.8rem);
+  font-weight: 500;
+  letter-spacing: -0.055em;
+  line-height: 0.9;
+  user-select: none;
+}
+
+.char {
+  display: inline-block;
+  cursor: default;
+  will-change: transform;
+}
+
+.bottomBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 0.8rem;
+  color: rgba(248, 248, 246, 0.72);
+}
+
+.legal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.5rem;
+}
+
+.legal a,
+.backTextLink {
+  color: rgba(248, 248, 246, 0.78);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.legal a:hover,
+.legal a:focus-visible,
+.backTextLink:hover,
+.backTextLink:focus-visible {
+  color: #ffffff;
+}
+
+@media (max-width: 720px) {
+  .navGrid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+  }
+  .giantName {
+    justify-content: flex-start;
+    font-size: clamp(2.4rem, 12vw, 4.2rem);
+  }
+}

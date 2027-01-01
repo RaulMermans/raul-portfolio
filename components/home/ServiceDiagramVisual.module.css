@@ -1,0 +1,247 @@
+.scene {
+  height: 100%;
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  gap: 0.9rem;
+  padding: 1.25rem;
+  border-radius: 12px;
+  background: radial-gradient(circle at 80% 0%, rgba(110, 231, 183, 0.07), transparent 55%), #0c0e13;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  color: #f8f8f6;
+  font-family: var(--font-ui);
+}
+
+.windowChrome {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.chromeDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.chromeTitle {
+  margin-left: auto;
+  font-family: var(--font-code);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  color: rgba(248, 248, 246, 0.72);
+}
+
+.promptBar {
+  display: grid;
+  gap: 0.35rem;
+  padding: 0.8rem 0.95rem;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.promptTag {
+  font-family: var(--font-code);
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  color: rgba(248, 248, 246, 0.72);
+}
+
+.promptText {
+  font-size: 0.88rem;
+  line-height: 1.4;
+  color: #ffffff;
+}
+
+.traceList {
+  display: grid;
+  gap: 0.5rem;
+  align-content: center;
+}
+
+.traceRow {
+  display: grid;
+  grid-template-columns: 1.6rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.65rem 0.85rem;
+  border-radius: 8px;
+  background: #131720;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.traceIdx {
+  font-family: var(--font-code);
+  font-size: 0.72rem;
+  color: rgba(248, 248, 246, 0.72);
+}
+
+.traceName {
+  font-size: 0.84rem;
+  color: rgba(248, 248, 246, 0.92);
+}
+
+.traceBadge {
+  font-family: var(--font-code);
+  font-size: 0.7rem;
+  color: #6ee7b7;
+}
+
+.kpiTop {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.kpiLabel {
+  display: block;
+  font-family: var(--font-code);
+  font-size: 0.66rem;
+  letter-spacing: 0.07em;
+  color: rgba(248, 248, 246, 0.72);
+  margin-bottom: 0.25rem;
+}
+
+.kpiValueRow {
+  display: flex;
+  align-items: baseline;
+  gap: 0.65rem;
+}
+
+.kpiNumber {
+  font-size: clamp(1.6rem, 2.8vw, 2.15rem);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  color: #ffffff;
+}
+
+.kpiDelta {
+  font-family: var(--font-code);
+  font-size: 0.78rem;
+  color: #6ee7b7;
+}
+
+.sourcePills {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.sourcePills span {
+  padding: 0.28rem 0.55rem;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  font-family: var(--font-code);
+  font-size: 0.68rem;
+  color: rgba(248, 248, 246, 0.85);
+}
+
+.chartWrap {
+  min-height: 6.5rem;
+  width: 100%;
+  border-radius: 8px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.approvalCard {
+  display: grid;
+  gap: 0.6rem;
+  padding: 0.9rem 1rem;
+  border-radius: 10px;
+  background: #141923;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.approvalHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-family: var(--font-code);
+  font-size: 0.68rem;
+}
+
+.approvalId {
+  color: rgba(248, 248, 246, 0.72);
+}
+
+.approvalStatus {
+  color: #6ee7b7;
+}
+
+.diffRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 0.88rem;
+}
+
+.diffOld {
+  color: rgba(248, 248, 246, 0.7);
+  text-decoration: line-through;
+}
+
+.diffArrow {
+  color: rgba(248, 248, 246, 0.35);
+}
+
+.diffNew {
+  color: #ffffff;
+  font-weight: 500;
+}
+
+.syncTargets {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.6rem;
+  align-content: center;
+}
+
+.syncNode {
+  display: grid;
+  gap: 0.25rem;
+  padding: 0.75rem;
+  border-radius: 8px;
+  background: #131720;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  text-align: center;
+}
+
+.syncNode strong {
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: #ffffff;
+}
+
+.syncNode span {
+  font-family: var(--font-code);
+  font-size: 0.68rem;
+  color: #6ee7b7;
+}
+
+.outputFooter {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  font-family: var(--font-code);
+  font-size: 0.72rem;
+  color: rgba(248, 248, 246, 0.72);
+}
+
+.pulseDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #34d399;
+  flex-shrink: 0;
+}
