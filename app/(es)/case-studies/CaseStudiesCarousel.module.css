@@ -190,23 +190,49 @@
 .dots {
   display: flex;
   justify-content: center;
-  gap: 0.5rem;
-  margin-top: 1.25rem;
+  align-items: center;
+  gap: 0.25rem;
+  margin-top: 1rem;
+  padding-inline: 1rem;
 }
 
 .dot {
-  width: 24px;
-  height: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  min-width: 28px;
+  height: 28px;
+  min-height: 28px;
   padding: 0;
   border: 0;
   border-radius: var(--radius-button);
-  background: rgba(255, 255, 255, 0.22);
+  background: transparent;
   cursor: pointer;
+}
+
+.dot::after {
+  content: '';
+  display: block;
+  width: 14px;
+  height: 3px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.26);
   transition: width 0.25s ease, background-color 0.25s ease;
+}
+
+.dot:hover::after,
+.dot:focus-visible::after {
+  background: rgba(255, 255, 255, 0.65);
 }
 
 .dotActive {
   width: 44px;
+  min-width: 44px;
+}
+
+.dotActive::after {
+  width: 34px;
   background: #ffffff;
 }
 

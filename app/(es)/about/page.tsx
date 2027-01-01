@@ -204,6 +204,7 @@ export default function AboutPage() {
               src="/images/photography/golden/DSCF9775.webp"
               alt=""
               fill
+              loading="eager"
               sizes="100vw"
               style={{ objectFit: 'cover' }}
             />

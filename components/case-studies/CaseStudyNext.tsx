@@ -63,8 +63,9 @@ export default function CaseStudyNext({
                     src={study.image}
                     alt=""
                     fill
+                    loading="eager"
                     quality={85}
-                    sizes="(max-width: 720px) 100vw, 50vw"
+                    sizes="(max-width: 720px) 100vw, 33vw"
                     style={{ objectFit: 'cover' }}
                     className="case-study-next-new__preview-img"
                   />
