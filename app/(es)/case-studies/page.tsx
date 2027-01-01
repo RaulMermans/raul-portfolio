@@ -1,13 +1,12 @@
 'use client'
 
-import { useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
 import { usePathname } from 'next/navigation'
-import { motion, useReducedMotion } from 'framer-motion'
+import { useReducedMotion } from 'framer-motion'
 import Footer from '@/components/Footer'
 import Header from '@/components/Header'
-import { MOTION_DURATION, MOTION_EASE } from '@/components/motion/motion-tokens'
 import { getCaseStudies } from '@/data/case-studies'
 import { CASE_STUDY_CATEGORIES, PROJECT_EXPERIENCE, type CaseStudyCategory } from '@/data/portfolio-experience'
 import { getLocaleFromPath } from '@/lib/i18n'
@@ -63,7 +62,7 @@ export default function CaseStudiesPage() {
   )
 
   const [activeCategory, setActiveCategory] = useState<CaseStudyCategory | 'all'>('all')
-  const [focusedSlug, setFocusedSlug] = useState<string>(caseStudies[0]?.slug ?? '')
+  const [activeIndex, setActiveIndex] = useState(0)
 
   const schemas = getSchemas(locale)
   const isSpanish = locale === 'es'
@@ -73,162 +72,163 @@ export default function CaseStudiesPage() {
     ? caseStudies
     : caseStudies.filter((study) => categoryBySlug.get(study.slug) === activeCategory)
 
-  const spotlight =
-    visibleStudies.find((study) => study.slug === focusedSlug) ??
-    visibleStudies[0] ??
-    caseStudies[0]
+  const scrollToIndex = useCallback(
+    (index: number) => {
+      const rail = railRef.current
+      if (!rail) return
+      const clamped = Math.max(0, Math.min(visibleStudies.length - 1, index))
+      const target = rail.children[clamped] as HTMLElement | undefined
+      if (target) {
+        target.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth', inline: 'center', block: 'nearest' })
+        setActiveIndex(clamped)
+      }
+    },
+    [prefersReduced, visibleStudies.length],
+  )
 
-  const scrollRail = (dir: -1 | 1) => {
+  useEffect(() => {
     const rail = railRef.current
     if (!rail) return
-    rail.scrollBy({ left: dir * Math.max(rail.clientWidth * 0.72, 340), behavior: prefersReduced ? 'auto' : 'smooth' })
-  }
+    const onScroll = () => {
+      const center = rail.scrollLeft + rail.clientWidth / 2
+      let closest = 0
+      let bestDist = Infinity
+      Array.from(rail.children).forEach((child, idx) => {
+        const el = child as HTMLElement
+        const mid = el.offsetLeft + el.offsetWidth / 2
+        const dist = Math.abs(mid - center)
+        if (dist < bestDist) {
+          bestDist = dist
+          closest = idx
+        }
+      })
+      setActiveIndex(closest)
+    }
+    rail.addEventListener('scroll', onScroll, { passive: true })
+    return () => rail.removeEventListener('scroll', onScroll)
+  }, [visibleStudies.length])
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return
+      if (e.key === 'ArrowRight') scrollToIndex(activeIndex + 1)
+      if (e.key === 'ArrowLeft') scrollToIndex(activeIndex - 1)
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [activeIndex, scrollToIndex])
 
   return (
     <>
       <Header locale={locale} />
-      <main
-        id="main-content"
-        role="main"
-        data-theme="architecture"
-        className={styles.page}
-      >
+      <main id="main-content" role="main" data-theme="architecture" className={styles.page}>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemas.collection) }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemas.breadcrumb) }} />
 
-        {/* 1. Cinematic Featured Spotlight */}
-        {spotlight && (
-          <section className={styles.spotlight} aria-labelledby="case-studies-heading">
-            <div className={styles.container}>
-              <div className={styles.spotlightTop}>
-                <div className="ui-page-intro" style={{ padding: 0, minHeight: 'auto', background: 'transparent' }}>
-                  <h1 id="case-studies-heading">{heading}</h1>
-                </div>
-
-                <div className={styles.filterBar} role="group" aria-label={isSpanish ? 'Filtrar por área' : 'Filter by area'}>
-                  <button
-                    type="button"
-                    className={activeCategory === 'all' ? `${styles.filterBtn} ${styles.filterBtnActive}` : styles.filterBtn}
-                    onClick={() => setActiveCategory('all')}
-                    aria-pressed={activeCategory === 'all'}
-                  >
-                    {isSpanish ? 'Todos' : 'All'} ({caseStudies.length})
-                  </button>
-                  {CASE_STUDY_CATEGORIES.map((category) => {
-                    const count = caseStudies.filter((s) => categoryBySlug.get(s.slug) === category.id).length
-                    if (count === 0) return null
-                    const isActive = activeCategory === category.id
-                    return (
-                      <button
-                        key={category.id}
-                        type="button"
-                        className={isActive ? `${styles.filterBtn} ${styles.filterBtnActive}` : styles.filterBtn}
-                        onClick={() => setActiveCategory(category.id)}
-                        aria-pressed={isActive}
-                      >
-                        {category.label[locale]} ({count})
-                      </button>
-                    )
-                  })}
-                </div>
-              </div>
-
-              <motion.div
-                key={spotlight.slug}
-                className={styles.spotlightStage}
-                initial={prefersReduced ? false : { opacity: 0.72, y: 6 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: MOTION_DURATION.state, ease: MOTION_EASE.craft }}
-              >
-                <div className={styles.spotlightCopy}>
-                  <span className={styles.spotlightCategory}>
-                    {CASE_STUDY_CATEGORIES.find((cat) => cat.id === categoryBySlug.get(spotlight.slug))?.label[locale]}
-                  </span>
-                  <h2 className={styles.spotlightTitle}>{spotlight.title}</h2>
-                  <p className={styles.spotlightDesc}>{spotlight.description}</p>
-                  <Link href={spotlight.href} className={styles.spotlightCta}>
-                    {isSpanish ? 'Abrir caso de estudio →' : 'Open case study →'}
-                  </Link>
-                </div>
-
-                <Link href={spotlight.href} className={styles.spotlightMedia} aria-label={spotlight.title}>
-                  <Image
-                    src={spotlight.image}
-                    alt={spotlight.title}
-                    width={spotlight.imageWidth}
-                    height={spotlight.imageHeight}
-                    sizes="(max-width: 960px) 100vw, 56vw"
-                    priority
-                  />
-                </Link>
-              </motion.div>
-            </div>
-          </section>
-        )}
-
-        {/* 2. Netflix-Style Horizontal Carousel Selector */}
-        <section className={`${styles.railSection} case-study-gallery-group`} aria-labelledby="case-study-grid-title">
-          <div className={styles.container}>
-            <div className={styles.railHeader}>
-              <h2 id="case-study-grid-title">
-                {activeCategory === 'all'
-                  ? (isSpanish ? 'Sistemas seleccionados y archivo' : 'Selected systems and archive')
-                  : CASE_STUDY_CATEGORIES.find((c) => c.id === activeCategory)?.label[locale]}
-              </h2>
-
-              <div className={styles.railControls}>
-                <button
-                  type="button"
-                  className={styles.railArrow}
-                  onClick={() => scrollRail(-1)}
-                  aria-label={isSpanish ? 'Anterior' : 'Previous'}
-                >
-                  ←
-                </button>
-                <button
-                  type="button"
-                  className={styles.railArrow}
-                  onClick={() => scrollRail(1)}
-                  aria-label={isSpanish ? 'Siguiente' : 'Next'}
-                >
-                  →
-                </button>
-              </div>
-            </div>
+        {/* Centered Title Only + Quiet Filter Bar */}
+        <header className={styles.head}>
+          <div className="ui-page-intro" style={{ padding: 0, minHeight: 'auto', background: 'transparent' }}>
+            <h1 id="case-studies-heading">{heading}</h1>
           </div>
+
+          <nav className={styles.filters} aria-label={isSpanish ? 'Filtrar proyectos' : 'Filter projects'}>
+            <button
+              type="button"
+              className={activeCategory === 'all' ? `${styles.filterLink} ${styles.filterLinkActive}` : styles.filterLink}
+              onClick={() => { setActiveCategory('all'); setActiveIndex(0) }}
+              aria-pressed={activeCategory === 'all'}
+            >
+              {isSpanish ? 'Todos' : 'All'}
+            </button>
+            {CASE_STUDY_CATEGORIES.map((category) => {
+              const hasAny = caseStudies.some((s) => categoryBySlug.get(s.slug) === category.id)
+              if (!hasAny) return null
+              const isActive = activeCategory === category.id
+              return (
+                <button
+                  key={category.id}
+                  type="button"
+                  className={isActive ? `${styles.filterLink} ${styles.filterLinkActive}` : styles.filterLink}
+                  onClick={() => { setActiveCategory(category.id); setActiveIndex(0) }}
+                  aria-pressed={isActive}
+                >
+                  {category.label[locale]}
+                </button>
+              )
+            })}
+          </nav>
+        </header>
+
+        {/* Full-Width Noise-Free Cinema Slider */}
+        <section className={`${styles.sliderStage} case-study-gallery-group`} aria-labelledby="case-study-grid-title">
+          <h2 id="case-study-grid-title" className={styles.srOnly}>
+            {isSpanish ? 'Sistemas seleccionados y archivo' : 'Selected systems and archive'}
+          </h2>
+
+          <button
+            type="button"
+            className={`${styles.edgeArrow} ${styles.edgeArrowLeft}`}
+            onClick={() => scrollToIndex(activeIndex - 1)}
+            disabled={activeIndex <= 0}
+            aria-label={isSpanish ? 'Proyecto anterior' : 'Previous project'}
+          >
+            ←
+          </button>
 
           <div ref={railRef} className={styles.rail} data-mobile-audit="case-study-grid">
             {visibleStudies.map((study, index) => {
-              const isSelected = spotlight?.slug === study.slug
+              const isCenter = index === activeIndex
               return (
                 <Link
                   key={study.href}
                   href={study.href}
-                  className={isSelected ? `${styles.card} ${styles.cardActive}` : styles.card}
+                  className={isCenter ? `${styles.slide} ${styles.slideActive}` : styles.slide}
                   aria-label={isSpanish ? `Ver caso de estudio: ${study.title}` : `View case study: ${study.title}`}
                   data-mobile-audit="case-study-card"
                   data-project-category={categoryBySlug.get(study.slug)}
-                  onMouseEnter={() => setFocusedSlug(study.slug)}
-                  onFocus={() => setFocusedSlug(study.slug)}
                 >
-                  <span className={styles.cardFrame}>
+                  <span className={styles.slideFrame}>
                     <Image
                       src={study.image}
                       alt=""
                       width={study.imageWidth}
                       height={study.imageHeight}
-                      sizes="(max-width: 720px) 82vw, 380px"
-                      priority={index < 3}
+                      sizes="(max-width: 760px) 88vw, 72vw"
+                      priority={index < 2}
                     />
                   </span>
-                  <span className={styles.cardMeta}>
-                    <span className={styles.cardIndex}>{String(index + 1).padStart(2, '0')}</span>
-                    <strong className={styles.cardTitle}>{study.title}</strong>
-                    <span className={styles.cardDesc}>{study.description}</span>
+                  <span className={styles.slideMeta}>
+                    <strong className={styles.slideTitle}>{study.title}</strong>
+                    <span className={styles.slideDesc}>{study.description}</span>
                   </span>
                 </Link>
               )
             })}
+          </div>
+
+          <button
+            type="button"
+            className={`${styles.edgeArrow} ${styles.edgeArrowRight}`}
+            onClick={() => scrollToIndex(activeIndex + 1)}
+            disabled={activeIndex >= visibleStudies.length - 1}
+            aria-label={isSpanish ? 'Siguiente proyecto' : 'Next project'}
+          >
+            →
+          </button>
+
+          {/* Subtle Dot Scrubber */}
+          <div className={styles.dots} role="tablist" aria-label={isSpanish ? 'Selector de proyecto' : 'Project selector'}>
+            {visibleStudies.map((study, idx) => (
+              <button
+                key={study.slug}
+                type="button"
+                role="tab"
+                aria-selected={idx === activeIndex}
+                aria-label={study.title}
+                className={idx === activeIndex ? `${styles.dot} ${styles.dotActive}` : styles.dot}
+                onClick={() => scrollToIndex(idx)}
+              />
+            ))}
           </div>
         </section>
       </main>

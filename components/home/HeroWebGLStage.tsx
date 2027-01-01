@@ -62,21 +62,24 @@ const NEBULA_FRAGMENT = /* glsl */ `
     float n1 = fbm(swirl * 1.6 + vec2(uTime * 0.06, -uTime * 0.04));
     float n2 = fbm(swirl * 2.8 - vec2(uTime * 0.05, uTime * 0.07) + n1 * 0.9);
 
-    float radiusLimit = mix(0.25, 1.25, uExpand);
-    float envelope = smoothstep(radiusLimit, 0.05, r);
-    float cloud = smoothstep(0.22, 0.82, n1 * 0.6 + n2 * 0.55) * envelope;
+    float radiusLimit = mix(0.18, 1.85, uExpand);
+    float envelope = smoothstep(radiusLimit, 0.04, r);
+    float cloud = smoothstep(0.16, 0.76, n1 * 0.62 + n2 * 0.58) * envelope;
 
-    // Deep astral palette: midnight cobalt, subtle nebula violet, crisp starlight cyan-silver
-    vec3 deepIndigo = vec3(0.09, 0.16, 0.38);
-    vec3 nebulaViolet = vec3(0.26, 0.14, 0.44);
-    vec3 starlightCyan = vec3(0.32, 0.64, 0.88);
+    // Expanding cosmic shockwave ring during intro
+    float ringWave = smoothstep(0.14, 0.0, abs(r - uExpand * 1.45)) * (1.0 - uExpand * 0.85) * 0.65;
 
-    vec3 col = mix(deepIndigo, nebulaViolet, smoothstep(0.25, 0.75, n2));
-    col = mix(col, starlightCyan, smoothstep(0.58, 0.92, n1 * n2 * 1.55) * 0.65);
+    // Vivid yet refined deep-space palette: royal indigo, cosmic amethyst, luminous cyan-silver
+    vec3 deepIndigo = vec3(0.11, 0.24, 0.62);
+    vec3 nebulaViolet = vec3(0.42, 0.16, 0.68);
+    vec3 starlightCyan = vec3(0.32, 0.76, 0.98);
 
-    float coreGlow = exp(-r * 2.6) * 0.34 * uExpand;
-    vec3 finalCol = col * cloud * 0.95 + vec3(0.45, 0.62, 0.92) * coreGlow;
-    float alpha = clamp(cloud * 0.78 + coreGlow, 0.0, 0.88);
+    vec3 col = mix(deepIndigo, nebulaViolet, smoothstep(0.22, 0.74, n2));
+    col = mix(col, starlightCyan, smoothstep(0.48, 0.88, n1 * n2 * 1.75) * 0.8);
+
+    float coreGlow = exp(-r * 1.9) * 0.52 * uExpand;
+    vec3 finalCol = col * cloud * 1.25 + vec3(0.52, 0.75, 1.0) * (coreGlow + ringWave);
+    float alpha = clamp(cloud * 0.88 + coreGlow + ringWave, 0.0, 0.94);
 
     gl_FragColor = vec4(finalCol, alpha);
   }
@@ -148,7 +151,7 @@ export default function HeroWebGLStage() {
       uExpand: { value: prefersReduced ? 1 : 0 },
       uPointer: { value: new THREE.Vector2(0, 0) },
     }
-    const nebulaGeo = new THREE.PlaneGeometry(14, 14)
+    const nebulaGeo = new THREE.PlaneGeometry(24, 18)
     const nebulaMat = new THREE.ShaderMaterial({
       vertexShader: NEBULA_VERTEX,
       fragmentShader: NEBULA_FRAGMENT,
@@ -162,7 +165,7 @@ export default function HeroWebGLStage() {
     scene.add(nebulaMesh)
 
     // 2. 3D Expanding Spiral Galaxy Starfield (1,100 subtle micro-stars)
-    const starCount = 1100
+    const starCount = 2200
     const starBase = new Float32Array(starCount * 3)
     const starPositions = new Float32Array(starCount * 3)
     const starColors = new Float32Array(starCount * 3)
@@ -175,13 +178,13 @@ export default function HeroWebGLStage() {
 
     for (let i = 0; i < starCount; i++) {
       const arm = i % 3
-      const dist = 1.4 + Math.pow(Math.random(), 1.35) * 6.8
+      const dist = 1.2 + Math.pow(Math.random(), 1.2) * 9.5
       const spiralAngle = dist * 0.85 + (arm * Math.PI * 2) / 3 + (Math.random() - 0.5) * 1.15
       const spreadY = (Math.random() - 0.5) * (0.9 + dist * 0.25)
 
       const x = Math.cos(spiralAngle) * dist
       const y = Math.sin(spiralAngle) * dist * 0.65 + spreadY * 0.35
-      const z = -1.2 - Math.random() * 4.2 + (Math.random() - 0.5) * 1.4
+      const z = -2.6 - Math.random() * 5.2
 
       starBase[i * 3] = x
       starBase[i * 3 + 1] = y
@@ -201,11 +204,27 @@ export default function HeroWebGLStage() {
     starGeo.setAttribute('position', new THREE.BufferAttribute(starPositions, 3))
     starGeo.setAttribute('color', new THREE.BufferAttribute(starColors, 3))
 
+    // Soft circular radial-glow star sprite (no harsh square pixels)
+    const starCanvas = document.createElement('canvas')
+    starCanvas.width = 64
+    starCanvas.height = 64
+    const sCtx = starCanvas.getContext('2d')
+    if (sCtx) {
+      const grad = sCtx.createRadialGradient(32, 32, 0, 32, 32, 32)
+      grad.addColorStop(0, 'rgba(255, 255, 255, 1)')
+      grad.addColorStop(0.28, 'rgba(220, 238, 255, 0.75)')
+      grad.addColorStop(1, 'rgba(255, 255, 255, 0)')
+      sCtx.fillStyle = grad
+      sCtx.fillRect(0, 0, 64, 64)
+    }
+    const starTex = new THREE.CanvasTexture(starCanvas)
+
     const starMat = new THREE.PointsMaterial({
-      size: 0.032,
+      size: 0.085,
+      map: starTex,
       vertexColors: true,
       transparent: true,
-      opacity: 0.78,
+      opacity: 0.85,
       depthWrite: false,
       blending: THREE.AdditiveBlending,
     })
@@ -339,7 +358,7 @@ export default function HeroWebGLStage() {
         ringB.rotation.z = -elapsed * 0.09
       }
 
-      const targetScale = 0.8 + introEase * 0.2
+      const targetScale = 0.62 + introEase * 0.38 + Math.hypot(smoothPointer.x, smoothPointer.y) * 0.045
       group.scale.setScalar(targetScale)
 
       renderer.render(scene, camera)
@@ -357,6 +376,7 @@ export default function HeroWebGLStage() {
       nebulaGeo.dispose()
       nebulaMat.dispose()
       starGeo.dispose()
+      starTex.dispose()
       starMat.dispose()
       coreGeo.dispose()
       coreMat.dispose()

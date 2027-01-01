@@ -1,21 +1,20 @@
 .page { min-width: 0; background: var(--surface-page); color: var(--text-primary); }
 .eyebrow { margin: 0; font: var(--text-xs) var(--font-code); letter-spacing: var(--tracking-wide); text-transform: uppercase; }
-.indexIntro { position: relative; padding: calc(var(--header-height) + var(--space-5)) var(--section-inline-padding) var(--space-6); border-bottom: var(--border-dark); }
-.indexIntro h1 { max-width: 12ch; margin: var(--space-4) 0 var(--space-5); font-family: var(--font-heading); font-size: clamp(3rem, 10vw, 5rem); font-weight: 800; line-height: .88; letter-spacing: var(--tracking-tight); text-transform: uppercase; overflow-wrap: normal; }
-.indexIntro h1 { max-width: none; font-size: clamp(2.75rem, 9vw, 5rem); }
+.indexIntro { position: relative; padding: calc(var(--header-height) + var(--space-6)) var(--section-inline-padding) var(--space-4); text-align: center; }
+.indexIntro h1 { margin: 0; font-family: var(--font-heading); font-size: clamp(2.2rem, 4.5vw, 3.6rem); font-weight: 500; line-height: 1.02; letter-spacing: -0.04em; text-transform: none; }
 .introDeck { max-width: var(--prose-measure); margin: 0; font: var(--text-md)/var(--prose-line-height) var(--font-prose); }
 .indexCount { display: block; margin-top: var(--space-5); font: var(--text-xs) var(--font-code); letter-spacing: var(--tracking-wide); text-transform: uppercase; }
 .seriesSection { padding: var(--space-6) var(--section-inline-padding) var(--space-12); }
 .sectionHeading { margin-bottom: var(--space-5); }
 .sectionHeading h2 { max-width: 14ch; margin: var(--space-3) 0 0; font: 700 var(--text-2xl)/.95 var(--font-heading); letter-spacing: var(--tracking-tight); text-transform: uppercase; }
 .seriesList { display: grid; gap: var(--space-10); }
-.seriesCard { display: block; min-width: 0; color: inherit; text-decoration: none; border-top: var(--border-dark); }
-.cardMedia { position: relative; width: 100%; aspect-ratio: 4 / 3; margin-top: var(--space-3); overflow: hidden; background: var(--surface-muted); }
+.seriesCard { display: block; min-width: 0; color: inherit; text-decoration: none; }
+.cardMedia { position: relative; width: 100%; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 12px; background: var(--surface-muted); }
 .cardMedia img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .45s ease; }
 .seriesCard:hover .cardMedia img, .seriesCard:focus-visible .cardMedia img { transform: scale(1.025); }
 .cardNumber { position: absolute; top: var(--space-3); left: var(--space-3); padding: var(--space-2) var(--space-3); background: var(--surface-inverse); color: var(--cream-light); font: var(--text-xs) var(--font-code); }
-.cardText { display: grid; gap: var(--space-3); padding: var(--space-5) 0; }
-.cardText h3 { margin: 0; font: 700 clamp(2.8rem, 11vw, 5rem)/.9 var(--font-heading); letter-spacing: var(--tracking-tight); text-transform: uppercase; }
+.cardText { display: grid; gap: var(--space-2); padding: var(--space-4) 0; }
+.cardText h2, .cardText h3 { margin: 0; font: 500 clamp(1.35rem, 2.2vw, 1.85rem)/1.15 var(--font-heading); letter-spacing: -0.03em; text-transform: none; }
 .cardText > p:not(.eyebrow) { max-width: 30rem; margin: 0; font: var(--text-base)/var(--prose-line-height) var(--font-prose); }
 .cardAction, .essayEnd > a:first-child { width: fit-content; min-height: var(--touch-min); display: inline-flex; align-items: center; gap: var(--space-2); color: inherit; border-bottom: 1px solid currentColor; font: var(--text-xs) var(--font-code); letter-spacing: var(--tracking-wide); text-decoration: none; text-transform: uppercase; }
 .cardAction { margin-top: var(--space-3); }
@@ -56,12 +55,8 @@
 .nextSeries:focus-visible, .essayEnd > a:first-child:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
 
 @media (min-width: 768px) {
-  .indexIntro { padding-top: calc(var(--header-height) + var(--space-8)); }
-  .indexIntro h1 { font-size: clamp(5.5rem, 8vw, 9rem); }
-  .indexIntro h1 { max-width: 12ch; }
-  .indexIntro { min-height: 55svh; }
-  .indexCount { position: absolute; right: var(--section-inline-padding); bottom: var(--space-10); }
-  .seriesSection { padding-top: var(--space-10); }
+  .indexIntro { padding: calc(var(--header-height) + var(--space-6)) var(--section-inline-padding) var(--space-4); }
+  .seriesSection { padding-top: var(--space-4); }
   .sectionHeading { margin-bottom: var(--space-8); }
   .seriesList { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--space-6); row-gap: var(--space-12); }
   .seriesCard { grid-column: span 6; }

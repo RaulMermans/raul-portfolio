@@ -46,10 +46,23 @@
 .headerBar[data-over-dark='true'] .nav a:hover,
 .headerBar[data-over-dark='true'] .languageToggle a:hover,
 .headerBar[data-over-dark='true'] .searchButton:hover,
+.headerBar[data-over-dark='true'] .logo:hover,
 .headerBar[data-over-dark='true'] .compactCv,
 .headerBar[data-over-dark='true'] .menuButton,
 .headerBar[data-over-dark='true'] .languageToggleActive {
   color: #ffffff !important;
+}
+
+.headerBar[data-over-dark='true'] .logo:hover {
+  opacity: 0.78;
+}
+
+.headerBar[data-over-dark='true'] .origin :global(.ui-back-link) {
+  color: rgba(248, 248, 246, 0.72);
+}
+
+.headerBar[data-over-dark='true'] .origin :global(.ui-back-link):hover {
+  color: #ffffff;
 }
 
 /*
