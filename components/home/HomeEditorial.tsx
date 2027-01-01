@@ -2,10 +2,12 @@
 
 import Image from 'next/image'
 import Link from 'next/link'
-import { useState } from 'react'
+import { useCallback, useState } from 'react'
+import { motion, useMotionValue, useReducedMotion, useSpring } from 'framer-motion'
 import { cv } from '@/data/cv'
 import { FLAGSHIPS, STAGES, SUPPORTING_SYSTEMS, getSystem, getSystemHref } from '@/data/living-architecture'
 import { CursorPreview } from '@/components/motion/CursorPreview'
+import { KineticTitle } from '@/components/motion/KineticTitle'
 import { GITHUB_URL, LINKEDIN_URL, PUBLIC_CONTACT_EMAIL, PUBLIC_CONTACT_MAILTO } from '@/lib/contact'
 import { type Locale, localizePath } from '@/lib/i18n'
 import styles from './HomeEditorial.module.css'
@@ -80,38 +82,136 @@ const PHOTO_GALLERY = [
   { src: '/images/photography/architecture/Arquitecture4.webp', alt: 'Classical stone dome and gold ribs under overcast sky', wide: false },
 ] as const
 
+const EASE_OUT_EXPO: [number, number, number, number] = [0.16, 1, 0.3, 1]
+
 export default function HomeEditorial({ locale }: { locale: Locale }) {
   const c = COPY[locale]
   const experienceItems = cv[locale].experience
+  const prefersReduced = useReducedMotion()
   const [hoverPreview, setHoverPreview] = useState<{ src: string; alt: string } | null>(null)
+
+  const pointerX = useMotionValue(0)
+  const pointerY = useMotionValue(0)
+  const smoothX = useSpring(pointerX, { stiffness: 120, damping: 24, mass: 0.6 })
+  const smoothY = useSpring(pointerY, { stiffness: 120, damping: 24, mass: 0.6 })
+
+  const handleHeroMove = useCallback(
+    (e: React.MouseEvent<HTMLElement>) => {
+      if (prefersReduced) return
+      const rect = e.currentTarget.getBoundingClientRect()
+      const nx = (e.clientX - rect.left) / rect.width - 0.5
+      const ny = (e.clientY - rect.top) / rect.height - 0.5
+      pointerX.set(nx * 14)
+      pointerY.set(ny * 10)
+    },
+    [prefersReduced, pointerX, pointerY]
+  )
+
+  const handleHeroLeave = useCallback(() => {
+    pointerX.set(0)
+    pointerY.set(0)
+  }, [pointerX, pointerY])
 
   return (
     <div className={styles.page}>
       <CursorPreview src={hoverPreview?.src ?? null} alt={hoverPreview?.alt ?? ''} />
 
-      <div className={styles.container}>
-        {/* 1. Compact, Purposeful Editorial Hero */}
-        <section className={styles.hero} aria-labelledby="home-hero-name">
-          <div className={styles.heroIdentity}>
-            <h1 id="home-hero-name" className={styles.heroName}>Raúl Mermans</h1>
-            <p className={styles.heroRole}>{c.role}</p>
+      {/* 1. Full-Viewport (100svh) Choreographed Editorial Hero */}
+      <section
+        className={styles.heroFull}
+        aria-label="Raúl Mermans"
+        onMouseMove={handleHeroMove}
+        onMouseLeave={handleHeroLeave}
+      >
+        <div className={styles.heroFrame}>
+          {/* Top Swiss Drafting Bar */}
+          <div className={styles.heroTopBar}>
+            <motion.span
+              className={styles.heroRole}
+              initial={prefersReduced ? false : { opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.65, delay: 0.05, ease: EASE_OUT_EXPO }}
+            >
+              {c.role}
+            </motion.span>
+            <motion.span
+              className={styles.heroLocation}
+              initial={prefersReduced ? false : { opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.65, delay: 0.12, ease: EASE_OUT_EXPO }}
+            >
+              {c.location}
+            </motion.span>
           </div>
 
-          <div className={styles.heroStatement}>
-            <p className={styles.heroHeadline}>{c.headline}</p>
-            <p className={styles.heroSubline}>{c.subline}</p>
+          <motion.div
+            className={styles.heroRule}
+            initial={prefersReduced ? false : { scaleX: 0 }}
+            animate={{ scaleX: 1 }}
+            transition={{ duration: 0.85, delay: 0.08, ease: EASE_OUT_EXPO }}
+            aria-hidden="true"
+          />
 
-            <div className={styles.heroMetaRow}>
+          {/* Center Monumental Masked Title */}
+          <motion.div
+            className={styles.heroCenterStage}
+            style={prefersReduced ? undefined : { x: smoothX, y: smoothY }}
+          >
+            <div className={styles.titleMask}>
+              <motion.div
+                initial={prefersReduced ? false : { y: '108%', opacity: 0.01 }}
+                animate={{ y: '0%', opacity: 1 }}
+                transition={{ duration: 0.9, delay: 0.16, ease: EASE_OUT_EXPO }}
+              >
+                <KineticTitle text="Raúl Mermans" className={styles.heroName} as="h1" />
+              </motion.div>
+            </div>
+          </motion.div>
+
+          <motion.div
+            className={styles.heroRule}
+            initial={prefersReduced ? false : { scaleX: 0 }}
+            animate={{ scaleX: 1 }}
+            transition={{ duration: 0.85, delay: 0.34, ease: EASE_OUT_EXPO }}
+            aria-hidden="true"
+          />
+
+          {/* Bottom Editorial Statement & Controls */}
+          <div className={styles.heroBottomBar}>
+            <motion.div
+              className={styles.heroStatement}
+              initial={prefersReduced ? false : { opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.75, delay: 0.42, ease: EASE_OUT_EXPO }}
+            >
+              <p className={styles.heroHeadline}>{c.headline}</p>
+              <p className={styles.heroSubline}>{c.subline}</p>
+            </motion.div>
+
+            <motion.div
+              className={styles.heroBottomRight}
+              initial={prefersReduced ? false : { opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.75, delay: 0.52, ease: EASE_OUT_EXPO }}
+            >
               <nav className={styles.heroLinks} aria-label={locale === 'es' ? 'Accesos directos' : 'Quick links'}>
                 <a href="#work">{c.ctaWork} ↓</a>
                 <a href="#experience">{c.ctaExperience}</a>
                 <a href="#contact">{c.ctaContact}</a>
                 <Link href={localizePath('/cv', locale)}>CV</Link>
               </nav>
-              <span className={styles.heroLocation}>{c.location}</span>
-            </div>
+
+              <a href="#work" className={styles.scrollIndicator} aria-label={c.ctaWork}>
+                <span className={styles.scrollTrack} aria-hidden="true">
+                  <span className={styles.scrollRunner} />
+                </span>
+              </a>
+            </motion.div>
           </div>
-        </section>
+        </div>
+      </section>
+
+      <div className={styles.container}>
 
         {/* 2. Selected Work (Max 3 Flagships + Technical Archive) */}
         <section id="work" className={styles.section} aria-labelledby="work-heading">
