@@ -44,6 +44,7 @@
 }
 
 .headerBar[data-over-dark='true'] .nav a:hover,
+.headerBar[data-over-dark='true'] .nav a[aria-current='page'],
 .headerBar[data-over-dark='true'] .languageToggle a:hover,
 .headerBar[data-over-dark='true'] .searchButton:hover,
 .headerBar[data-over-dark='true'] .logo:hover,
