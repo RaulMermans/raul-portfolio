@@ -3,7 +3,6 @@
 import Link from 'next/link'
 import { useRef, useState } from 'react'
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
-import { Magnetic } from '@/components/motion/Magnetic'
 import { getSiteCopy } from '@/data/site-copy'
 import { GITHUB_URL, LINKEDIN_URL, PUBLIC_CONTACT_EMAIL, PUBLIC_CONTACT_MAILTO } from '@/lib/contact'
 import { type Locale, localizePath } from '@/lib/i18n'
@@ -14,12 +13,22 @@ interface FooterProps {
 }
 
 const WORDMARK = 'Raúl Mermans'.split('')
+const PERCH_INDEX = 0 // 'R' in "Raúl Mermans" — flat horizontal top edge
 
 /**
- * Playful minimalist architectural silhouette seated atop the giant wordmark.
- * Legs swing gently with spring physics; clicking or hovering triggers a wave.
+ * Minimalist seated editorial character perched directly on the flat top of 'R'.
+ * Uses exact local (0, 0) knee pivots inside <g transform="translate(...)"> so both
+ * dangling legs swing cleanly like pendulums with zero crossing or drift.
  */
-function SeatedFooterCharacter({ waving, reduced, onToggle }: { waving: boolean; reduced: boolean; onToggle: () => void }) {
+function SeatedFooterCharacter({
+  waving,
+  reduced,
+  onToggle,
+}: {
+  waving: boolean
+  reduced: boolean
+  onToggle: () => void
+}) {
   return (
     <button
       type="button"
@@ -27,62 +36,71 @@ function SeatedFooterCharacter({ waving, reduced, onToggle }: { waving: boolean;
       onClick={onToggle}
       aria-label="Playful animated character sitting on the wordmark"
     >
-      <svg viewBox="0 0 96 112" width="84" height="98" aria-hidden="true">
+      <svg viewBox="0 0 100 106" className={styles.characterSvg} aria-hidden="true">
         {/* Head */}
-        <motion.g
-          animate={reduced ? undefined : { rotate: waving ? [-6, 8, -4, 0] : [-2, 2, -2] }}
-          transition={waving ? { duration: 0.7 } : { duration: 4.5, repeat: Infinity, ease: 'easeInOut' }}
-          style={{ originX: '48px', originY: '28px' }}
-        >
-          <circle cx="48" cy="22" r="11" fill="#f8f8f6" />
-          {/* Minimalist eye dots */}
-          <circle cx="44.5" cy="21" r="1.4" fill="#090a0d" />
-          <circle cx="51.5" cy="21" r="1.4" fill="#090a0d" />
-        </motion.g>
+        <g transform="translate(50, 26)">
+          <motion.g
+            animate={reduced ? undefined : { rotate: waving ? [-6, 10, -4, 0] : [-2, 2, -2] }}
+            transition={waving ? { duration: 0.7 } : { duration: 4.2, repeat: Infinity, ease: 'easeInOut' }}
+          >
+            <circle cx="0" cy="-6" r="10.5" fill="#f8f8f6" stroke="#090a0d" strokeWidth="2.5" />
+            <circle cx="-3.2" cy="-6.5" r="1.4" fill="#090a0d" />
+            <circle cx="3.2" cy="-6.5" r="1.4" fill="#090a0d" />
+          </motion.g>
+        </g>
 
-        {/* Torso seated on the letter edge */}
-        <path d="M 38 35 C 38 32, 58 32, 58 35 L 60 66 C 60 70, 36 70, 36 66 Z" fill="#f8f8f6" />
-
-        {/* Left resting arm */}
-        <path d="M 38 40 C 30 48, 30 60, 35 67" fill="none" stroke="#f8f8f6" strokeWidth="5.5" strokeLinecap="round" />
-
-        {/* Right waving arm */}
-        <motion.path
-          d={waving ? 'M 58 40 C 70 30, 76 20, 80 12' : 'M 58 40 C 66 48, 66 60, 61 67'}
-          fill="none"
-          stroke="#f8f8f6"
-          strokeWidth="5.5"
-          strokeLinecap="round"
-          animate={reduced ? undefined : waving ? { rotate: [0, 14, -10, 12, 0] } : { rotate: 0 }}
-          transition={{ duration: 0.85, ease: 'easeInOut' }}
-          style={{ originX: '58px', originY: '40px' }}
-        />
-
-        {/* Left dangling leg swinging off the edge of the wordmark */}
-        <motion.path
-          d="M 42 67 L 40 96 L 34 102"
-          fill="none"
-          stroke="#f8f8f6"
-          strokeWidth="6"
-          strokeLinecap="round"
+        {/* Torso seated flush on y = 60 (the flat top edge of 'R') */}
+        <path
+          d="M 39 33 C 39 29, 61 29, 61 33 L 62 59 C 62 63, 38 63, 38 59 Z"
+          fill="#f8f8f6"
+          stroke="#090a0d"
+          strokeWidth="2.5"
           strokeLinejoin="round"
-          animate={reduced ? undefined : { rotate: [-11, 13, -11] }}
-          transition={{ duration: 2.8, repeat: Infinity, ease: 'easeInOut' }}
-          style={{ originX: '42px', originY: '67px' }}
         />
 
-        {/* Right dangling leg counter-swinging */}
-        <motion.path
-          d="M 54 67 L 56 96 L 62 102"
+        {/* Left hand resting on the top edge of 'R' */}
+        <path
+          d="M 40 37 C 33 45, 32 54, 36 60"
           fill="none"
           stroke="#f8f8f6"
-          strokeWidth="6"
+          strokeWidth="5"
           strokeLinecap="round"
-          strokeLinejoin="round"
-          animate={reduced ? undefined : { rotate: [13, -11, 13] }}
-          transition={{ duration: 2.8, repeat: Infinity, ease: 'easeInOut' }}
-          style={{ originX: '54px', originY: '67px' }}
         />
+
+        {/* Right arm (waves on click) */}
+        <g transform="translate(60, 37)">
+          <motion.path
+            d={waving ? 'M 0 0 C 10 -10, 16 -18, 20 -25' : 'M 0 0 C 7 8, 8 17, 4 23'}
+            fill="none"
+            stroke="#f8f8f6"
+            strokeWidth="5"
+            strokeLinecap="round"
+            animate={reduced ? undefined : waving ? { rotate: [0, 16, -12, 14, 0] } : { rotate: 0 }}
+            transition={{ duration: 0.85, ease: 'easeInOut' }}
+          />
+        </g>
+
+        {/* Left leg pivoted at exact knee (43, 62) */}
+        <g transform="translate(43, 62)">
+          <motion.g
+            animate={reduced ? undefined : { rotate: [-10, 12, -10] }}
+            transition={{ duration: 2.8, repeat: Infinity, ease: 'easeInOut' }}
+          >
+            <path d="M 0 0 L -2 26 L -8 29" fill="none" stroke="#090a0d" strokeWidth="10" strokeLinecap="round" strokeLinejoin="round" />
+            <path d="M 0 0 L -2 26 L -8 29" fill="none" stroke="#f8f8f6" strokeWidth="5.2" strokeLinecap="round" strokeLinejoin="round" />
+          </motion.g>
+        </g>
+
+        {/* Right leg pivoted at exact knee (57, 62) */}
+        <g transform="translate(57, 62)">
+          <motion.g
+            animate={reduced ? undefined : { rotate: [12, -10, 12] }}
+            transition={{ duration: 2.8, repeat: Infinity, ease: 'easeInOut' }}
+          >
+            <path d="M 0 0 L 2 26 L 8 29" fill="none" stroke="#090a0d" strokeWidth="10" strokeLinecap="round" strokeLinejoin="round" />
+            <path d="M 0 0 L 2 26 L 8 29" fill="none" stroke="#f8f8f6" strokeWidth="5.2" strokeLinecap="round" strokeLinejoin="round" />
+          </motion.g>
+        </g>
       </svg>
     </button>
   )
@@ -102,7 +120,7 @@ export default function Footer({ locale = 'en' }: FooterProps) {
     target: footerRef,
     offset: ['start end', 'end end'],
   })
-  const wordmarkY = useTransform(scrollYProgress, [0, 1], [56, 0])
+  const wordmarkY = useTransform(scrollYProgress, [0, 1], [48, 0])
 
   const triggerWave = () => {
     setWaving(true)
@@ -138,7 +156,7 @@ export default function Footer({ locale = 'en' }: FooterProps) {
   return (
     <footer ref={footerRef} id="footer" className={`footer ${styles.artFooter}`} data-theme="architecture">
       <div className={styles.inner}>
-        {/* Asymmetric Editorial Top: Statement + Back-to-top left, Structured Columns right */}
+        {/* Clean Asymmetric Editorial Top — Zero Boxy Buttons */}
         <div className={styles.topSplit}>
           <div className={styles.statementCol}>
             <p className={styles.statement}>
@@ -146,17 +164,9 @@ export default function Footer({ locale = 'en' }: FooterProps) {
                 ? 'Sistemas con criterio, producto real y mirada visual.'
                 : 'Thoughtful systems, real products, and visual craft.'}
             </p>
-            <div className={styles.statementActions}>
-              <a href={PUBLIC_CONTACT_MAILTO} className={styles.emailPill}>
-                <span>{PUBLIC_CONTACT_EMAIL}</span>
-                <span aria-hidden="true">↗</span>
-              </a>
-              <Magnetic intensity={0.22}>
-                <a href="#main-content" className={styles.topBtn} aria-label={topLabel}>
-                  <span aria-hidden="true">↑</span>
-                </a>
-              </Magnetic>
-            </div>
+            <a href={PUBLIC_CONTACT_MAILTO} className={styles.emailTextLink}>
+              {PUBLIC_CONTACT_EMAIL} ↗
+            </a>
           </div>
 
           <nav className={styles.navGrid} aria-label={isSpanish ? 'Navegación del pie de página' : 'Footer navigation'}>
@@ -211,12 +221,8 @@ export default function Footer({ locale = 'en' }: FooterProps) {
           </nav>
         </div>
 
-        {/* Monumental Kinetic Wordmark with Seated Animated Character perched on the M */}
+        {/* Monumental Kinetic Wordmark with Seated Character Anchored Directly to 'M' */}
         <div className={styles.wordmarkStage}>
-          <div className={styles.characterPerch}>
-            <SeatedFooterCharacter waving={waving} reduced={prefersReduced} onToggle={triggerWave} />
-          </div>
-
           <motion.p
             className={styles.giantName}
             aria-label="Raúl Mermans"
@@ -225,20 +231,26 @@ export default function Footer({ locale = 'en' }: FooterProps) {
             {WORDMARK.map((char, idx) => (
               <motion.span
                 key={`${char}-${idx}`}
-                className={styles.char}
-                whileHover={prefersReduced || char === ' ' ? undefined : { y: -14, rotate: idx % 2 === 0 ? -3 : 3, color: '#ffffff' }}
+                className={idx === PERCH_INDEX ? `${styles.char} ${styles.charPerch}` : styles.char}
+                whileHover={prefersReduced || char === ' ' || idx === PERCH_INDEX ? undefined : { y: -14, rotate: idx % 2 === 0 ? -3 : 3, color: '#ffffff' }}
                 transition={{ type: 'spring', stiffness: 420, damping: 20 }}
               >
+                {idx === PERCH_INDEX && (
+                  <span className={styles.characterAnchor}>
+                    <SeatedFooterCharacter waving={waving} reduced={prefersReduced} onToggle={triggerWave} />
+                  </span>
+                )}
                 {char === ' ' ? '\u00A0' : char}
               </motion.span>
             ))}
           </motion.p>
         </div>
 
-        {/* Minimal Legal Row */}
+        {/* Minimal Legal Row + Quiet Back-to-top Text Link */}
         <div className={styles.bottomBar}>
           <span>{isSpanish ? 'Málaga, España' : 'Málaga, Spain'}</span>
           <div className={styles.legal}>
+            <a href="#main-content" className={styles.backTextLink}>↑ {topLabel}</a>
             <Link href={localizePath('/privacy', locale)}>{copy.privacy}</Link>
             <Link href={localizePath('/terms', locale)}>{copy.terms}</Link>
             <span>© {currentYear} Raúl Mermans</span>

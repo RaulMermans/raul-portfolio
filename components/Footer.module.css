@@ -26,7 +26,7 @@
 
 .statementCol {
   display: grid;
-  gap: 1.75rem;
+  gap: 1.25rem;
   align-content: start;
 }
 
@@ -41,55 +41,24 @@
   text-wrap: balance;
 }
 
-.statementActions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.75rem;
-}
-
-.emailPill {
+.emailTextLink {
+  justify-self: start;
   display: inline-flex;
   align-items: center;
-  gap: 0.65rem;
-  min-height: 46px;
-  padding: 0 1.35rem;
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  border-radius: var(--radius-button);
-  color: #ffffff;
-  font-size: 0.9rem;
+  min-height: 36px;
+  color: rgba(248, 248, 246, 0.78);
+  font-size: 0.98rem;
   font-weight: 500;
   text-decoration: none;
-  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+  padding-bottom: 2px;
+  transition: color 0.2s ease, border-color 0.2s ease;
 }
 
-.emailPill:hover,
-.emailPill:focus-visible {
-  background: #ffffff;
-  border-color: #ffffff;
-  color: #090a0d;
-}
-
-.topBtn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 46px;
-  height: 46px;
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  border-radius: var(--radius-button);
+.emailTextLink:hover,
+.emailTextLink:focus-visible {
   color: #ffffff;
-  font-size: 1rem;
-  text-decoration: none;
-  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
-}
-
-.topBtn:hover,
-.topBtn:focus-visible {
-  background: #ffffff;
-  border-color: #ffffff;
-  color: #090a0d;
-  transform: translateY(-2px);
+  border-bottom-color: #ffffff;
 }
 
 .navGrid {
@@ -157,35 +126,11 @@
   transform: scaleX(1);
 }
 
-/* Monumental Wordmark + Seated Animated Character */
+/* Monumental Wordmark + Seated Character anchored directly to letter 'M' */
 .wordmarkStage {
   position: relative;
-  padding-top: 3.75rem;
+  padding-top: clamp(3.2rem, 6vw, 5.2rem);
   overflow: visible;
-}
-
-.characterPerch {
-  position: absolute;
-  top: 0;
-  left: 41.5%;
-  z-index: 4;
-  transform: translateX(-50%);
-}
-
-.characterBtn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0;
-  border: 0;
-  border-radius: var(--radius-button);
-  background: transparent;
-  cursor: pointer;
-  transition: transform 0.25s ease;
-}
-
-.characterBtn:hover {
-  transform: translateY(-3px);
 }
 
 .giantName {
@@ -209,6 +154,38 @@
   will-change: transform;
 }
 
+.charPerch {
+  position: relative;
+}
+
+.characterAnchor {
+  position: absolute;
+  left: 44%;
+  bottom: 51%;
+  transform: translateX(-50%);
+  z-index: 4;
+  pointer-events: auto;
+  line-height: 0;
+}
+
+.characterBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-button);
+  background: transparent;
+  cursor: pointer;
+}
+
+.characterSvg {
+  display: block;
+  width: 0.62em;
+  height: auto;
+  overflow: visible;
+}
+
 .bottomBar {
   display: flex;
   flex-wrap: wrap;
@@ -228,13 +205,17 @@
   gap: 0.5rem 1.5rem;
 }
 
-.legal a {
+.legal a,
+.backTextLink {
   color: rgba(248, 248, 246, 0.68);
   text-decoration: none;
+  transition: color 0.2s ease;
 }
 
 .legal a:hover,
-.legal a:focus-visible {
+.legal a:focus-visible,
+.backTextLink:hover,
+.backTextLink:focus-visible {
   color: #ffffff;
 }
 
@@ -248,11 +229,6 @@
 @media (max-width: 700px) {
   .navGrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .characterPerch {
-    left: 24%;
-    transform: translateX(-50%) scale(0.75);
-    transform-origin: bottom center;
   }
   .giantName {
     justify-content: flex-start;
