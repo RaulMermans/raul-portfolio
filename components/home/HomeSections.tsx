@@ -156,13 +156,13 @@ const contactCopy = {
     title: 'What are you trying to make work?',
     body: 'Send me the problem as you would explain it to a colleague. A few lines are enough.',
     project: 'Discuss a project', role: 'Talk about a role', projectSubject: 'Project', roleSubject: 'Role',
-    direct: 'Or write to', profiles: 'Profiles', availability: 'Open to applied AI, data and product engineering roles, and to selected independent projects. Madrid, remote or EU.',
+    direct: 'Or write to', profiles: 'Profiles', availability: 'Open to applied AI, data and product engineering roles, and to selected independent projects. Málaga, Spain, remote or EU.',
   },
   es: {
     title: '¿Qué intentas hacer que funcione?',
     body: 'Cuéntame el problema como se lo explicarías a alguien de tu equipo. Bastan unas líneas.',
     project: 'Hablar de un proyecto', role: 'Hablar de un puesto', projectSubject: 'Proyecto', roleSubject: 'Puesto',
-    direct: 'O escribe a', profiles: 'Perfiles', availability: 'Disponible para puestos de ingeniería de IA aplicada, datos y producto, y para proyectos independientes seleccionados. Madrid, remoto o UE.',
+    direct: 'O escribe a', profiles: 'Perfiles', availability: 'Disponible para puestos de ingeniería de IA aplicada, datos y producto, y para proyectos independientes seleccionados. Málaga, España, remoto o UE.',
   },
 } as const
 

@@ -1,11 +1,10 @@
 'use client'
 
 import { type ReactNode } from 'react'
-import { motion, useReducedMotion } from 'framer-motion'
 
 /**
- * Adapted from ibelick/motion-primitives (components/core/in-view.tsx, MIT).
- * Restrained GPU-accelerated entrance with automatic prefers-reduced-motion bypass.
+ * Content must never be hidden at opacity: 0 on initial paint or fast scroll.
+ * Preserves the wrapper API without gating visibility behind IntersectionObserver.
  */
 interface InViewProps {
   children: ReactNode
@@ -14,22 +13,6 @@ interface InViewProps {
   yOffset?: number
 }
 
-export function InView({ children, className, delay = 0, yOffset = 18 }: InViewProps) {
-  const prefersReduced = useReducedMotion()
-
-  if (prefersReduced) {
-    return <div className={className}>{children}</div>
-  }
-
-  return (
-    <motion.div
-      className={className}
-      initial={{ opacity: 0, y: yOffset }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.12 }}
-      transition={{ duration: 0.52, delay, ease: [0.22, 1, 0.36, 1] }}
-    >
-      {children}
-    </motion.div>
-  )
+export function InView({ children, className }: InViewProps) {
+  return <div className={className}>{children}</div>
 }

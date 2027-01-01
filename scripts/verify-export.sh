@@ -72,8 +72,8 @@ assert_file out/services/prototipos-producto-ia/index.html
 assert_file out/services/desarrollo-web/index.html
 
 assert_contains out/en/index.html "Raúl Mermans"
-assert_contains out/en/index.html "Applied AI systems, product software, and visual direction."
-for anchor in work photography; do
+assert_contains out/en/index.html "I build AI systems around real business problems."
+for anchor in work experience photography contact; do
   assert_contains out/en/index.html "id=\"$anchor\""
   assert_contains out/index.html "id=\"$anchor\""
 done
@@ -83,7 +83,7 @@ assert_file out/en/cv/index.html
 assert_contains out/sitemap.xml "https://www.raulmermans.com/en/cv/"
 
 assert_contains out/index.html "Raúl Mermans"
-assert_contains out/index.html "Sistemas de IA aplicada, software de producto y dirección visual."
+assert_contains out/index.html "Construyo sistemas de IA alrededor de problemas reales de negocio."
 assert_contains out/index.html "href=\"/cv/\""
 
 assert_contains out/en/services/ai-integrations/index.html "Automation &amp; Software Integration"

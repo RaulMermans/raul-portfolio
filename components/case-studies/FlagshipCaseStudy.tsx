@@ -43,9 +43,9 @@ const labels = {
     lastVerified: 'Last verified',
     repository: 'View repository',
     demo: 'Open live prototype',
-    inArchitecture: 'See in Living Architecture',
+    inArchitecture: 'Back to selected work',
     navLabel: 'Case study sections',
-    domainRoleTitle: 'Role in the Living Architecture',
+    domainRoleTitle: 'System scope',
   },
   es: {
     verified: 'Verificado',
@@ -64,9 +64,9 @@ const labels = {
     lastVerified: 'Última verificación',
     repository: 'Ver repositorio',
     demo: 'Abrir prototipo en vivo',
-    inArchitecture: 'Ver en Living Architecture',
+    inArchitecture: 'Volver a proyectos',
     navLabel: 'Secciones del caso',
-    domainRoleTitle: 'Papel en Living Architecture',
+    domainRoleTitle: 'Ámbito del sistema',
   },
 } as const
 

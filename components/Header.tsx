@@ -24,7 +24,7 @@ function getBackPath(path: string) {
     return getProjectExperience(slug)?.caseStudyCategory === 'creative-work' ? '/creative' : '/technical'
   }
   if (section === 'apps') return slug ? '/apps' : '/technical'
-  if (section === 'services') return '/#services'
+  if (section === 'services') return '/'
   return '/'
 }
 
