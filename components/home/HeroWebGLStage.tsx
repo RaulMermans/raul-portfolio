@@ -46,32 +46,6 @@ const STAR_FRAGMENT = /* glsl */ `
   }
 `
 
-const ATMOSPHERE_VERTEX = /* glsl */ `
-  varying vec3 vNormal;
-  varying vec3 vViewDir;
-  void main() {
-    vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
-    vNormal = normalize(normalMatrix * normal);
-    vViewDir = normalize(-mvPosition.xyz);
-    gl_Position = projectionMatrix * mvPosition;
-  }
-`
-
-const ATMOSPHERE_FRAGMENT = /* glsl */ `
-  precision highp float;
-  varying vec3 vNormal;
-  varying vec3 vViewDir;
-  uniform float uIntensity;
-
-  void main() {
-    float ndotv = max(dot(vNormal, vViewDir), 0.0);
-    // Physical Fresnel rim scatter (subtle warm-silver to pale-sapphire edge light)
-    float fresnel = pow(1.0 - ndotv, 3.6);
-    vec3 rimCol = mix(vec3(0.55, 0.72, 0.96), vec3(0.98, 0.92, 0.84), pow(1.0 - ndotv, 6.0));
-    gl_FragColor = vec4(rimCol, fresnel * 0.62 * uIntensity);
-  }
-`
-
 function createMicroRoughnessTexture() {
   const canvas = document.createElement('canvas')
   canvas.width = 512
@@ -279,52 +253,47 @@ export default function HeroWebGLStage() {
     const fieldPoints = new THREE.Points(fieldGeo, galaxyMat)
     scene.add(fieldPoints)
 
-    // 3. Central Physical Brushed-Titanium Sphere + Fresnel Atmosphere + Precision Ring
+    // 3. Central Liquid-Chrome TorusKnot Sculpture + Dual Precision Orbital Rings
     const coreGroup = new THREE.Group()
     scene.add(coreGroup)
 
     const roughTex = createMicroRoughnessTexture()
-    const sphereGeo = new THREE.SphereGeometry(1.42, 96, 96)
-    const sphereMat = new THREE.MeshPhysicalMaterial({
-      color: 0x0b0d12,
-      metalness: 0.92,
-      roughness: 0.34,
+    const coreGeo = new THREE.TorusKnotGeometry(1.12, 0.31, 240, 56, 2, 3)
+    const basePositions = new Float32Array(coreGeo.attributes.position.array)
+
+    const coreMat = new THREE.MeshPhysicalMaterial({
+      color: 0x16181f,
+      metalness: 0.96,
+      roughness: 0.14,
       roughnessMap: roughTex,
-      bumpMap: roughTex,
-      bumpScale: 0.014,
-      clearcoat: 0.45,
-      clearcoatRoughness: 0.22,
-      envMapIntensity: 1.1,
+      clearcoat: 1.0,
+      clearcoatRoughness: 0.06,
+      envMapIntensity: 1.38,
     })
-    const sphereMesh = new THREE.Mesh(sphereGeo, sphereMat)
-    coreGroup.add(sphereMesh)
+    const coreMesh = new THREE.Mesh(coreGeo, coreMat)
+    coreGroup.add(coreMesh)
 
-    // Subtle physical Fresnel atmospheric rim shell around the sphere
-    const atmoUniforms = { uIntensity: { value: prefersReduced ? 1 : 0 } }
-    const atmoGeo = new THREE.SphereGeometry(1.51, 64, 64)
-    const atmoMat = new THREE.ShaderMaterial({
-      vertexShader: ATMOSPHERE_VERTEX,
-      fragmentShader: ATMOSPHERE_FRAGMENT,
-      uniforms: atmoUniforms,
+    const ringGeoA = new THREE.TorusGeometry(2.18, 0.0045, 16, 180)
+    const ringMatA = new THREE.MeshBasicMaterial({
+      color: 0xe2e8f0,
       transparent: true,
-      depthWrite: false,
-      blending: THREE.AdditiveBlending,
-      side: THREE.FrontSide,
+      opacity: 0.22,
     })
-    const atmoMesh = new THREE.Mesh(atmoGeo, atmoMat)
-    coreGroup.add(atmoMesh)
+    const ringA = new THREE.Mesh(ringGeoA, ringMatA)
+    ringA.rotation.x = Math.PI * 0.42
+    ringA.rotation.y = Math.PI * 0.14
+    coreGroup.add(ringA)
 
-    // Razor-thin tilted orbital reference ring
-    const ringGeo = new THREE.TorusGeometry(2.38, 0.004, 16, 180)
-    const ringMat = new THREE.MeshBasicMaterial({
-      color: 0xdbeafe,
+    const ringGeoB = new THREE.TorusGeometry(2.48, 0.0035, 16, 180)
+    const ringMatB = new THREE.MeshBasicMaterial({
+      color: 0x93c5fd,
       transparent: true,
-      opacity: 0.18,
+      opacity: 0.14,
     })
-    const ringMesh = new THREE.Mesh(ringGeo, ringMat)
-    ringMesh.rotation.x = 1.18
-    ringMesh.rotation.y = -0.24
-    coreGroup.add(ringMesh)
+    const ringB = new THREE.Mesh(ringGeoB, ringMatB)
+    ringB.rotation.x = -Math.PI * 0.36
+    ringB.rotation.y = -Math.PI * 0.22
+    coreGroup.add(ringB)
 
     const targetPointer = { x: 0, y: 0 }
     const smoothPointer = { x: 0, y: 0 }
@@ -358,7 +327,6 @@ export default function HeroWebGLStage() {
       const introEase = 1 - Math.pow(1 - introProgress, 4)
 
       starUniforms.uExpand.value = introEase
-      atmoUniforms.uIntensity.value = introEase
 
       smoothPointer.x += (targetPointer.x - smoothPointer.x) * 0.04
       smoothPointer.y += (targetPointer.y - smoothPointer.y) * 0.04
@@ -375,9 +343,30 @@ export default function HeroWebGLStage() {
 
       if (!prefersReduced) {
         galaxyPoints.rotation.y = elapsed * 0.055 + scrollRatio * 0.35
-        sphereMesh.rotation.y = elapsed * 0.09
-        sphereMesh.rotation.x = elapsed * 0.03
-        ringMesh.rotation.z = elapsed * 0.08
+
+        const pos = coreGeo.attributes.position as THREE.BufferAttribute
+        const arr = pos.array as Float32Array
+        const pointerInfluence = 0.04 + Math.hypot(smoothPointer.x, smoothPointer.y) * 0.04
+        for (let i = 0; i < arr.length; i += 3) {
+          const bx = basePositions[i]
+          const by = basePositions[i + 1]
+          const bz = basePositions[i + 2]
+          const wave =
+            Math.sin(bx * 2.2 + elapsed * 0.95) *
+            Math.cos(by * 2.0 - elapsed * 0.75) *
+            Math.sin(bz * 1.9 + elapsed * 0.65)
+          const scale = 1 + wave * pointerInfluence
+          arr[i] = bx * scale
+          arr[i + 1] = by * scale
+          arr[i + 2] = bz * scale
+        }
+        pos.needsUpdate = true
+        coreGeo.computeVertexNormals()
+
+        coreGroup.rotation.y = elapsed * 0.14 + smoothPointer.x * 0.36 + scrollRatio * 0.55
+        coreGroup.rotation.x = Math.sin(elapsed * 0.22) * 0.08 - smoothPointer.y * 0.25
+        ringA.rotation.z = elapsed * 0.12
+        ringB.rotation.z = -elapsed * 0.09
       }
 
       const coreScale = 0.78 + introEase * 0.22
@@ -399,12 +388,12 @@ export default function HeroWebGLStage() {
       galaxyGeo.dispose()
       galaxyMat.dispose()
       fieldGeo.dispose()
-      sphereGeo.dispose()
-      sphereMat.dispose()
-      atmoGeo.dispose()
-      atmoMat.dispose()
-      ringGeo.dispose()
-      ringMat.dispose()
+      coreGeo.dispose()
+      coreMat.dispose()
+      ringGeoA.dispose()
+      ringMatA.dispose()
+      ringGeoB.dispose()
+      ringMatB.dispose()
       envTexture.dispose()
       pmrem.dispose()
       renderer.dispose()
