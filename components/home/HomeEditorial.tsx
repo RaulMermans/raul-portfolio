@@ -160,25 +160,35 @@ export default function HomeEditorial({ locale }: { locale: Locale }) {
 
   return (
     <div className={styles.page}>
-      {/* 1. Full-Viewport (100svh) Interactive WebGL Sculpture + Cinematic Intro */}
+      {/* 1. Full-Viewport (100svh) Studio-Lit WebGL Sculpture + Cinematic Intro */}
       <section className={styles.heroFull} aria-label="Raúl Mermans">
         <HeroWebGLStage />
 
         <div className={styles.heroCenter}>
-          <motion.div
-            className={styles.heroTitleWrap}
-            initial={prefersReduced ? false : { opacity: 0, scale: 0.92, y: 36, filter: 'blur(12px)' }}
-            animate={{ opacity: 1, scale: 1, y: 0, filter: 'blur(0px)' }}
-            transition={{ duration: 1.05, delay: 0.12, ease: EASE_EXPO }}
-          >
-            <KineticTitle text="Raúl Mermans" className={styles.heroName} as="h1" />
-          </motion.div>
+          <div className={styles.titleMask}>
+            <motion.div
+              className={styles.heroTitleWrap}
+              initial={prefersReduced ? false : { y: '105%', opacity: 0.01 }}
+              animate={{ y: '0%', opacity: 1 }}
+              transition={{ duration: 0.95, delay: 0.14, ease: EASE_EXPO }}
+            >
+              <KineticTitle text="Raúl Mermans" className={styles.heroName} as="h1" />
+            </motion.div>
+          </div>
+
+          <motion.span
+            className={styles.heroDivider}
+            aria-hidden="true"
+            initial={prefersReduced ? false : { scaleX: 0, opacity: 0 }}
+            animate={{ scaleX: 1, opacity: 1 }}
+            transition={{ duration: 0.75, delay: 0.42, ease: EASE_EXPO }}
+          />
 
           <motion.p
             className={styles.heroSub}
-            initial={prefersReduced ? false : { opacity: 0, y: 14, letterSpacing: '0.24em' }}
-            animate={{ opacity: 1, y: 0, letterSpacing: '0.12em' }}
-            transition={{ duration: 0.9, delay: 0.45, ease: EASE_EXPO }}
+            initial={prefersReduced ? false : { opacity: 0, y: 12, letterSpacing: '0.26em' }}
+            animate={{ opacity: 1, y: 0, letterSpacing: '0.16em' }}
+            transition={{ duration: 0.85, delay: 0.48, ease: EASE_EXPO }}
           >
             {c.heroSub}
           </motion.p>

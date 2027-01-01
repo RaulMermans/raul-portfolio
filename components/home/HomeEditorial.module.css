@@ -19,7 +19,7 @@
   padding: 0 var(--section-inline-padding);
 }
 
-/* 1. Full-Viewport (100svh) Dark Cinematic WebGL Sculpture Hero */
+/* 1. Full-Viewport (100svh) Studio-Lit Dark WebGL Sculpture Hero */
 .heroFull {
   position: relative;
   min-height: 100svh;
@@ -28,7 +28,7 @@
   align-items: center;
   justify-content: center;
   padding: calc(68px + 2rem) var(--section-inline-padding) 5.5rem;
-  background: #0d0e11;
+  background: radial-gradient(ellipse 68% 62% at 50% 48%, #181b22 0%, #0a0b0e 72%);
   color: #f4f4f2;
   overflow: hidden;
   text-align: center;
@@ -39,33 +39,46 @@
   z-index: 2;
   display: grid;
   justify-items: center;
-  gap: 1.15rem;
+  gap: 1.25rem;
   pointer-events: auto;
 }
 
+.titleMask {
+  overflow: hidden;
+  padding-block: 0.12em;
+}
+
 .heroTitleWrap {
-  will-change: transform, opacity, filter;
+  will-change: transform, opacity;
 }
 
 .heroName {
   margin: 0;
-  color: #f4f4f2;
+  color: #f8f8f6;
   font-family: var(--font-ui) !important;
-  font-size: clamp(3.8rem, 12.2vw, 11.2rem);
+  font-size: clamp(3.4rem, 10.6vw, 9.6rem);
   font-weight: 500 !important;
   letter-spacing: -0.055em !important;
   line-height: 0.88 !important;
-  text-shadow: 0 8px 40px rgba(0, 0, 0, 0.55);
+  text-shadow: 0 12px 48px rgba(0, 0, 0, 0.52);
   cursor: default;
+}
+
+.heroDivider {
+  display: block;
+  width: 44px;
+  height: 1px;
+  background: rgba(248, 248, 246, 0.34);
+  transform-origin: center;
 }
 
 .heroSub {
   margin: 0;
-  color: rgba(244, 244, 242, 0.82);
+  color: rgba(248, 248, 246, 0.84);
   font-family: var(--font-code);
-  font-size: clamp(0.75rem, 1vw, 0.875rem);
+  font-size: clamp(0.72rem, 0.95vw, 0.84rem);
   text-transform: uppercase;
-  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.65);
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.7);
 }
 
 .scrollCue {
