@@ -73,7 +73,7 @@ assert_file out/services/desarrollo-web/index.html
 
 assert_contains out/en/index.html "Raúl Mermans"
 assert_contains out/en/index.html "I build AI systems around real business problems."
-for anchor in work experience photography contact; do
+for anchor in work services photography contact; do
   assert_contains out/en/index.html "id=\"$anchor\""
   assert_contains out/index.html "id=\"$anchor\""
 done
