@@ -36,7 +36,7 @@ export default function Header({ locale = 'en' }: HeaderProps) {
   const currentRoute = stripLocaleFromPath(activePath)
   const backPath = getBackPath(activePath)
   const isHome = currentRoute === '/'
-  const isDarkTop = isHome || currentRoute === '/case-studies'
+  const isDarkTop = isHome || currentRoute === '/case-studies' || currentRoute === '/about'
   const [scrolledPastHero, setScrolledPastHero] = useState(false)
 
   useEffect(() => {
