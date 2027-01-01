@@ -98,19 +98,9 @@ export default function AboutPage() {
   const c = COPY[locale]
   const prefersReduced = useReducedMotion()
 
-  const heroRef = useRef<HTMLElement>(null)
   const storyRef = useRef<HTMLElement>(null)
   const interludeRef = useRef<HTMLElement>(null)
   const [activeChapter, setActiveChapter] = useState(0)
-
-  // Hero portrait scroll parallax & scale
-  const { scrollYProgress: heroScroll } = useScroll({
-    target: heroRef,
-    offset: ['start start', 'end start'],
-  })
-  const portraitScale = useTransform(heroScroll, [0, 1], [1, 1.12])
-  const portraitY = useTransform(heroScroll, [0, 1], ['0%', '14%'])
-  const titleY = useTransform(heroScroll, [0, 1], ['0%', '-28%'])
 
   // Story vertical progress rail
   const { scrollYProgress: storyScroll } = useScroll({
@@ -150,33 +140,25 @@ export default function AboutPage() {
     <>
       <Header locale={locale} />
       <main id="main-content" className={styles.page} data-theme="architecture">
-        {/* 1. Full-Viewport Dark Immersive Portrait Opening */}
-        <section ref={heroRef} className={styles.hero} aria-labelledby="about-hero-title">
-          <motion.div
-            className={styles.heroBackdrop}
-            style={prefersReduced ? undefined : { scale: portraitScale, y: portraitY }}
-            aria-hidden="true"
-          >
-            <Image
-              src="/images/about/profile.webp"
-              alt=""
-              fill
-              priority
-              sizes="100vw"
-              style={{ objectFit: 'cover', objectPosition: 'center 42%' }}
-            />
-            <div className={styles.heroScrim} />
-          </motion.div>
+        {/* 1. Crisp Editorial Split Opening */}
+        <section className={styles.hero} aria-labelledby="about-hero-title">
+          <div className={styles.heroInner}>
+            <figure className={styles.heroPortrait}>
+              <Image
+                src="/images/about/profile.webp"
+                alt={locale === 'es' ? 'Raúl Mermans con cámara' : 'Raúl Mermans holding a camera'}
+                width={900}
+                height={1125}
+                priority
+                sizes="(max-width: 900px) 100vw, 42vw"
+              />
+            </figure>
 
-          <motion.div
-            className={styles.heroOverlay}
-            style={prefersReduced ? undefined : { y: titleY }}
-          >
-            <h1 id="about-hero-title">Raúl Mermans</h1>
-            <p>{c.statement}</p>
-          </motion.div>
-
-          <div className={styles.heroDissolve} aria-hidden="true" />
+            <div className={styles.heroCopy}>
+              <h1 id="about-hero-title">Raúl Mermans</h1>
+              <p>{c.statement}</p>
+            </div>
+          </div>
         </section>
 
         {/* 2. Sticky Scroll-Driven Narrative */}

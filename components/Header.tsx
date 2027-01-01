@@ -4,27 +4,11 @@ import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { getSiteCopy } from '@/data/site-copy'
-import { getProjectExperience } from '@/data/portfolio-experience'
 import { type Locale, localizePath, stripLocaleFromPath, switchLocalePath } from '@/lib/i18n'
-import BackLink from './BackLink'
 import styles from './Header.module.css'
 
 interface HeaderProps {
   locale?: Locale
-}
-
-function getBackPath(path: string) {
-  const [section, slug] = path.replace(/^\/en(?=\/|$)/, '').split('/').filter(Boolean)
-  if (!section) return null
-  if (section === 'photography') return slug ? '/photography' : '/creative'
-  if (section === 'visuals') return '/creative'
-  if (section === 'case-studies') {
-    if (!slug) return '/technical'
-    return getProjectExperience(slug)?.caseStudyCategory === 'creative-work' ? '/creative' : '/technical'
-  }
-  if (section === 'apps') return slug ? '/apps' : '/technical'
-  if (section === 'services') return '/'
-  return '/'
 }
 
 export default function Header({ locale = 'en' }: HeaderProps) {
@@ -34,9 +18,8 @@ export default function Header({ locale = 'en' }: HeaderProps) {
   const copy = getSiteCopy(locale).header
   const activePath = pathname || localizePath('/', locale)
   const currentRoute = stripLocaleFromPath(activePath)
-  const backPath = getBackPath(activePath)
   const isHome = currentRoute === '/'
-  const isDarkTop = isHome || currentRoute === '/case-studies' || currentRoute === '/about'
+  const isDarkTop = isHome || currentRoute === '/case-studies'
   const [scrolledPastHero, setScrolledPastHero] = useState(false)
 
   useEffect(() => {
@@ -89,7 +72,6 @@ export default function Header({ locale = 'en' }: HeaderProps) {
     >
       <div className={styles.origin}>
         <Link href={localizePath('/', locale)} className={styles.logo} aria-label={copy.logoLabel}>Raúl Mermans</Link>
-        {backPath && <BackLink href={backPath} locale={locale} />}
       </div>
 
       <nav className={styles.nav} aria-label={copy.navLabel}><ul>{links}</ul></nav>

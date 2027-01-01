@@ -4,74 +4,65 @@
   font-family: var(--font-ui);
 }
 
-/* 1. Full-Viewport Dark Immersive Portrait Hero */
+/* 1. Crisp Editorial Split Opening */
 .hero {
-  position: relative;
   min-height: 100svh;
   display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  padding: 6rem var(--section-inline-padding) clamp(5rem, 11vh, 8rem);
-  background: #0a0b0e;
-  color: #ffffff;
-  overflow: hidden;
-  text-align: center;
+  align-items: center;
+  padding: calc(68px + clamp(2rem, 5vh, 4rem)) var(--section-inline-padding) clamp(3rem, 6vh, 5rem);
+  background: #f5f5f3;
 }
 
-.heroBackdrop {
-  position: absolute;
-  inset: 0;
-  will-change: transform;
-}
-
-.heroScrim {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    to bottom,
-    rgba(10, 11, 14, 0.42) 0%,
-    rgba(10, 11, 14, 0.28) 45%,
-    rgba(10, 11, 14, 0.86) 100%
-  );
-}
-
-.heroOverlay {
-  position: relative;
-  z-index: 2;
+.heroInner {
+  width: 100%;
+  max-width: 76rem;
+  margin: 0 auto;
   display: grid;
-  justify-items: center;
-  gap: 1rem;
-  max-width: 56rem;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 5.5rem);
 }
 
-.heroOverlay h1 {
+.heroPortrait {
   margin: 0;
-  color: #ffffff;
+  aspect-ratio: 4 / 5;
+  max-height: 72svh;
+  width: 100%;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #14161a;
+}
+
+.heroPortrait img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 32%;
+}
+
+.heroCopy {
+  display: grid;
+  gap: 1.15rem;
+}
+
+.heroCopy h1 {
+  margin: 0;
+  color: #0e0f12;
   font-family: var(--font-ui) !important;
-  font-size: clamp(3rem, 8.8vw, 7.6rem);
+  font-size: clamp(2.8rem, 6.2vw, 5.4rem);
   font-weight: 500 !important;
-  letter-spacing: -0.055em !important;
-  line-height: 0.92 !important;
+  letter-spacing: -0.05em !important;
+  line-height: 0.96 !important;
 }
 
-.heroOverlay p {
+.heroCopy p {
   margin: 0;
-  max-width: 34rem;
-  color: rgba(248, 248, 246, 0.86);
-  font-size: clamp(1.05rem, 1.8vw, 1.45rem);
-  line-height: 1.4;
+  max-width: 30rem;
+  color: #44464c;
+  font-size: clamp(1.1rem, 1.8vw, 1.5rem);
+  line-height: 1.42;
   text-wrap: balance;
-}
-
-.heroDissolve {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: clamp(4rem, 9vh, 7rem);
-  z-index: 2;
-  pointer-events: none;
-  background: linear-gradient(to bottom, rgba(10, 11, 14, 0) 0%, #f5f5f3 100%);
 }
 
 /* 2. Sticky Scroll-Driven Narrative */
@@ -143,7 +134,7 @@
   min-height: 44vh;
   padding: clamp(2rem, 4vh, 3.5rem) 0;
   border-top: 1px solid rgba(14, 15, 18, 0.1);
-  opacity: 0.74;
+  opacity: 0.86;
   transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -262,8 +253,12 @@
 }
 
 @media (max-width: 860px) {
+  .heroInner,
   .storyGrid {
     grid-template-columns: minmax(0, 1fr);
+  }
+  .heroPortrait {
+    max-height: 54svh;
   }
   .stickyRail {
     display: none;
