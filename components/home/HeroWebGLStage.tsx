@@ -120,17 +120,6 @@ type GalaxyStar = {
   gleam: boolean
 }
 
-type AstroBody = {
-  orbitMul: number
-  angle: number
-  speed: number
-  radius: number
-  bodyCol: RGB
-  rimCol: RGB
-  hasRing?: boolean
-  glowEnergy: number
-}
-
 type ShootingStar = {
   x: number
   y: number
@@ -213,14 +202,6 @@ export default function HeroWebGLStage({ mode = 'minimal' }: { mode?: HeroStageM
       speed: 0.4 + bgRng() * 1.3,
       colIdx: bgRng() < 0.7 ? 0 : bgRng() < 0.88 ? 1 : 2,
     }))
-
-    // Orbiting celestial bodies (astros) gliding along the outer orbital tracks
-    const astros: AstroBody[] = [
-      { orbitMul: 0.88, angle: 0.42, speed: 0.048, radius: 5.2, bodyCol: [238, 206, 158], rimCol: [255, 240, 210], hasRing: true, glowEnergy: 0 },
-      { orbitMul: 1.06, angle: 2.35, speed: -0.036, radius: 4.2, bodyCol: [148, 188, 255], rimCol: [224, 240, 255], glowEnergy: 0 },
-      { orbitMul: 1.22, angle: 4.18, speed: 0.028, radius: 3.6, bodyCol: [198, 154, 255], rimCol: [242, 224, 255], glowEnergy: 0 },
-      { orbitMul: 0.74, angle: 5.45, speed: -0.058, radius: 3.0, bodyCol: [246, 249, 255], rimCol: [255, 255, 255], glowEnergy: 0 },
-    ]
 
     let width = 0
     let height = 0
@@ -451,58 +432,7 @@ export default function HeroWebGLStage({ mode = 'minimal' }: { mode?: HeroStageM
         ctx.restore()
       }
 
-      // 7. Orbiting shaded celestial bodies (astros) that respond & glow when cursor nears
-      for (const astro of astros) {
-        const a = astro.angle + t * astro.speed + scrollRatio * 0.4
-        const rOrbit = baseRing * astro.orbitMul
-        const lx = Math.cos(a) * rOrbit * 1.36
-        const ly = Math.sin(a) * rOrbit * 0.55
-        const ax = cx + lx * cosTilt - ly * sinTilt
-        const ay = cy + lx * sinTilt + ly * cosTilt
-
-        const distToPtr = pointer.active ? Math.hypot(ax - pointer.x, ay - pointer.y) : 999
-        const targetEnergy = distToPtr < 160 ? 1 - distToPtr / 160 : 0
-        astro.glowEnergy += (targetEnergy - astro.glowEnergy) * (1 - Math.exp(-dt * 6))
-
-        const appear = ringEase
-        if (appear <= 0.01) continue
-        const rad = astro.radius * (1 + astro.glowEnergy * 0.45) * appear
-
-        // Soft atmospheric aura
-        const aura = ctx.createRadialGradient(ax, ay, rad * 0.4, ax, ay, rad * (4.5 + astro.glowEnergy * 3.5))
-        aura.addColorStop(0, rgba(astro.rimCol, (0.34 + astro.glowEnergy * 0.42) * appear))
-        aura.addColorStop(1, 'rgba(0,0,0,0)')
-        ctx.fillStyle = aura
-        ctx.beginPath()
-        ctx.arc(ax, ay, rad * (4.5 + astro.glowEnergy * 3.5), 0, Math.PI * 2)
-        ctx.fill()
-
-        // Optional planetary ring
-        if (astro.hasRing) {
-          ctx.save()
-          ctx.translate(ax, ay)
-          ctx.rotate(-0.4)
-          ctx.scale(1, 0.36)
-          ctx.strokeStyle = rgba(astro.rimCol, (0.45 + astro.glowEnergy * 0.4) * appear)
-          ctx.lineWidth = 1.1
-          ctx.beginPath()
-          ctx.arc(0, 0, rad * 2.15, 0, Math.PI * 2)
-          ctx.stroke()
-          ctx.restore()
-        }
-
-        // Shaded sphere body
-        const sphereGrad = ctx.createRadialGradient(ax - rad * 0.35, ay - rad * 0.35, rad * 0.1, ax, ay, rad)
-        sphereGrad.addColorStop(0, rgba(astro.rimCol, appear))
-        sphereGrad.addColorStop(0.65, rgba(astro.bodyCol, appear))
-        sphereGrad.addColorStop(1, 'rgba(10, 12, 24, 0.9)')
-        ctx.fillStyle = sphereGrad
-        ctx.beginPath()
-        ctx.arc(ax, ay, rad, 0, Math.PI * 2)
-        ctx.fill()
-      }
-
-      // 8. Calm dark radial clear-zone directly behind "Raúl Mermans" for crisp contrast
+      // 7. Calm dark radial clear-zone directly behind "Raúl Mermans" for crisp contrast
       const titleClear = ctx.createRadialGradient(width * 0.5, height * 0.5, 0, width * 0.5, height * 0.5, Math.min(width, height) * 0.34)
       titleClear.addColorStop(0, 'rgba(6, 7, 14, 0.64)')
       titleClear.addColorStop(0.65, 'rgba(6, 7, 14, 0.2)')
