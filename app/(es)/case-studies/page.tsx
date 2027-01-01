@@ -57,7 +57,14 @@ function getSchemas(locale: Locale) {
 export default function CaseStudiesPage() {
   const pathname = usePathname()
   const locale = getLocaleFromPath(pathname)
-  const caseStudies = useMemo(() => getCaseStudies(locale), [locale])
+  const categoryBySlug = useMemo(
+    () => new Map(PROJECT_EXPERIENCE.map((project) => [project.slug, project.caseStudyCategory])),
+    [],
+  )
+  const caseStudies = useMemo(
+    () => getCaseStudies(locale).filter((study) => categoryBySlug.has(study.slug)),
+    [locale, categoryBySlug],
+  )
   const [activeCategory, setActiveCategory] = useState<CaseStudyCategory | 'all'>('all')
   const schemas = getSchemas(locale)
   const isSpanish = locale === 'es'
@@ -65,10 +72,6 @@ export default function CaseStudiesPage() {
   const intro = isSpanish
     ? 'Sistemas propios de IA, productos de datos y trabajo creativo. Cada caso muestra lo construido, la evidencia disponible y sus límites.'
     : 'Independent AI systems, data products, and creative work. Each case shows what was built, the available evidence, and its limits.'
-  const categoryBySlug = useMemo(
-    () => new Map(PROJECT_EXPERIENCE.map((project) => [project.slug, project.caseStudyCategory])),
-    [],
-  )
   const groups = CASE_STUDY_CATEGORIES.map((category, index) => ({
     ...category,
     index: String(index + 1).padStart(2, '0'),

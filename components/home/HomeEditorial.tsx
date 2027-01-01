@@ -17,24 +17,24 @@ const HeroWebGLStage = dynamic(() => import('./HeroWebGLStage'), { ssr: false })
 const COPY = {
   es: {
     heroSub: 'IA aplicada · Producto · Dirección visual',
-    scrollLabel: 'Explorar',
     workHeading: 'Proyectos',
-    caseLink: 'Ver caso',
     allCases: 'Ver todos los proyectos',
     servicesHeading: 'Servicios',
-    serviceCta: 'Explorar',
+    serviceCta: 'Explorar servicio',
     services: [
       {
         index: '01',
         title: 'Sistemas y aplicaciones de IA',
-        short: 'Agentes acotados, evaluación y prototipos funcionales.',
+        short: 'Agentes acotados, evaluación determinista y prototipos funcionales.',
+        deliverables: ['Arquitectura de agentes y límites', 'Suites de evaluación y replay', 'Prototipo en producción controlada'],
         preview: FLAGSHIPS[0].image.src,
         href: '/services/prototipos-producto-ia',
       },
       {
         index: '02',
         title: 'Datos e inteligencia de negocio',
-        short: 'Pipelines trazables, calidad de datos y métricas gobernadas.',
+        short: 'Pipelines trazables, cuarentena de calidad y métricas gobernadas.',
+        deliverables: ['Modelado semántico de métricas', 'Validación y cuarentena de datos', 'Analítica ligada a evidencia'],
         preview: FLAGSHIPS[1].image.src,
         href: '/services/automatizacion-creativa',
       },
@@ -42,6 +42,7 @@ const COPY = {
         index: '03',
         title: 'Automatización e integración',
         short: 'IA conectada a operaciones reales, APIs y herramientas internas.',
+        deliverables: ['Flujos con aprobación humana', 'Integración REST / ERP / CRM', 'Auditoría y trazabilidad completa'],
         preview: FLAGSHIPS[2].image.src,
         href: '/services/integraciones-ia',
       },
@@ -49,52 +50,29 @@ const COPY = {
         index: '04',
         title: 'Marca y producto web',
         short: 'Dirección visual, interfaz editorial e ingeniería frontend.',
+        deliverables: ['Sistema visual y tipografía', 'Interfaces interactivas en Next.js', 'Rendimiento y accesibilidad AA'],
         preview: '/images/photography/architecture/Arquitecture1.webp',
         href: '/services/sistemas-de-marca',
       },
     ],
-    photoHeading: 'Fotografía',
-    allPhotos: 'Explorar archivo',
-    photoSeries: [
-      {
-        slug: 'morocco',
-        title: 'Marruecos',
-        count: '21',
-        src: '/images/photography/landscape/Landscape12.webp',
-        alt: 'Arquitectura de tierra en Ait Benhaddou bajo cielo despejado',
-      },
-      {
-        slug: 'the-waterline',
-        title: 'La línea del agua',
-        count: '14',
-        src: '/images/photography/landscape/Landscape5.webp',
-        alt: 'Mar Mediterráneo con dos veleros bajo un cielo amplio',
-      },
-      {
-        slug: 'golden',
-        title: 'Golden',
-        count: '5',
-        src: '/images/photography/golden/DSCF9775.webp',
-        alt: 'Horizonte marino al atardecer con un barco en la distancia',
-      },
-    ],
     contactHeading: '¿Construimos algo juntos?',
-    contactAction: 'Escribir ahora',
+    copyEmail: 'Copiar email',
+    copiedEmail: 'Copiado ✓',
     aboutLink: 'Sobre mí',
+    photoLink: 'Fotografía',
   },
   en: {
     heroSub: 'Applied AI · Product · Visual Direction',
-    scrollLabel: 'Explore',
     workHeading: 'Selected Work',
-    caseLink: 'Case study',
     allCases: 'All projects',
     servicesHeading: 'Services',
-    serviceCta: 'Explore',
+    serviceCta: 'Explore service',
     services: [
       {
         index: '01',
         title: 'AI Systems & Applications',
-        short: 'Bounded agents, evaluation, and working product prototypes.',
+        short: 'Bounded agents, deterministic evaluation, and working prototypes.',
+        deliverables: ['Agent architecture & boundaries', 'Replay & regression test suites', 'Controlled production prototypes'],
         preview: FLAGSHIPS[0].image.src,
         href: '/en/services/product-prototypes',
       },
@@ -102,6 +80,7 @@ const COPY = {
         index: '02',
         title: 'Data & Decision Intelligence',
         short: 'Traceable pipelines, data quarantine, and governed metrics.',
+        deliverables: ['Semantic metric definitions', 'Automated quality quarantine', 'Evidence-bound AI analysis'],
         preview: FLAGSHIPS[1].image.src,
         href: '/en/services/creative-automation',
       },
@@ -109,6 +88,7 @@ const COPY = {
         index: '03',
         title: 'Automation & Integration',
         short: 'AI wired into real operations, REST APIs, and internal tools.',
+        deliverables: ['Human-in-the-loop approval gates', 'REST / CRM / ERP integrations', 'Idempotent writes & audit trails'],
         preview: FLAGSHIPS[2].image.src,
         href: '/en/services/ai-integrations',
       },
@@ -116,38 +96,16 @@ const COPY = {
         index: '04',
         title: 'Brand & Web Engineering',
         short: 'Visual direction, editorial interfaces, and frontend craft.',
+        deliverables: ['Visual & typographic systems', 'Interactive Next.js interfaces', 'WCAG AA & fast static builds'],
         preview: '/images/photography/architecture/Arquitecture1.webp',
         href: '/en/services/brand-systems',
       },
     ],
-    photoHeading: 'Photography',
-    allPhotos: 'Explore archive',
-    photoSeries: [
-      {
-        slug: 'morocco',
-        title: 'Morocco',
-        count: '21',
-        src: '/images/photography/landscape/Landscape12.webp',
-        alt: 'Warm earthen kasbah architecture in Ait Benhaddou under clear sky',
-      },
-      {
-        slug: 'the-waterline',
-        title: 'The Waterline',
-        count: '14',
-        src: '/images/photography/landscape/Landscape5.webp',
-        alt: 'Mediterranean sea with two sailboats under a wide blue sky',
-      },
-      {
-        slug: 'golden',
-        title: 'Golden',
-        count: '5',
-        src: '/images/photography/golden/DSCF9775.webp',
-        alt: 'Mediterranean twilight horizon with a single ship silhouette',
-      },
-    ],
     contactHeading: 'Let’s build something together.',
-    contactAction: 'Get in touch',
+    copyEmail: 'Copy email',
+    copiedEmail: 'Copied ✓',
     aboutLink: 'About',
+    photoLink: 'Photography',
   },
 } as const
 
@@ -157,10 +115,23 @@ export default function HomeEditorial({ locale }: { locale: Locale }) {
   const c = COPY[locale]
   const prefersReduced = useReducedMotion()
   const [activeService, setActiveService] = useState(0)
+  const [copied, setCopied] = useState(false)
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(PUBLIC_CONTACT_EMAIL)
+      setCopied(true)
+      window.setTimeout(() => setCopied(false), 2000)
+    } catch {
+      /* clipboard unavailable */
+    }
+  }
+
+  const currentService = c.services[activeService]
 
   return (
     <div className={styles.page}>
-      {/* 1. Full-Viewport (100svh) Studio-Lit WebGL Sculpture + Cinematic Intro */}
+      {/* 1. Full-Viewport (100svh) Studio-Lit WebGL Sculpture Hero */}
       <section className={styles.heroFull} aria-label="Raúl Mermans">
         <HeroWebGLStage />
 
@@ -194,24 +165,12 @@ export default function HomeEditorial({ locale }: { locale: Locale }) {
           </motion.p>
         </div>
 
-        <motion.a
-          href="#work"
-          className={styles.scrollCue}
-          aria-label={c.scrollLabel}
-          initial={prefersReduced ? false : { opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.7, delay: 0.85 }}
-        >
-          <span>{c.scrollLabel}</span>
-          <span className={styles.scrollTrack} aria-hidden="true">
-            <span className={styles.scrollRunner} />
-          </span>
-        </motion.a>
+        <div className={styles.heroDissolve} aria-hidden="true" />
       </section>
 
-      <div className={styles.container}>
-        {/* 2. Selected Work — Centered, Pure Visual Plates */}
-        <section id="work" className={styles.section} aria-labelledby="work-heading">
+      {/* 2. Selected Work — High-Contrast Light Stage */}
+      <section id="work" className={styles.workBand} aria-labelledby="work-heading">
+        <div className={styles.container}>
           <header className={styles.centeredHead}>
             <h2 id="work-heading">{c.workHeading}</h2>
           </header>
@@ -260,114 +219,104 @@ export default function HomeEditorial({ locale }: { locale: Locale }) {
               {c.allCases} →
             </Link>
           </div>
-        </section>
+        </div>
+      </section>
 
-        {/* 3. Interactive Services Exhibition */}
-        <section id="services" className={styles.section} aria-labelledby="services-heading">
-          <header className={styles.centeredHead}>
+      {/* 3. Interactive Dark Studio Services Showcase */}
+      <section id="services" className={styles.servicesBand} aria-labelledby="services-heading">
+        <div className={styles.servicesFadeTop} aria-hidden="true" />
+        <div className={styles.container}>
+          <header className={styles.centeredHeadDark}>
             <h2 id="services-heading">{c.servicesHeading}</h2>
           </header>
 
-          <div className={styles.servicesStage}>
-            <div className={styles.servicesMenu}>
+          <div className={styles.servicesLayout}>
+            <div className={styles.servicesRail} role="tablist" aria-label={c.servicesHeading}>
               {c.services.map((service, idx) => {
                 const isActive = idx === activeService
                 return (
-                  <Link
+                  <button
                     key={service.href}
-                    href={service.href}
-                    className={isActive ? `${styles.serviceCard} ${styles.serviceCardActive}` : styles.serviceCard}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    className={isActive ? `${styles.serviceTab} ${styles.serviceTabActive}` : styles.serviceTab}
                     onMouseEnter={() => setActiveService(idx)}
-                    onFocus={() => setActiveService(idx)}
+                    onClick={() => setActiveService(idx)}
                   >
-                    <div className={styles.serviceCardTop}>
-                      <span className={styles.serviceIdx}>{service.index}</span>
-                      <span className={styles.serviceArrow} aria-hidden="true">↗</span>
-                    </div>
-                    <h3>{service.title}</h3>
-                    <p>{service.short}</p>
-                  </Link>
+                    <span className={styles.serviceIdx}>{service.index}</span>
+                    <span className={styles.serviceTabBody}>
+                      <strong>{service.title}</strong>
+                      <span>{service.short}</span>
+                    </span>
+                    <span className={styles.serviceArrow} aria-hidden="true">→</span>
+                  </button>
                 )
               })}
             </div>
 
-            <div className={styles.serviceVisualStage} aria-hidden="true">
-              {c.services.map((service, idx) => (
-                <div
-                  key={service.href}
-                  className={
-                    idx === activeService
-                      ? `${styles.serviceVisualLayer} ${styles.serviceVisualLayerActive}`
-                      : styles.serviceVisualLayer
-                  }
-                >
-                  <Image
-                    src={service.preview}
-                    alt=""
-                    fill
-                    sizes="(max-width: 960px) 100vw, 44vw"
-                    style={{ objectFit: idx === 3 ? 'cover' : 'contain' }}
-                  />
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-      </div>
-
-      {/* 4. Photography — Centered Full-Bleed Dark Gallery Triptych */}
-      <section id="photography" className={styles.photoBand} aria-labelledby="photo-heading">
-        <div className={styles.container}>
-          <header className={styles.centeredHeadDark}>
-            <h2 id="photo-heading" className={styles.photoHeading}>{c.photoHeading}</h2>
-          </header>
-
-          <div className={styles.photoTriptych}>
-            {c.photoSeries.map((series) => (
-              <article key={series.slug} className={styles.seriesCard}>
-                <Link href={localizePath(`/photography/${series.slug}`, locale)} className={styles.seriesLink}>
-                  <div className={styles.seriesFrame}>
+            <div className={styles.servicePanel}>
+              <div className={styles.servicePreviewBox}>
+                {c.services.map((service, idx) => (
+                  <div
+                    key={service.href}
+                    className={
+                      idx === activeService
+                        ? `${styles.serviceVisualLayer} ${styles.serviceVisualLayerActive}`
+                        : styles.serviceVisualLayer
+                    }
+                  >
                     <Image
-                      src={series.src}
-                      alt={series.alt}
-                      width={1200}
-                      height={1500}
-                      sizes="(max-width: 900px) 100vw, 32vw"
+                      src={service.preview}
+                      alt={service.title}
+                      fill
+                      sizes="(max-width: 960px) 100vw, 48vw"
+                      style={{ objectFit: idx === 3 ? 'cover' : 'contain' }}
                     />
                   </div>
-                  <div className={styles.seriesTitleRow}>
-                    <h3>{series.title}</h3>
-                    <span>{series.count}</span>
-                  </div>
-                </Link>
-              </article>
-            ))}
-          </div>
+                ))}
+              </div>
 
-          <div className={styles.centeredAction}>
-            <Link href={localizePath('/photography', locale)} className={styles.pillLinkDark}>
-              {c.allPhotos} →
-            </Link>
+              <div className={styles.servicePanelFooter}>
+                <ul className={styles.deliverablesList}>
+                  {currentService.deliverables.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+
+                <Link href={currentService.href} className={styles.serviceExploreBtn}>
+                  {c.serviceCta} ↗
+                </Link>
+              </div>
+            </div>
           </div>
         </div>
+        <div className={styles.servicesFadeBottom} aria-hidden="true" />
       </section>
 
-      {/* 5. Monumental Centered Contact CTA */}
+      {/* 4. Monumental High-Contrast Contact CTA */}
       <section id="contact" className={styles.contactStage} aria-labelledby="contact-heading">
         <div className={styles.contactInner}>
           <h2 id="contact-heading" className={styles.contactHeadline}>{c.contactHeading}</h2>
 
-          <Magnetic intensity={0.2}>
-            <a href={PUBLIC_CONTACT_MAILTO} className={styles.contactCta}>
-              <span>{PUBLIC_CONTACT_EMAIL}</span>
-              <span aria-hidden="true">↗</span>
-            </a>
-          </Magnetic>
+          <div className={styles.contactCtaRow}>
+            <Magnetic intensity={0.2}>
+              <a href={PUBLIC_CONTACT_MAILTO} className={styles.contactCta}>
+                <span>{PUBLIC_CONTACT_EMAIL}</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </Magnetic>
+
+            <button type="button" className={styles.copyBtn} onClick={handleCopyEmail}>
+              {copied ? c.copiedEmail : c.copyEmail}
+            </button>
+          </div>
 
           <nav className={styles.contactLinks} aria-label="Social and profile links">
             <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
             <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
             <Link href={localizePath('/cv', locale)}>CV</Link>
+            <Link href={localizePath('/photography', locale)}>{c.photoLink}</Link>
             <Link href={localizePath('/about', locale)}>{c.aboutLink}</Link>
           </nav>
         </div>

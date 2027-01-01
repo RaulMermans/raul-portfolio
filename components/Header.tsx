@@ -1,6 +1,6 @@
 'use client'
 
-import { useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { getSiteCopy } from '@/data/site-copy'
@@ -36,6 +36,24 @@ export default function Header({ locale = 'en' }: HeaderProps) {
   const activePath = pathname || localizePath('/', locale)
   const currentRoute = stripLocaleFromPath(activePath)
   const backPath = getBackPath(activePath)
+  const isHome = currentRoute === '/'
+  const [scrolledPastHero, setScrolledPastHero] = useState(false)
+
+  useEffect(() => {
+    if (!isHome) return
+    const update = () => {
+      setScrolledPastHero(window.scrollY >= window.innerHeight * 0.72)
+    }
+    update()
+    window.addEventListener('scroll', update, { passive: true })
+    window.addEventListener('resize', update, { passive: true })
+    return () => {
+      window.removeEventListener('scroll', update)
+      window.removeEventListener('resize', update)
+    }
+  }, [isHome])
+
+  const overDarkHero = isHome && !scrolledPastHero
 
   const links = copy.nav.map(({ label, href }) => (
     <li key={href}>
@@ -66,6 +84,8 @@ export default function Header({ locale = 'en' }: HeaderProps) {
       data-theme="architecture"
       className={styles.headerBar}
       data-hidden="false"
+      data-over-dark={overDarkHero ? 'true' : 'false'}
+      data-fade-in={isHome ? 'true' : 'false'}
     >
       <div className={styles.origin}>
         <Link href={localizePath('/', locale)} className={styles.logo} aria-label={copy.logoLabel}>Raúl Mermans</Link>

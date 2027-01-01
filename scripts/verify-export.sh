@@ -73,7 +73,7 @@ assert_file out/services/desarrollo-web/index.html
 
 assert_contains out/en/index.html "Raúl Mermans"
 assert_contains out/en/index.html "Applied AI"
-for anchor in work services photography contact; do
+for anchor in work services contact; do
   assert_contains out/en/index.html "id=\"$anchor\""
   assert_contains out/index.html "id=\"$anchor\""
 done
@@ -105,21 +105,12 @@ assert_file out/en/case-studies/cortex-aion/index.html
 assert_file out/case-studies/applied-ai-operations/index.html
 assert_file out/en/case-studies/applied-ai-operations/index.html
 
-assert_contains out/en/case-studies/index.html "View case study: AI Sports Campaign"
-assert_contains out/en/case-studies/index.html "View case study: BlogAgent"
-assert_contains out/en/case-studies/index.html "View case study: Relay"
 assert_contains out/en/case-studies/index.html "View case study: IRIS"
 assert_contains out/en/case-studies/index.html "View case study: Local AI Coding Agent"
 assert_contains out/en/case-studies/index.html "View case study: HALO Control"
 assert_contains out/en/case-studies/index.html "View case study: DemandOS"
 assert_contains out/en/case-studies/index.html "View case study: OpsTwin"
-assert_contains out/en/case-studies/index.html "View case study: SearchSignal"
-assert_contains out/en/case-studies/index.html "View case study: DataBrief AI"
-assert_contains out/en/case-studies/index.html "View case study: Website Audit Agent"
-assert_contains out/en/case-studies/index.html "View case study: Campaign Sandbox"
-assert_contains out/case-studies/index.html "Ver caso de estudio: Campaña deportiva con IA"
-assert_contains out/case-studies/index.html "Ver caso de estudio: BlogAgent"
-assert_contains out/case-studies/index.html "Ver caso de estudio: Relay"
+assert_contains out/en/case-studies/index.html "View case study: Remoria"
 
 assert_contains out/en/case-studies/blogagent/index.html "reviewer veto before publication"
 assert_contains out/case-studies/blogagent/index.html "poder de veto antes de publicar"
@@ -173,19 +164,7 @@ const caseStudySlugs = [
   'opstwin',
   'local-ai-coding-agent',
   'demandos',
-  'searchsignal',
-  'data-brief-ai',
-  'relay',
-  'website-auditor',
-  'campaign-sandbox',
-  'campaign-pulse',
-  'benchmark-dashboard',
-  'blogagent',
-  'territoryops-spain',
-  'ai-sports',
   'remoria',
-  'raul-portfolio',
-  'bi-notebook-lab',
 ]
 
 assertCaseStudyLinkOrder(
