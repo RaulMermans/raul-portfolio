@@ -109,6 +109,15 @@ export default function CaseStudiesPage() {
   }, [visibleStudies.length])
 
   useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'ArrowRight') scrollToIndex(activeIndex + 1)
+      if (e.key === 'ArrowLeft') scrollToIndex(activeIndex - 1)
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [activeIndex, scrollToIndex])
+
+  useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return
       if (e.key === 'ArrowRight') scrollToIndex(activeIndex + 1)

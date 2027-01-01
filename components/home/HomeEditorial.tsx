@@ -4,7 +4,7 @@ import dynamic from 'next/dynamic'
 import Image from 'next/image'
 import Link from 'next/link'
 import { useRef, useState } from 'react'
-import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
+import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
 import { FLAGSHIPS, STAGES, getSystem, getSystemHref } from '@/data/living-architecture'
 import { KineticTitle } from '@/components/motion/KineticTitle'
 import { Magnetic } from '@/components/motion/Magnetic'
@@ -69,34 +69,6 @@ const COPY = {
         href: '/services/sistemas-de-marca',
       },
     ],
-    backgroundHeading: 'Trayectoria',
-    cvCta: 'Ver CV completo',
-    backgroundRows: [
-      {
-        org: 'Hammam Al Ándalus',
-        role: 'Ingeniero de IA aplicada',
-        detail: 'Arquitectura de plataforma interna de inteligencia operativa con IA en 5 dominios de negocio.',
-        period: '2026 — Actualidad',
-      },
-      {
-        org: 'Perfumerías Primor',
-        role: 'Especialista CRM, automatización y analítica',
-        detail: 'Automatización de ciclo de vida y campañas basadas en datos en 4 mercados (+8M usuarios).',
-        period: '2025 — 2026',
-      },
-      {
-        org: 'Open Source',
-        role: 'Contribuciones verificadas',
-        detail: 'Aportaciones aceptadas en OpenLIT (LangGraph), OpenJudge y Lemonade.',
-        period: '2025 — 2026',
-      },
-      {
-        org: 'Formación',
-        role: 'Máster en Big Data (UAX) · ADE Marketing (IE University)',
-        detail: 'Semestre de intercambio en University of Central Florida (UCF) · Beca IE High Potential.',
-        period: '2021 — 2027',
-      },
-    ],
     contactHeading: '¿Construimos algo juntos?',
     copyEmail: 'Copiar email',
     copiedEmail: 'Copiado ✓',
@@ -140,34 +112,6 @@ const COPY = {
         href: '/en/services/brand-systems',
       },
     ],
-    backgroundHeading: 'Background',
-    cvCta: 'Read full CV',
-    backgroundRows: [
-      {
-        org: 'Hammam Al Ándalus',
-        role: 'Applied AI Engineer',
-        detail: 'Architecting an internal AI operational intelligence platform across 5 business domains.',
-        period: '2026 — Present',
-      },
-      {
-        org: 'Perfumerías Primor',
-        role: 'CRM Automation & Analytics Specialist',
-        detail: 'Data-driven lifecycle automation across 4 European markets (8M+ user base).',
-        period: '2025 — 2026',
-      },
-      {
-        org: 'Open Source',
-        role: 'Verified Contributions',
-        detail: 'Accepted contributions in OpenLIT (LangGraph), OpenJudge, and Lemonade.',
-        period: '2025 — 2026',
-      },
-      {
-        org: 'Education',
-        role: 'MSc Big Data (UAX) · BBA Marketing (IE University)',
-        detail: 'Exchange semester at University of Central Florida (UCF) · IE High Potential Award.',
-        period: '2021 — 2027',
-      },
-    ],
     contactHeading: 'Let’s build something together.',
     copyEmail: 'Copy email',
     copiedEmail: 'Copied ✓',
@@ -189,9 +133,9 @@ export default function HomeEditorial({ locale }: { locale: Locale }) {
     target: heroRef,
     offset: ['start start', 'end start'],
   })
-  const heroTextY = useTransform(heroScroll, [0, 1], [0, 72])
-  const heroTextScale = useTransform(heroScroll, [0, 1], [1, 0.94])
-  const heroTextOpacity = useTransform(heroScroll, [0, 0.85], [1, 0.15])
+  const heroTextY = useTransform(heroScroll, [0, 1], [0, 90])
+  const heroTextScale = useTransform(heroScroll, [0, 1], [1, 0.91])
+  const heroTextOpacity = useTransform(heroScroll, [0, 0.85], [1, 0.12])
 
   const handleCopyEmail = async () => {
     try {
@@ -207,7 +151,7 @@ export default function HomeEditorial({ locale }: { locale: Locale }) {
 
   return (
     <div className={styles.page}>
-      {/* 1. Full-Viewport (100svh) Sculptural Minimalism WebGL Hero */}
+      {/* 1. Full-Viewport (100svh) Iridescent Chrome Sculpture Hero */}
       <section ref={heroRef} className={styles.heroFull} aria-label="Raúl Mermans">
         <HeroWebGLStage mode="minimal" />
 
@@ -248,9 +192,15 @@ export default function HomeEditorial({ locale }: { locale: Locale }) {
       {/* 2. Selected Work — Architectural Rise over Dark Stage */}
       <section id="work" className={styles.workBand} aria-labelledby="work-heading">
         <div className={styles.container}>
-          <header className={styles.centeredHead}>
+          <motion.header
+            className={styles.centeredHead}
+            initial={prefersReduced ? false : { y: 24 }}
+            whileInView={{ y: 0 }}
+            viewport={{ once: true, amount: 0.4 }}
+            transition={{ duration: 0.7, ease: EASE_EXPO }}
+          >
             <h2 id="work-heading">{c.workHeading}</h2>
-          </header>
+          </motion.header>
 
           <div className={styles.projectGrid}>
             {FLAGSHIPS.map((item, idx) => {
@@ -266,8 +216,8 @@ export default function HomeEditorial({ locale }: { locale: Locale }) {
                   <Link href={localizePath(dest.href, locale)} className={styles.projectMediaLink}>
                     <ScrollRevealPlate
                       className={idx === 0 ? `${styles.projectMedia} ${styles.projectMediaHero}` : styles.projectMedia}
-                      scaleFrom={1.03}
-                      yRange={[10, -10]}
+                      scaleFrom={1.04}
+                      yRange={[16, -16]}
                     >
                       {flow.length > 0 && (
                         <div className={styles.mechanismBar} aria-hidden="true">
@@ -316,12 +266,18 @@ export default function HomeEditorial({ locale }: { locale: Locale }) {
         </div>
       </section>
 
-      {/* 3. Interactive Dark Studio Services Showcase — Original Schematics & Business Copy */}
+      {/* 3. Interactive Dark Studio Services Showcase — Rich Descriptive Scenes */}
       <section id="services" className={styles.servicesBand} aria-labelledby="services-heading">
         <div className={styles.container}>
-          <header className={styles.centeredHeadDark}>
+          <motion.header
+            className={styles.centeredHeadDark}
+            initial={prefersReduced ? false : { y: 24 }}
+            whileInView={{ y: 0 }}
+            viewport={{ once: true, amount: 0.4 }}
+            transition={{ duration: 0.7, ease: EASE_EXPO }}
+          >
             <h2 id="services-heading">{c.servicesHeading}</h2>
-          </header>
+          </motion.header>
 
           <div className={styles.servicesLayout}>
             <div className={styles.servicesRail} role="tablist" aria-label={c.servicesHeading}>
@@ -350,30 +306,35 @@ export default function HomeEditorial({ locale }: { locale: Locale }) {
 
             <div className={styles.servicePanel}>
               <div className={styles.servicePreviewBox}>
-                {c.services.map((service, idx) => (
-                  <div
-                    key={service.href}
-                    className={
-                      idx === activeService
-                        ? `${styles.serviceVisualLayer} ${styles.serviceVisualLayerActive}`
-                        : styles.serviceVisualLayer
-                    }
-                    aria-hidden={idx !== activeService}
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={currentService.href}
+                    className={styles.serviceVisualStage}
+                    initial={prefersReduced ? false : { opacity: 0, y: 14, scale: 0.985 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    exit={prefersReduced ? undefined : { opacity: 0, y: -10, scale: 0.99 }}
+                    transition={{ duration: 0.32, ease: EASE_EXPO }}
                   >
-                    {'preview' in service && service.preview ? (
-                      <Image
-                        src={service.preview}
-                        alt={service.title}
-                        fill
-                        loading="eager"
-                        sizes="(max-width: 960px) 100vw, 48vw"
-                        style={{ objectFit: 'cover', borderRadius: '10px' }}
-                      />
+                    {'preview' in currentService && currentService.preview ? (
+                      <div className={styles.servicePhotoWrap}>
+                        <Image
+                          src={currentService.preview}
+                          alt={currentService.title}
+                          fill
+                          loading="eager"
+                          sizes="(max-width: 960px) 100vw, 48vw"
+                          style={{ objectFit: 'cover' }}
+                        />
+                        <div className={styles.servicePhotoCaption}>
+                          <span>GEIST · NEXT.JS · WCAG AA</span>
+                          <span>100 / 100</span>
+                        </div>
+                      </div>
                     ) : (
-                      <ServiceDiagramVisual index={idx} locale={locale} />
+                      <ServiceDiagramVisual index={activeService} locale={locale} />
                     )}
-                  </div>
-                ))}
+                  </motion.div>
+                </AnimatePresence>
               </div>
 
               <div className={styles.servicePanelFooter}>
@@ -392,34 +353,15 @@ export default function HomeEditorial({ locale }: { locale: Locale }) {
         </div>
       </section>
 
-      {/* 4. Compact Editorial Background Strip (WP7) */}
-      <section id="background" className={styles.backgroundBand} aria-labelledby="background-heading">
-        <div className={styles.container}>
-          <div className={styles.backgroundHead}>
-            <h2 id="background-heading">{c.backgroundHeading}</h2>
-            <Link href={localizePath('/cv', locale)} className={styles.backgroundCvLink}>
-              {c.cvCta} →
-            </Link>
-          </div>
-
-          <ul className={styles.backgroundList}>
-            {c.backgroundRows.map((row) => (
-              <li key={row.org} className={styles.backgroundRow}>
-                <strong className={styles.backgroundOrg}>{row.org}</strong>
-                <div className={styles.backgroundBody}>
-                  <span className={styles.backgroundRole}>{row.role}</span>
-                  <span className={styles.backgroundDetail}>{row.detail}</span>
-                </div>
-                <span className={styles.backgroundPeriod}>{row.period}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      {/* 5. Monumental High-Contrast Contact CTA */}
+      {/* 4. Monumental High-Contrast Contact CTA */}
       <section id="contact" className={styles.contactStage} aria-labelledby="contact-heading">
-        <div className={styles.contactInner}>
+        <motion.div
+          className={styles.contactInner}
+          initial={prefersReduced ? false : { y: 28 }}
+          whileInView={{ y: 0 }}
+          viewport={{ once: true, amount: 0.35 }}
+          transition={{ duration: 0.75, ease: EASE_EXPO }}
+        >
           <h2 id="contact-heading" className={styles.contactHeadline}>{c.contactHeading}</h2>
 
           <div className={styles.contactCtaRow}>
@@ -442,7 +384,7 @@ export default function HomeEditorial({ locale }: { locale: Locale }) {
             <Link href={localizePath('/photography', locale)}>{c.photoLink}</Link>
             <Link href={localizePath('/about', locale)}>{c.aboutLink}</Link>
           </nav>
-        </div>
+        </motion.div>
       </section>
     </div>
   )

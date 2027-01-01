@@ -352,21 +352,43 @@
 
 .servicePreviewBox {
   position: relative;
-  min-height: 22rem;
+  min-height: 23.5rem;
+  padding: 1.25rem;
   background: #0d0f14;
+  display: grid;
 }
 
-.serviceVisualLayer {
+.serviceVisualStage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 21rem;
+}
+
+.servicePhotoWrap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 21rem;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.servicePhotoCaption {
   position: absolute;
-  inset: 1.25rem;
-  opacity: 0;
-  transform: scale(1.03);
-  transition: opacity 0.4s var(--ease-craft), transform 0.5s var(--ease-craft);
-}
-
-.serviceVisualLayerActive {
-  opacity: 1;
-  transform: scale(1);
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.8rem 1rem;
+  background: linear-gradient(to top, rgba(9, 10, 13, 0.88), rgba(9, 10, 13, 0));
+  font-family: var(--font-code);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  color: rgba(248, 248, 246, 0.88);
 }
 
 .servicePanelFooter {
@@ -533,104 +555,11 @@
   }
 }
 
-/* 4. Compact Editorial Background Strip (WP7) */
-.backgroundBand {
-  min-height: auto;
-  padding: clamp(4.5rem, 8vh, 6.5rem) 0;
-  background: var(--bg);
-  border-bottom: 1px solid var(--hairline);
-}
-
-.backgroundHead {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 1rem;
-  margin-bottom: 2rem;
-}
-
-.backgroundHead h2 {
-  margin: 0;
-  color: var(--ink);
-  font-family: var(--font-ui) !important;
-  font-size: clamp(1.75rem, 3vw, 2.4rem);
-  font-weight: 500 !important;
-  letter-spacing: -0.04em !important;
-  line-height: 1.05 !important;
-}
-
-.backgroundCvLink {
-  color: var(--ink);
-  font-size: 0.92rem;
-  font-weight: 500;
-  text-decoration: none;
-  border-bottom: 1px solid rgba(14, 15, 18, 0.28);
-  padding-bottom: 2px;
-  transition: border-color 0.2s var(--ease-craft);
-}
-
-.backgroundCvLink:hover,
-.backgroundCvLink:focus-visible {
-  border-bottom-color: var(--ink);
-}
-
-.backgroundList {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  border-top: 1px solid var(--hairline);
-}
-
-.backgroundRow {
-  display: grid;
-  grid-template-columns: minmax(11rem, 15rem) minmax(0, 1fr) auto;
-  align-items: baseline;
-  gap: 0.5rem 2rem;
-  padding: 1.2rem 0;
-  border-bottom: 1px solid var(--hairline);
-}
-
-.backgroundOrg {
-  color: var(--ink);
-  font-size: 0.98rem;
-  font-weight: 500;
-  letter-spacing: -0.015em;
-}
-
-.backgroundBody {
-  display: grid;
-  gap: 0.2rem;
-}
-
-.backgroundRole {
-  color: var(--ink);
-  font-size: 0.95rem;
-  font-weight: 500;
-}
-
-.backgroundDetail {
-  color: var(--ink-soft);
-  font-size: 0.88rem;
-  line-height: 1.5;
-}
-
-.backgroundPeriod {
-  color: var(--ink-muted);
-  font-family: var(--font-code);
-  font-size: 0.78rem;
-  white-space: nowrap;
-}
-
 @media (max-width: 900px) {
   .projectGrid {
     grid-template-columns: minmax(0, 1fr);
   }
   .projectMediaHero { aspect-ratio: 16 / 10; }
-  .backgroundRow {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0.35rem;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

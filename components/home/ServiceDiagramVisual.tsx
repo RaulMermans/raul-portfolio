@@ -1,110 +1,172 @@
 'use client'
 
+import { motion, useReducedMotion } from 'framer-motion'
 import type { Locale } from '@/lib/i18n'
+import styles from './ServiceDiagramVisual.module.css'
 
 /**
- * Original architectural schematic visuals for Services 01–03.
- * Replaces duplicated flagship dashboard screenshots with clear,
- * business-legible system diagrams (Sprint 09 WP3 & WP6).
+ * Rich, descriptive, interactive-feeling dark editorial UI scenes for Services 01–03.
+ * Visually communicates each capability at a glance without duplicating flagship dashboards.
  */
 export function ServiceDiagramVisual({ index, locale }: { index: number; locale: Locale }) {
   const es = locale === 'es'
+  const prefersReduced = useReducedMotion()
+  const t = prefersReduced ? { duration: 0 } : { duration: 0.45, ease: [0.16, 1, 0.3, 1] as const }
 
   if (index === 0) {
-    // 01 — Applied AI Solutions: Request -> Bounded Agent -> Verification -> Safe Output
+    // 01 — Applied AI Solutions: Live Bounded Agent Console & Verification Scene
+    const steps = es
+      ? [
+          { code: '01', name: 'Recuperar contexto interno', meta: '0.14s · 3 fuentes', ok: true },
+          { code: '02', name: 'Comprobar reglas y límites', meta: 'Política ✓', ok: true },
+          { code: '03', name: 'Validar salida antes de enviar', meta: '5/5 pruebas', ok: true },
+        ]
+      : [
+          { code: '01', name: 'Retrieve internal context', meta: '0.14s · 3 sources', ok: true },
+          { code: '02', name: 'Check policy & guardrails', meta: 'Policy ✓', ok: true },
+          { code: '03', name: 'Verify output before release', meta: '5/5 checks', ok: true },
+        ]
+
     return (
-      <svg viewBox="0 0 640 340" width="100%" height="100%" role="img" aria-label={es ? 'Flujo de solución de IA acotada' : 'Bounded AI solution flow'}>
-        <defs>
-          <pattern id="s0-grid" width="32" height="32" patternUnits="userSpaceOnUse">
-            <path d="M 32 0 L 0 0 0 32" fill="none" stroke="rgba(255,255,255,0.04)" strokeWidth="1" />
-          </pattern>
-        </defs>
-        <rect width="640" height="340" fill="url(#s0-grid)" />
-        <line x1="150" y1="170" x2="225" y2="170" stroke="rgba(255,255,255,0.28)" strokeWidth="1.5" />
-        <line x1="395" y1="170" x2="470" y2="170" stroke="rgba(255,255,255,0.28)" strokeWidth="1.5" />
+      <div className={styles.scene} role="img" aria-label={es ? 'Escena de agente de IA acotado con verificación' : 'Bounded AI agent scene with verification'}>
+        <div className={styles.windowChrome}>
+          <span className={styles.chromeDot} />
+          <span className={styles.chromeDot} />
+          <span className={styles.chromeDot} />
+          <span className={styles.chromeTitle}>{es ? 'AGENTE ACOTADO · EJECUCIÓN VERIFICADA' : 'BOUNDED AGENT · VERIFIED RUN'}</span>
+        </div>
 
-        <rect x="44" y="132" width="106" height="76" rx="10" fill="#13161d" stroke="rgba(255,255,255,0.18)" />
-        <text x="97" y="164" textAnchor="middle" fill="rgba(255,255,255,0.5)" fontSize="10" fontFamily="var(--font-code)">01 · INPUT</text>
-        <text x="97" y="186" textAnchor="middle" fill="#ffffff" fontSize="13" fontWeight="500" fontFamily="var(--font-ui)">{es ? 'Tarea real' : 'Team task'}</text>
+        <div className={styles.promptBar}>
+          <span className={styles.promptTag}>{es ? 'SOLICITUD' : 'REQUEST'}</span>
+          <span className={styles.promptText}>
+            {es ? '“Resume incidencias de la semana y prepara plan de acción.”' : '“Summarize weekly incidents and draft an action plan.”'}
+          </span>
+        </div>
 
-        <rect x="225" y="106" width="170" height="128" rx="12" fill="#191d27" stroke="rgba(255,255,255,0.45)" />
-        <text x="310" y="140" textAnchor="middle" fill="rgba(255,255,255,0.55)" fontSize="10" fontFamily="var(--font-code)">02 · GUARDRAILS</text>
-        <text x="310" y="168" textAnchor="middle" fill="#ffffff" fontSize="15" fontWeight="500" fontFamily="var(--font-ui)">{es ? 'Agente acotado' : 'Bounded agent'}</text>
-        <rect x="247" y="188" width="126" height="26" rx="6" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.14)" />
-        <text x="310" y="205" textAnchor="middle" fill="rgba(248,248,246,0.82)" fontSize="11" fontFamily="var(--font-code)">{es ? 'Reglas + Evaluación' : 'Rules + Eval gate'}</text>
+        <div className={styles.traceList}>
+          {steps.map((s, i) => (
+            <motion.div
+              key={s.code}
+              className={styles.traceRow}
+              initial={prefersReduced ? false : { opacity: 0, x: -10 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ ...t, delay: i * 0.08 }}
+            >
+              <span className={styles.traceIdx}>{s.code}</span>
+              <span className={styles.traceName}>{s.name}</span>
+              <span className={styles.traceBadge}>{s.meta}</span>
+            </motion.div>
+          ))}
+        </div>
 
-        <rect x="470" y="132" width="126" height="76" rx="10" fill="#13161d" stroke="rgba(167,243,208,0.45)" />
-        <text x="533" y="164" textAnchor="middle" fill="#a7f3d0" fontSize="10" fontFamily="var(--font-code)">03 · VERIFIED</text>
-        <text x="533" y="186" textAnchor="middle" fill="#ffffff" fontSize="13" fontWeight="500" fontFamily="var(--font-ui)">{es ? 'Resultado fiable' : 'Reliable output'}</text>
-      </svg>
+        <div className={styles.outputFooter}>
+          <span className={styles.pulseDot} />
+          <span>{es ? 'Resultado listo con trazabilidad completa' : 'Verified output ready with full audit trace'}</span>
+        </div>
+      </div>
     )
   }
 
   if (index === 1) {
-    // 02 — Data & BI: Fragmented Sources -> Validation -> Single Governed Metric
+    // 02 — Data & BI: Reconciled KPI + Live Area Sparkline + Quarantine Gate
     return (
-      <svg viewBox="0 0 640 340" width="100%" height="100%" role="img" aria-label={es ? 'Pipeline de datos a métricas fiables' : 'Data pipeline to reliable metrics'}>
-        <defs>
-          <pattern id="s1-grid" width="32" height="32" patternUnits="userSpaceOnUse">
-            <path d="M 32 0 L 0 0 0 32" fill="none" stroke="rgba(255,255,255,0.04)" strokeWidth="1" />
-          </pattern>
-        </defs>
-        <rect width="640" height="340" fill="url(#s1-grid)" />
-        <path d="M 164 98 C 210 98, 210 170, 246 170" fill="none" stroke="rgba(255,255,255,0.24)" strokeWidth="1.5" />
-        <path d="M 164 170 L 246 170" fill="none" stroke="rgba(255,255,255,0.24)" strokeWidth="1.5" />
-        <path d="M 164 242 C 210 242, 210 170, 246 170" fill="none" stroke="rgba(255,255,255,0.24)" strokeWidth="1.5" />
-        <line x1="398" y1="170" x2="454" y2="170" stroke="rgba(255,255,255,0.3)" strokeWidth="1.5" />
+      <div className={styles.scene} role="img" aria-label={es ? 'Escena de reconciliación de datos y métricas fiables' : 'Data reconciliation and trusted metrics scene'}>
+        <div className={styles.windowChrome}>
+          <span className={styles.chromeDot} />
+          <span className={styles.chromeDot} />
+          <span className={styles.chromeDot} />
+          <span className={styles.chromeTitle}>{es ? 'INTELIGENCIA DE NEGOCIO · MÉTRICA CONCILIADA' : 'DECISION INTELLIGENCE · RECONCILED KPI'}</span>
+        </div>
 
-        {[
-          { y: 74, label: 'CRM / Ventas' },
-          { y: 146, label: 'ERP / Finanzas' },
-          { y: 218, label: es ? 'Hojas y APIs' : 'Sheets & APIs' },
-        ].map((s) => (
-          <g key={s.y}>
-            <rect x="44" y={s.y} width="120" height="48" rx="8" fill="#13161d" stroke="rgba(255,255,255,0.16)" />
-            <text x="104" y={s.y + 29} textAnchor="middle" fill="rgba(248,248,246,0.85)" fontSize="12" fontFamily="var(--font-ui)">{s.label}</text>
-          </g>
-        ))}
+        <div className={styles.kpiTop}>
+          <div>
+            <span className={styles.kpiLabel}>{es ? 'INGRESOS NETOS CONCILIADOS' : 'RECONCILED NET REVENUE'}</span>
+            <div className={styles.kpiValueRow}>
+              <strong className={styles.kpiNumber}>€1,48M</strong>
+              <span className={styles.kpiDelta}>+14,2%</span>
+            </div>
+          </div>
+          <div className={styles.sourcePills}>
+            <span>CRM ✓</span>
+            <span>ERP ✓</span>
+            <span>POS ✓</span>
+          </div>
+        </div>
 
-        <rect x="246" y="122" width="152" height="96" rx="12" fill="#191d27" stroke="rgba(255,255,255,0.4)" />
-        <text x="322" y="158" textAnchor="middle" fill="rgba(255,255,255,0.52)" fontSize="10" fontFamily="var(--font-code)">{es ? 'CONTROL' : 'QUALITY GATE'}</text>
-        <text x="322" y="182" textAnchor="middle" fill="#ffffff" fontSize="14" fontWeight="500" fontFamily="var(--font-ui)">{es ? 'Limpieza y control' : 'Clean & reconcile'}</text>
+        <div className={styles.chartWrap}>
+          <svg viewBox="0 0 460 110" width="100%" height="100%" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="kpi-fill" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor="rgba(110, 231, 183, 0.28)" />
+                <stop offset="100%" stopColor="rgba(110, 231, 183, 0)" />
+              </linearGradient>
+            </defs>
+            <path d="M 0 92 C 55 86, 95 72, 150 68 C 210 64, 255 44, 315 36 C 370 28, 415 18, 460 12 L 460 110 L 0 110 Z" fill="url(#kpi-fill)" />
+            <motion.path
+              d="M 0 92 C 55 86, 95 72, 150 68 C 210 64, 255 44, 315 36 C 370 28, 415 18, 460 12"
+              fill="none"
+              stroke="#6ee7b7"
+              strokeWidth="2.5"
+              initial={prefersReduced ? false : { pathLength: 0 }}
+              animate={{ pathLength: 1 }}
+              transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+            />
+          </svg>
+        </div>
 
-        <rect x="454" y="114" width="142" height="112" rx="12" fill="#13161d" stroke="rgba(167,243,208,0.42)" />
-        <text x="525" y="148" textAnchor="middle" fill="#a7f3d0" fontSize="10" fontFamily="var(--font-code)">{es ? 'DECISIÓN' : 'DECISION'}</text>
-        <text x="525" y="176" textAnchor="middle" fill="#ffffff" fontSize="15" fontWeight="500" fontFamily="var(--font-ui)">{es ? 'Métricas claras' : 'Trusted KPIs'}</text>
-        <text x="525" y="200" textAnchor="middle" fill="rgba(255,255,255,0.62)" fontSize="11" fontFamily="var(--font-code)">100% trazable</text>
-      </svg>
+        <div className={styles.outputFooter}>
+          <span className={styles.pulseDot} />
+          <span>{es ? '2 duplicados apartados en cuarentena · 100% trazable al bruto' : '2 duplicates quarantined · 100% traceable to raw records'}</span>
+        </div>
+      </div>
     )
   }
 
-  // 03 — Process Automation & Integration: Trigger -> AI Draft -> Human Approval -> Sync
+  // 03 — Process Automation & Integration: Human Approval Gate & Multi-System Sync
   return (
-    <svg viewBox="0 0 640 340" width="100%" height="100%" role="img" aria-label={es ? 'Flujo de automatización con aprobación humana' : 'Automation flow with human approval'}>
-      <defs>
-        <pattern id="s2-grid" width="32" height="32" patternUnits="userSpaceOnUse">
-          <path d="M 32 0 L 0 0 0 32" fill="none" stroke="rgba(255,255,255,0.04)" strokeWidth="1" />
-        </pattern>
-      </defs>
-      <rect width="640" height="340" fill="url(#s2-grid)" />
-      <line x1="154" y1="170" x2="202" y2="170" stroke="rgba(255,255,255,0.26)" strokeWidth="1.5" />
-      <line x1="322" y1="170" x2="370" y2="170" stroke="rgba(255,255,255,0.26)" strokeWidth="1.5" />
-      <line x1="490" y1="170" x2="528" y2="170" stroke="rgba(167,243,208,0.45)" strokeWidth="1.5" />
+    <div className={styles.scene} role="img" aria-label={es ? 'Escena de automatización con aprobación humana' : 'Process automation with human approval scene'}>
+      <div className={styles.windowChrome}>
+        <span className={styles.chromeDot} />
+        <span className={styles.chromeDot} />
+        <span className={styles.chromeDot} />
+        <span className={styles.chromeTitle}>{es ? 'AUTOMATIZACIÓN · SUPERVISIÓN HUMANA' : 'AUTOMATION · HUMAN SIGN-OFF'}</span>
+      </div>
 
-      <rect x="40" y="136" width="114" height="68" rx="10" fill="#13161d" stroke="rgba(255,255,255,0.16)" />
-      <text x="97" y="165" textAnchor="middle" fill="rgba(255,255,255,0.5)" fontSize="10" fontFamily="var(--font-code)">EVENTO</text>
-      <text x="97" y="186" textAnchor="middle" fill="#ffffff" fontSize="12.5" fontWeight="500" fontFamily="var(--font-ui)">CRM / Email</text>
+      <div className={styles.approvalCard}>
+        <div className={styles.approvalHead}>
+          <span className={styles.approvalId}>RUN #4821</span>
+          <span className={styles.approvalStatus}>{es ? 'APROBADO POR OPERACIONES' : 'APPROVED BY OPS'}</span>
+        </div>
+        <div className={styles.diffRow}>
+          <span className={styles.diffOld}>{es ? 'Manual · 4 hojas' : 'Manual · 4 sheets'}</span>
+          <span className={styles.diffArrow}>→</span>
+          <span className={styles.diffNew}>{es ? 'Sincronizado en 1 clic' : 'Synced in 1 click'}</span>
+        </div>
+      </div>
 
-      <rect x="202" y="136" width="120" height="68" rx="10" fill="#13161d" stroke="rgba(255,255,255,0.24)" />
-      <text x="262" y="165" textAnchor="middle" fill="rgba(255,255,255,0.5)" fontSize="10" fontFamily="var(--font-code)">BORRADOR</text>
-      <text x="262" y="186" textAnchor="middle" fill="#ffffff" fontSize="12.5" fontWeight="500" fontFamily="var(--font-ui)">{es ? 'Propuesta IA' : 'AI Draft'}</text>
+      <div className={styles.syncTargets}>
+        {[
+          { name: 'CRM', state: es ? 'Actualizado' : 'Updated' },
+          { name: 'ERP', state: es ? 'Conciliado' : 'Reconciled' },
+          { name: 'Slack', state: es ? 'Notificado' : 'Notified' },
+        ].map((sys, i) => (
+          <motion.div
+            key={sys.name}
+            className={styles.syncNode}
+            initial={prefersReduced ? false : { opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ ...t, delay: i * 0.09 }}
+          >
+            <strong>{sys.name}</strong>
+            <span>✓ {sys.state}</span>
+          </motion.div>
+        ))}
+      </div>
 
-      <rect x="370" y="124" width="120" height="92" rx="12" fill="#191d27" stroke="#ffffff" strokeWidth="1.2" />
-      <text x="430" y="160" textAnchor="middle" fill="rgba(255,255,255,0.62)" fontSize="10" fontFamily="var(--font-code)">CONTROL</text>
-      <text x="430" y="185" textAnchor="middle" fill="#ffffff" fontSize="13" fontWeight="500" fontFamily="var(--font-ui)">{es ? 'Revisión humana' : 'Human sign-off'}</text>
-
-      <circle cx="564" cy="170" r="34" fill="#13161d" stroke="rgba(167,243,208,0.55)" strokeWidth="1.5" />
-      <text x="564" y="174" textAnchor="middle" fill="#a7f3d0" fontSize="12" fontWeight="600" fontFamily="var(--font-code)">SYNC ✓</text>
-    </svg>
+      <div className={styles.outputFooter}>
+        <span className={styles.pulseDot} />
+        <span>{es ? 'Cero escrituras sin aprobación · Registro de auditoría completo' : 'Zero unapproved writes · Full audit log'}</span>
+      </div>
+    </div>
   )
 }
