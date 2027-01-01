@@ -117,7 +117,7 @@ export default function Footer({ locale = 'en' }: FooterProps) {
         {/* Scroll-Driven Monumental Kinetic Wordmark */}
         <div className={styles.wordmarkStage}>
           <motion.p
-            className={styles.giantName}
+            className={`footer__giant-name ${styles.giantName}`}
             aria-label="Raúl Mermans"
             style={prefersReduced ? undefined : { y: wordmarkY }}
           >

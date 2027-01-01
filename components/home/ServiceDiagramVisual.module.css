@@ -31,7 +31,7 @@
   font-family: var(--font-code);
   font-size: 0.68rem;
   letter-spacing: 0.08em;
-  color: rgba(248, 248, 246, 0.5);
+  color: rgba(248, 248, 246, 0.72);
 }
 
 .promptBar {
@@ -47,7 +47,7 @@
   font-family: var(--font-code);
   font-size: 0.65rem;
   letter-spacing: 0.08em;
-  color: rgba(248, 248, 246, 0.52);
+  color: rgba(248, 248, 246, 0.72);
 }
 
 .promptText {
@@ -76,7 +76,7 @@
 .traceIdx {
   font-family: var(--font-code);
   font-size: 0.72rem;
-  color: rgba(248, 248, 246, 0.48);
+  color: rgba(248, 248, 246, 0.72);
 }
 
 .traceName {
@@ -103,7 +103,7 @@
   font-family: var(--font-code);
   font-size: 0.66rem;
   letter-spacing: 0.07em;
-  color: rgba(248, 248, 246, 0.54);
+  color: rgba(248, 248, 246, 0.72);
   margin-bottom: 0.25rem;
 }
 
@@ -169,7 +169,7 @@
 }
 
 .approvalId {
-  color: rgba(248, 248, 246, 0.55);
+  color: rgba(248, 248, 246, 0.72);
 }
 
 .approvalStatus {
@@ -185,7 +185,7 @@
 }
 
 .diffOld {
-  color: rgba(248, 248, 246, 0.48);
+  color: rgba(248, 248, 246, 0.7);
   text-decoration: line-through;
 }
 
