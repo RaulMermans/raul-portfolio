@@ -9,6 +9,7 @@ import CaseStudyMiniNav from '@/components/case-studies/CaseStudyMiniNav'
 import CaseStudyNext from '@/components/case-studies/CaseStudyNext'
 import { CaseStudyHeroLabel } from '@/components/case-studies/CommercialCaseStudySections'
 import FlagshipArchitectureVisual from '@/components/case-studies/FlagshipArchitectures'
+import ReeprovStoryStepper from '@/components/case-studies/ReeprovStoryStepper'
 import { getDomain } from '@/data/living-architecture'
 import { getPresentationFamilyForProject } from '@/data/portfolio-experience'
 import { type FlagshipEvidenceId, STAGES, getProjectEvidence } from '@/data/project-evidence'
@@ -43,9 +44,9 @@ const labels = {
     lastVerified: 'Last verified',
     repository: 'View repository',
     demo: 'Open live prototype',
-    inArchitecture: 'See in Living Architecture',
+    inArchitecture: 'Back to selected work',
     navLabel: 'Case study sections',
-    domainRoleTitle: 'Role in the Living Architecture',
+    domainRoleTitle: 'System scope',
   },
   es: {
     verified: 'Verificado',
@@ -64,9 +65,9 @@ const labels = {
     lastVerified: 'Última verificación',
     repository: 'Ver repositorio',
     demo: 'Abrir prototipo en vivo',
-    inArchitecture: 'Ver en Living Architecture',
+    inArchitecture: 'Volver a proyectos',
     navLabel: 'Secciones del caso',
-    domainRoleTitle: 'Papel en Living Architecture',
+    domainRoleTitle: 'Ámbito del sistema',
   },
 } as const
 
@@ -116,7 +117,7 @@ export default function FlagshipCaseStudy({ id }: { id: FlagshipEvidenceId }) {
               <ul className={styles.domainList}>
                 {record.domains.map((domainId) => (
                   <li key={domainId}>
-                    <Link href={`${localizePath('/', locale)}#domain-${domainId}`}>
+                    <Link href={localizePath('/case-studies', locale)}>
                       {getDomain(domainId).name[locale]}
                     </Link>
                   </li>
@@ -196,6 +197,7 @@ export default function FlagshipCaseStudy({ id }: { id: FlagshipEvidenceId }) {
               <h2 id="architecture-title">{c.architecture}</h2>
             </div>
             <FlagshipArchitectureVisual id={id} locale={locale} />
+            {id === 'reeprov' && <ReeprovStoryStepper locale={locale} />}
           </div>
         </section>
 

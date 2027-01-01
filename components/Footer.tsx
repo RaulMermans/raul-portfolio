@@ -93,7 +93,7 @@ export default function Footer({ locale = 'en' }: FooterProps) {
           </p>
 
           <div className="footer__poster-bar">
-            <span>{isSpanish ? 'Madrid · Sistemas de IA, producto y fotografía' : 'Madrid · AI systems, product software, and photography'}</span>
+            <span>{isSpanish ? 'Málaga, España · IA aplicada, producto y fotografía' : 'Málaga, Spain · Applied AI, product engineering, and photography'}</span>
             <div className="footer__poster-legal">
               <Link href={localizePath('/privacy', locale)}>{copy.privacy}</Link>
               <Link href={localizePath('/terms', locale)}>{copy.terms}</Link>

@@ -1,98 +1,179 @@
 'use client'
 
+import dynamic from 'next/dynamic'
 import Image from 'next/image'
 import Link from 'next/link'
 import { useState } from 'react'
-import { FLAGSHIPS, STAGES, SUPPORTING_SYSTEMS, getSystem, getSystemHref } from '@/data/living-architecture'
-import { CursorPreview } from '@/components/motion/CursorPreview'
-import { InView } from '@/components/motion/InView'
+import { motion, useReducedMotion } from 'framer-motion'
+import { FLAGSHIPS, STAGES, getSystem, getSystemHref } from '@/data/living-architecture'
 import { KineticTitle } from '@/components/motion/KineticTitle'
-import { ScrollProgress } from '@/components/motion/ScrollProgress'
+import { Magnetic } from '@/components/motion/Magnetic'
+import { ScrollRevealPlate } from '@/components/motion/ScrollRevealPlate'
+import { GITHUB_URL, LINKEDIN_URL, PUBLIC_CONTACT_EMAIL, PUBLIC_CONTACT_MAILTO } from '@/lib/contact'
 import { type Locale, localizePath } from '@/lib/i18n'
 import styles from './HomeEditorial.module.css'
 
+const HeroWebGLStage = dynamic(() => import('./HeroWebGLStage'), { ssr: false })
+
 const COPY = {
   es: {
-    eyebrow: 'Madrid · Ingeniería de IA aplicada, producto y fotografía',
-    tagline: 'Sistemas de IA aplicada, software de producto y dirección visual.',
-    scrollLabel: 'Scroll',
+    heroSub: 'IA aplicada · Producto · Dirección visual',
     workHeading: 'Proyectos',
-    workIntro: 'Sistemas construidos y documentados en su estado real.',
-    archiveHeading: 'Archivo técnico',
-    allCases: 'Ver todos',
-    photoHeading: 'Fotografía',
-    photoIntro: 'Arquitectura, costa y paisaje en Fujifilm.',
-    allPhotos: 'Ver todas las series',
-    photoTitles: ['Madrid · Arquitectura', 'Ait Benhaddou · Paisaje', 'Mediterráneo · Costa', 'Cúpula · Arquitectura'],
+    allCases: 'Ver todos los proyectos',
+    servicesHeading: 'Servicios',
+    serviceCta: 'Explorar servicio',
+    services: [
+      {
+        index: '01',
+        title: 'Sistemas y aplicaciones de IA',
+        short: 'Agentes acotados, evaluación determinista y prototipos funcionales.',
+        deliverables: ['Arquitectura de agentes y límites', 'Suites de evaluación y replay', 'Prototipo en producción controlada'],
+        preview: FLAGSHIPS[0].image.src,
+        href: '/services/prototipos-producto-ia',
+      },
+      {
+        index: '02',
+        title: 'Datos e inteligencia de negocio',
+        short: 'Pipelines trazables, cuarentena de calidad y métricas gobernadas.',
+        deliverables: ['Modelado semántico de métricas', 'Validación y cuarentena de datos', 'Analítica ligada a evidencia'],
+        preview: FLAGSHIPS[1].image.src,
+        href: '/services/automatizacion-creativa',
+      },
+      {
+        index: '03',
+        title: 'Automatización e integración',
+        short: 'IA conectada a operaciones reales, APIs y herramientas internas.',
+        deliverables: ['Flujos con aprobación humana', 'Integración REST / ERP / CRM', 'Auditoría y trazabilidad completa'],
+        preview: FLAGSHIPS[2].image.src,
+        href: '/services/integraciones-ia',
+      },
+      {
+        index: '04',
+        title: 'Marca y producto web',
+        short: 'Dirección visual, interfaz editorial e ingeniería frontend.',
+        deliverables: ['Sistema visual y tipografía', 'Interfaces interactivas en Next.js', 'Rendimiento y accesibilidad AA'],
+        preview: '/images/photography/architecture/Arquitecture1.webp',
+        href: '/services/sistemas-de-marca',
+      },
+    ],
+    contactHeading: '¿Construimos algo juntos?',
+    copyEmail: 'Copiar email',
+    copiedEmail: 'Copiado ✓',
+    aboutLink: 'Sobre mí',
+    photoLink: 'Fotografía',
   },
   en: {
-    eyebrow: 'Madrid · Applied AI engineering, product software, and photography',
-    tagline: 'Applied AI systems, product software, and visual direction.',
-    scrollLabel: 'Scroll',
-    workHeading: 'Work',
-    workIntro: 'Systems built and documented at their real stage.',
-    archiveHeading: 'Technical archive',
+    heroSub: 'Applied AI · Product · Visual Direction',
+    workHeading: 'Selected Work',
     allCases: 'All projects',
-    photoHeading: 'Photography',
-    photoIntro: 'Architecture, coast, and landscape shot on Fujifilm.',
-    allPhotos: 'Explore all series',
-    photoTitles: ['Madrid · Architecture', 'Ait Benhaddou · Landscape', 'Mediterranean · Coast', 'Cupola · Architecture'],
+    servicesHeading: 'Services',
+    serviceCta: 'Explore service',
+    services: [
+      {
+        index: '01',
+        title: 'AI Systems & Applications',
+        short: 'Bounded agents, deterministic evaluation, and working prototypes.',
+        deliverables: ['Agent architecture & boundaries', 'Replay & regression test suites', 'Controlled production prototypes'],
+        preview: FLAGSHIPS[0].image.src,
+        href: '/en/services/product-prototypes',
+      },
+      {
+        index: '02',
+        title: 'Data & Decision Intelligence',
+        short: 'Traceable pipelines, data quarantine, and governed metrics.',
+        deliverables: ['Semantic metric definitions', 'Automated quality quarantine', 'Evidence-bound AI analysis'],
+        preview: FLAGSHIPS[1].image.src,
+        href: '/en/services/creative-automation',
+      },
+      {
+        index: '03',
+        title: 'Automation & Integration',
+        short: 'AI wired into real operations, REST APIs, and internal tools.',
+        deliverables: ['Human-in-the-loop approval gates', 'REST / CRM / ERP integrations', 'Idempotent writes & audit trails'],
+        preview: FLAGSHIPS[2].image.src,
+        href: '/en/services/ai-integrations',
+      },
+      {
+        index: '04',
+        title: 'Brand & Web Engineering',
+        short: 'Visual direction, editorial interfaces, and frontend craft.',
+        deliverables: ['Visual & typographic systems', 'Interactive Next.js interfaces', 'WCAG AA & fast static builds'],
+        preview: '/images/photography/architecture/Arquitecture1.webp',
+        href: '/en/services/brand-systems',
+      },
+    ],
+    contactHeading: 'Let’s build something together.',
+    copyEmail: 'Copy email',
+    copiedEmail: 'Copied ✓',
+    aboutLink: 'About',
+    photoLink: 'Photography',
   },
 } as const
 
-const ARCHIVE_PREVIEWS: Record<string, string> = {
-  'halo-control': '/images/case-studies/halo-control/cover-editorial.webp',
-  iris: '/images/case-studies/iris/cover-editorial.webp',
-  opstwin: '/images/case-studies/opstwin/thumb.webp',
-  demandos: '/images/case-studies/demandos/02-home-dashboard.png',
-  searchsignal: '/images/case-studies/searchsignal/cover-editorial.webp',
-}
-
-const PHOTO_GALLERY = [
-  { src: '/images/photography/architecture/Arquitecture1.webp', alt: 'Madrid neoclassical cupola with a jet contrail across a clear blue sky', wide: false },
-  { src: '/images/photography/landscape/Landscape12.webp', alt: 'Warm earthen kasbah architecture in Ait Benhaddou under clear sky', wide: true },
-  { src: '/images/photography/landscape/Landscape5.webp', alt: 'Mediterranean sea with two sailboats under a wide blue sky', wide: true },
-  { src: '/images/photography/architecture/Arquitecture4.webp', alt: 'Classical stone dome and gold ribs under overcast sky', wide: false },
-] as const
+const EASE_EXPO: [number, number, number, number] = [0.16, 1, 0.3, 1]
 
 export default function HomeEditorial({ locale }: { locale: Locale }) {
   const c = COPY[locale]
-  const [hoverPreview, setHoverPreview] = useState<{ src: string; alt: string } | null>(null)
+  const prefersReduced = useReducedMotion()
+  const [activeService, setActiveService] = useState(0)
+  const [copied, setCopied] = useState(false)
 
-  const handleScrollToWork = () => {
-    document.getElementById('work')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(PUBLIC_CONTACT_EMAIL)
+      setCopied(true)
+      window.setTimeout(() => setCopied(false), 2000)
+    } catch {
+      /* clipboard unavailable */
+    }
   }
+
+  const currentService = c.services[activeService]
 
   return (
     <div className={styles.page}>
-      <ScrollProgress />
-      <CursorPreview src={hoverPreview?.src ?? null} alt={hoverPreview?.alt ?? ''} />
+      {/* 1. Full-Viewport (100svh) Studio-Lit WebGL Sculpture Hero */}
+      <section className={styles.heroFull} aria-label="Raúl Mermans">
+        <HeroWebGLStage />
 
-      {/* 1. Full-Viewport Centered Hero */}
-      <section className={styles.hero} aria-label="Raúl Mermans">
         <div className={styles.heroCenter}>
-          <p className={styles.heroEyebrow}>{c.eyebrow}</p>
-          <KineticTitle text="Raúl Mermans" className={styles.heroName} as="h1" />
-          <p className={styles.heroTagline}>{c.tagline}</p>
+          <div className={styles.titleMask}>
+            <motion.div
+              className={styles.heroTitleWrap}
+              initial={prefersReduced ? false : { y: '105%', opacity: 0.01 }}
+              animate={{ y: '0%', opacity: 1 }}
+              transition={{ duration: 0.95, delay: 0.14, ease: EASE_EXPO }}
+            >
+              <KineticTitle text="Raúl Mermans" className={styles.heroName} as="h1" />
+            </motion.div>
+          </div>
+
+          <motion.span
+            className={styles.heroDivider}
+            aria-hidden="true"
+            initial={prefersReduced ? false : { scaleX: 0, opacity: 0 }}
+            animate={{ scaleX: 1, opacity: 1 }}
+            transition={{ duration: 0.75, delay: 0.42, ease: EASE_EXPO }}
+          />
+
+          <motion.p
+            className={styles.heroSub}
+            initial={prefersReduced ? false : { opacity: 0, y: 12, letterSpacing: '0.26em' }}
+            animate={{ opacity: 1, y: 0, letterSpacing: '0.16em' }}
+            transition={{ duration: 0.85, delay: 0.48, ease: EASE_EXPO }}
+          >
+            {c.heroSub}
+          </motion.p>
         </div>
 
-        <button
-          type="button"
-          className={styles.scrollCue}
-          onClick={handleScrollToWork}
-          aria-label={c.scrollLabel}
-        >
-          <span>{c.scrollLabel}</span>
-          <span className={styles.scrollLine} aria-hidden="true" />
-        </button>
+        <div className={styles.heroDissolve} aria-hidden="true" />
       </section>
 
-      <div className={styles.container}>
-        {/* 2. Selected Work */}
-        <section id="work" className={styles.section} aria-labelledby="work-heading">
-          <header className={styles.sectionHead}>
+      {/* 2. Selected Work — High-Contrast Light Stage */}
+      <section id="work" className={styles.workBand} aria-labelledby="work-heading">
+        <div className={styles.container}>
+          <header className={styles.centeredHead}>
             <h2 id="work-heading">{c.workHeading}</h2>
-            <p>{c.workIntro}</p>
           </header>
 
           <div className={styles.projectGrid}>
@@ -100,107 +181,151 @@ export default function HomeEditorial({ locale }: { locale: Locale }) {
               const sys = getSystem(item.system)
               const dest = getSystemHref(sys)
               return (
-                <InView
+                <article
                   key={item.system}
-                  delay={idx === 0 ? 0 : idx * 0.06}
+                  id={`system-${sys.id}`}
                   className={idx === 0 ? `${styles.projectCard} ${styles.projectHero}` : styles.projectCard}
                 >
-                  <article id={`system-${sys.id}`} className={styles.projectCard}>
-                    <Link href={localizePath(dest.href, locale)} className={styles.projectMediaLink}>
-                      <div className={idx === 0 ? `${styles.projectMedia} ${styles.projectMediaHero}` : styles.projectMedia}>
-                        <Image
-                          src={item.image.src}
-                          alt={item.image.alt[locale]}
-                          width={item.image.width}
-                          height={item.image.height}
-                          sizes={idx === 0 ? '(max-width: 900px) 100vw, 88vw' : '(max-width: 900px) 100vw, 44vw'}
-                          priority={idx === 0}
-                        />
-                      </div>
-                    </Link>
+                  <Link href={localizePath(dest.href, locale)} className={styles.projectMediaLink}>
+                    <ScrollRevealPlate
+                      className={idx === 0 ? `${styles.projectMedia} ${styles.projectMediaHero}` : styles.projectMedia}
+                      scaleFrom={1.04}
+                      yRange={[12, -12]}
+                    >
+                      <Image
+                        src={item.image.src}
+                        alt={item.image.alt[locale]}
+                        width={item.image.width}
+                        height={item.image.height}
+                        sizes={idx === 0 ? '(max-width: 900px) 100vw, 88vw' : '(max-width: 900px) 100vw, 44vw'}
+                        priority={idx === 0}
+                      />
+                    </ScrollRevealPlate>
+                  </Link>
 
-                    <div className={styles.projectMeta}>
-                      <div className={styles.projectTitleRow}>
-                        <h3>
-                          <Link href={localizePath(dest.href, locale)}>{sys.name}</Link>
-                        </h3>
-                        <span className={styles.projectStage}>
-                          {STAGES[sys.stage][locale]}{sys.version ? ` · ${sys.version}` : ''}
-                        </span>
-                      </div>
-                      <p>{sys.summary[locale]}</p>
+                  <div className={styles.projectMeta}>
+                    <div className={styles.projectTitleRow}>
+                      <h3>
+                        <Link href={localizePath(dest.href, locale)}>{sys.name}</Link>
+                      </h3>
+                      <span className={styles.projectStage}>
+                        {STAGES[sys.stage][locale]}{sys.version ? ` · ${sys.version}` : ''}
+                      </span>
                     </div>
-                  </article>
-                </InView>
+                    <p>{sys.summary[locale]}</p>
+                  </div>
+                </article>
               )
             })}
           </div>
 
-          <div className={styles.archive}>
-            <div className={styles.archiveTop}>
-              <h3>{c.archiveHeading}</h3>
-              <Link href={localizePath('/case-studies', locale)} className={styles.plainLink}>
-                {c.allCases} →
-              </Link>
-            </div>
-            <ul className={styles.archiveList} onMouseLeave={() => setHoverPreview(null)}>
-              {SUPPORTING_SYSTEMS.map((id) => {
-                const sys = getSystem(id)
-                const dest = getSystemHref(sys)
-                const previewSrc = ARCHIVE_PREVIEWS[id]
-                const onEnter = () => previewSrc ? setHoverPreview({ src: previewSrc, alt: sys.name }) : setHoverPreview(null)
-                return (
-                  <li key={id} id={`system-${id}`} onMouseEnter={onEnter}>
-                    {dest.external ? (
-                      <a href={dest.href} target="_blank" rel="noopener noreferrer" className={styles.archiveRow}>
-                        <strong>{sys.name}</strong>
-                        <span>{sys.summary[locale]}</span>
-                        <span className={styles.archiveStage}>{STAGES[sys.stage][locale]} ↗</span>
-                      </a>
-                    ) : (
-                      <Link href={localizePath(dest.href, locale)} className={styles.archiveRow}>
-                        <strong>{sys.name}</strong>
-                        <span>{sys.summary[locale]}</span>
-                        <span className={styles.archiveStage}>{STAGES[sys.stage][locale]} →</span>
-                      </Link>
-                    )}
-                  </li>
-                )
-              })}
-            </ul>
+          <div className={styles.centeredAction}>
+            <Link href={localizePath('/case-studies', locale)} className={styles.pillLink}>
+              {c.allCases} →
+            </Link>
           </div>
-        </section>
+        </div>
+      </section>
 
-        {/* 3. Photography */}
-        <section id="photography" className={styles.section} aria-labelledby="photo-heading">
-          <header className={styles.sectionHead}>
-            <h2 id="photo-heading">{c.photoHeading}</h2>
-            <div className={styles.sectionHeadRight}>
-              <p>{c.photoIntro}</p>
-              <Link href={localizePath('/photography', locale)} className={styles.plainLink}>
-                {c.allPhotos} →
-              </Link>
-            </div>
+      {/* 3. Interactive Dark Studio Services Showcase */}
+      <section id="services" className={styles.servicesBand} aria-labelledby="services-heading">
+        <div className={styles.servicesFadeTop} aria-hidden="true" />
+        <div className={styles.container}>
+          <header className={styles.centeredHeadDark}>
+            <h2 id="services-heading">{c.servicesHeading}</h2>
           </header>
 
-          <div className={styles.photoGrid}>
-            {PHOTO_GALLERY.map((photo, idx) => (
-              <figure key={photo.src} className={photo.wide ? `${styles.photoCard} ${styles.photoWide}` : styles.photoCard}>
-                <Link href={localizePath('/photography', locale)} className={styles.photoFrame}>
-                  <Image
-                    src={photo.src}
-                    alt={photo.alt}
-                    width={photo.wide ? 1400 : 900}
-                    height={photo.wide ? 933 : 1200}
-                    sizes="(max-width: 900px) 100vw, 48vw"
-                  />
+          <div className={styles.servicesLayout}>
+            <div className={styles.servicesRail} role="tablist" aria-label={c.servicesHeading}>
+              {c.services.map((service, idx) => {
+                const isActive = idx === activeService
+                return (
+                  <button
+                    key={service.href}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    className={isActive ? `${styles.serviceTab} ${styles.serviceTabActive}` : styles.serviceTab}
+                    onMouseEnter={() => setActiveService(idx)}
+                    onClick={() => setActiveService(idx)}
+                  >
+                    <span className={styles.serviceIdx}>{service.index}</span>
+                    <span className={styles.serviceTabBody}>
+                      <strong>{service.title}</strong>
+                      <span>{service.short}</span>
+                    </span>
+                    <span className={styles.serviceArrow} aria-hidden="true">→</span>
+                  </button>
+                )
+              })}
+            </div>
+
+            <div className={styles.servicePanel}>
+              <div className={styles.servicePreviewBox}>
+                {c.services.map((service, idx) => (
+                  <div
+                    key={service.href}
+                    className={
+                      idx === activeService
+                        ? `${styles.serviceVisualLayer} ${styles.serviceVisualLayerActive}`
+                        : styles.serviceVisualLayer
+                    }
+                  >
+                    <Image
+                      src={service.preview}
+                      alt={service.title}
+                      fill
+                      sizes="(max-width: 960px) 100vw, 48vw"
+                      style={{ objectFit: idx === 3 ? 'cover' : 'contain' }}
+                    />
+                  </div>
+                ))}
+              </div>
+
+              <div className={styles.servicePanelFooter}>
+                <ul className={styles.deliverablesList}>
+                  {currentService.deliverables.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+
+                <Link href={currentService.href} className={styles.serviceExploreBtn}>
+                  {c.serviceCta} ↗
                 </Link>
-                <figcaption>{c.photoTitles[idx]}</figcaption>
-              </figure>
-            ))}
+              </div>
+            </div>
           </div>
-        </section>
-      </div>
+        </div>
+        <div className={styles.servicesFadeBottom} aria-hidden="true" />
+      </section>
+
+      {/* 4. Monumental High-Contrast Contact CTA */}
+      <section id="contact" className={styles.contactStage} aria-labelledby="contact-heading">
+        <div className={styles.contactInner}>
+          <h2 id="contact-heading" className={styles.contactHeadline}>{c.contactHeading}</h2>
+
+          <div className={styles.contactCtaRow}>
+            <Magnetic intensity={0.2}>
+              <a href={PUBLIC_CONTACT_MAILTO} className={styles.contactCta}>
+                <span>{PUBLIC_CONTACT_EMAIL}</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </Magnetic>
+
+            <button type="button" className={styles.copyBtn} onClick={handleCopyEmail}>
+              {copied ? c.copiedEmail : c.copyEmail}
+            </button>
+          </div>
+
+          <nav className={styles.contactLinks} aria-label="Social and profile links">
+            <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+            <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            <Link href={localizePath('/cv', locale)}>CV</Link>
+            <Link href={localizePath('/photography', locale)}>{c.photoLink}</Link>
+            <Link href={localizePath('/about', locale)}>{c.aboutLink}</Link>
+          </nav>
+        </div>
+      </section>
     </div>
   )
 }

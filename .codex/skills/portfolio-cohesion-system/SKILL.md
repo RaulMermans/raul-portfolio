@@ -9,13 +9,14 @@ Use this skill on EVERY frontend change to guarantee the site feels like one coh
 
 ## 1. Unified Visual System (Zero Frankenstein)
 
-Every public route (`/`, `/en`, `/about`, `/cv`, `/case-studies/*`, `/photography/*`, `/services/*`, `/technical`, `/apps`, `/visuals`, `/privacy`, `/terms`) shares ONE surface grammar:
-- **Canvas:** `#ECECEC` (`--surface-page`)
-- **Elevated plates:** `#FFFFFF` (`--surface-raised`, `border-radius: 14px–16px`)
-- **Dark media stages & closing poster footer:** `#111214` (`--surface-inverse`)
-- **Ink:** `#111111` primary, `#555555` secondary, `#767676` muted
-- **Hairlines:** `1px solid rgba(17, 17, 17, 0.1)`
-- **Fixed Shell:** Identical permanently fixed `<Header>` (`data-hidden="false"`) and identical monumental giant-name `<Footer>` on EVERY route without exception.
+Every public route (`/`, `/en`, `/about`, `/cv`, `/case-studies/*`, `/photography/*`, `/services/*`, `/technical`, `/apps`, `/visuals`, `/privacy`, `/terms`) shares ONE typography & surface grammar:
+- **Typography (STRICT SINGLE FAMILY):** `Geist` (`--font-geist`) for ALL display, heading, UI, and prose text; `Geist Mono` (`--font-geist-mono`) for technical metadata only. NEVER mix serif (`Instrument Serif`, `Source Serif`), `Bebas Neue`, or `Arial` on subpages.
+- **Canvas:** `#F5F5F3` (`--surface-page`)
+- **Elevated plates:** `#FFFFFF` (`--surface-raised`, `border-radius: 12px–16px`)
+- **Dark media stages & closing poster footer:** `#0A0B0E` (`--surface-inverse`)
+- **Ink:** `#0E0F12` primary, `#44464C` secondary, `#585B63` muted (all WCAG AA ≥ 4.5:1)
+- **Hairlines:** `1px solid rgba(14, 15, 18, 0.11)`
+- **Fixed Shell:** Identical permanently fixed `<Header>` (`data-hidden="false"`, no `Search` clutter) and identical monumental giant-name `<Footer>` on EVERY route without exception.
 
 ## 2. Proportions Contract
 

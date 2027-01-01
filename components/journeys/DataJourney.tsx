@@ -3,7 +3,7 @@
 import { type CSSProperties, useMemo, useState } from 'react'
 import { journeys } from '@/data/journeys'
 import { DATA_STAGES, RULES, type DataStage, type ProcessedRecord, process, report } from '@/lib/journeys/data-journey'
-import { type Locale, localizePath } from '@/lib/i18n'
+import { type Locale } from '@/lib/i18n'
 import { Proof, StepControls } from './JourneyShell'
 import styles from './Journeys.module.css'
 
@@ -166,7 +166,7 @@ export default function DataJourney({ locale, embedded = false }: { locale: Loca
             </>
           )}
           <StepControls locale={locale} onPrevious={step > 0 ? () => setStep(step - 1) : undefined} onNext={step < DATA_STAGES.length - 1 ? () => setStep(step + 1) : undefined}>
-            <a href={embedded ? `${localizePath('/', locale)}#${PART[stage]}` : `#${PART[stage]}`}>{c.inStructure}</a>
+            {!embedded ? <a href={`#${PART[stage]}`}>{c.inStructure}</a> : null}
           </StepControls>
         </div>
       </div>

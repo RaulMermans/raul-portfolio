@@ -14,14 +14,6 @@ type ServiceLandingPageProps = {
   service: ServiceLanding
 }
 
-const ARCH_DOMAIN_BY_SERVICE: Record<string, string> = {
-  'product-prototypes': 'agents',
-  'creative-automation': 'data',
-  'ai-integrations': 'automation',
-  'web-development': 'infrastructure',
-  'brand-systems': 'decision',
-}
-
 function getLabels(locale: ServiceLanding['locale']) {
   if (locale === 'es') {
     return {
@@ -38,7 +30,7 @@ function getLabels(locale: ServiceLanding['locale']) {
       proofNote: 'Sistemas independientes que muestran el enfoque técnico. No se presentan como proyectos de clientes.',
       faqTitle: 'Antes de empezar',
       cv: 'Ver CV',
-      architecture: 'Ver en Living Architecture',
+      architecture: 'Ver proyectos',
       caseStudy: 'Caso de estudio',
       directEmail: 'O escribe directamente a',
     }
@@ -58,7 +50,7 @@ function getLabels(locale: ServiceLanding['locale']) {
     proofNote: 'Independent systems demonstrating the engineering approach. Never presented as paying-client work.',
     faqTitle: 'Before we start',
     cv: 'View CV',
-    architecture: 'See in Living Architecture',
+    architecture: 'View projects',
     caseStudy: 'Case study',
     directEmail: 'Or write directly to',
   }
@@ -128,7 +120,6 @@ function getServiceSchema(service: ServiceLanding) {
 export default function ServiceLandingPage({ service }: ServiceLandingPageProps) {
   const labels = getLabels(service.locale)
   const canonicalSlug = getCanonicalServiceSlug(service)
-  const domainId = ARCH_DOMAIN_BY_SERVICE[canonicalSlug] ?? 'agents'
   const caseStudiesBySlug = new Map(
     getCaseStudies(service.locale).map((study) => [study.slug, study]),
   )
@@ -175,7 +166,7 @@ export default function ServiceLandingPage({ service }: ServiceLandingPageProps)
 
             <div className={styles.actions}>
               <a href={emailHref} className="ui-button ui-button--primary">{service.cta.emailLabel}</a>
-              <Link href={`${localizePath('/', service.locale)}#domain-${domainId}`} className="ui-button">
+              <Link href={localizePath('/case-studies', service.locale)} className="ui-button">
                 {labels.architecture}
               </Link>
               <Link href={localizePath('/cv', service.locale)} className={styles.textLink}>

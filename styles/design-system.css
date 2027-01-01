@@ -1,17 +1,17 @@
 :root {
   color-scheme: light;
 
-  /* Core palette */
-  --cream: #E7E3D8;
-  --cream-warm: #DEDAD0;
-  --cream-dark: #CBC7BD;
-  --cream-light: #F1EEE6;
-  --cream-darker: #D5D1C7;
-  --ink: #151616;
-  --ink-soft: #303130;
-  --ink-muted: #4A4A4A;
+  /* Core palette — unified gallery light canvas across all routes */
+  --cream: #F5F5F3;
+  --cream-warm: #ECECE8;
+  --cream-dark: #E2E2DE;
+  --cream-light: #FFFFFF;
+  --cream-darker: #D8D8D4;
+  --ink: #0E0F12;
+  --ink-soft: #44464C;
+  --ink-muted: #585B63;
   /* Faint UI text still meets WCAG AA against the paper surface. */
-  --ink-faint: #4A4A4A;
+  --ink-faint: #585B63;
   --accent: #AA3828;
   --accent-visual: #DC4F37;
   --accent-inverse: #FFB5A0;
@@ -39,13 +39,13 @@
   --color-0: #6B8A9A;
   --color-1: #9A7B6B;
 
-  /* Typography — source lock: SiteDocument loads the approved local font assets. */
-  --font-ui: Arial, "Helvetica Neue", Helvetica, sans-serif;
-  --font-heading: Arial, "Helvetica Neue", Helvetica, sans-serif;
-  --font-title: var(--font-display-serif), Georgia, "Times New Roman", serif;
-  --font-section: var(--font-display-serif), Georgia, "Times New Roman", serif;
-  --font-code: "Courier New", Courier, monospace;
-  --font-prose: var(--font-reading), Georgia, "Times New Roman", serif;
+  /* Typography — unified Geist + Geist Mono across ALL routes (zero font drift). */
+  --font-ui: var(--font-geist), "Helvetica Neue", Arial, sans-serif;
+  --font-heading: var(--font-geist), "Helvetica Neue", Arial, sans-serif;
+  --font-title: var(--font-geist), "Helvetica Neue", Arial, sans-serif;
+  --font-section: var(--font-geist), "Helvetica Neue", Arial, sans-serif;
+  --font-code: var(--font-geist-mono), "Courier New", monospace;
+  --font-prose: var(--font-geist), "Helvetica Neue", Arial, sans-serif;
   --header-brand-size: clamp(1.35rem, 1.8vw, 1.7rem);
   --text-xs: clamp(0.75rem, 0.7303rem + 0.0987vw, 0.8125rem);
   --text-sm: clamp(0.875rem, 0.8355rem + 0.1974vw, 1rem);
@@ -57,10 +57,10 @@
   --text-3xl: clamp(3.2rem, 2.7rem + 2.5vw, 4.8rem);
   --text-hero: clamp(4.5rem, 8.5vw, 9.5rem);
   --case-study-section-heading: clamp(2.5rem, 3.8vw, 4.25rem);
-  --heading-line-height: 0.84;
+  --heading-line-height: 1.04;
   --body-line-height: 1.6;
   --prose-line-height: 1.6;
-  --tracking-tight: -0.075em;
+  --tracking-tight: -0.04em;
   --tracking-wide: 0.1em;
   --tracking-wider: 0.2em;
   --tracking-widest: 0.3em;
@@ -106,10 +106,10 @@
   --transition-slow: 0.6s;
 
   /* Shared surfaces — unified architectural gallery light canvas across all routes */
-  --surface-page: #ECECEC;
+  --surface-page: #F5F5F3;
   --surface-raised: #FFFFFF;
-  --surface-muted: #E4E4E4;
-  --surface-inverse: #111214;
+  --surface-muted: #ECECE8;
+  --surface-inverse: #0A0B0E;
   --surface-accent-subtle: rgba(17, 17, 17, 0.05);
   --text-primary: #111111;
   --text-secondary: #4A4A4A;
@@ -136,10 +136,10 @@
 [data-theme='architecture'] {
   color-scheme: light;
 
-  --surface-page: #ECECEC;
+  --surface-page: #F5F5F3;
   --surface-raised: #FFFFFF;
-  --surface-muted: #E3E3E3;
-  --surface-inverse: #111214;
+  --surface-muted: #ECECE8;
+  --surface-inverse: #0A0B0E;
   --surface-accent-subtle: rgba(17, 17, 17, 0.05);
   --text-primary: #111111;
   --text-secondary: #4A4A4A;

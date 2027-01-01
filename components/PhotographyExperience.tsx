@@ -44,19 +44,10 @@ export function PhotographyIndex({ locale }: { locale: Locale }) {
       <Header locale={locale} />
       <main id="main-content" className={styles.page} data-photography-index>
         <header className={styles.indexIntro}>
-          <p className={styles.eyebrow}>{isSpanish ? 'Archivo fotográfico / 001' : 'Photographic archive / 001'}</p>
-          <h1>{isSpanish ? 'Fotografía, en series.' : 'Photography, in series.'}</h1>
-          <p className={styles.introDeck}>{isSpanish
-            ? 'Recorridos por lugares y momentos, editados como historias visuales. Abre una serie para verla completa.'
-            : 'Places and moments edited into visual stories. Open a series to see every frame.'}</p>
-          <span className={styles.indexCount}>{String(PHOTOGRAPHY_SERIES.length).padStart(2, '0')} {isSpanish ? 'series' : 'series'}</span>
+          <h1>{isSpanish ? 'Fotografía' : 'Photography'}</h1>
         </header>
 
-        <section className={styles.seriesSection} aria-labelledby="series-heading">
-          <div className={styles.sectionHeading}>
-            <p className={styles.eyebrow}>01 / {isSpanish ? 'Colección' : 'Collection'}</p>
-            <h2 id="series-heading">{isSpanish ? 'Series seleccionadas' : 'Selected series'}</h2>
-          </div>
+        <section className={styles.seriesSection} aria-label={isSpanish ? 'Series fotográficas' : 'Photography series'}>
           <div className={styles.seriesList} data-series-list>
             {PHOTOGRAPHY_SERIES.map((series, index) => {
               const cover = series.photos[0]
@@ -69,13 +60,10 @@ export function PhotographyIndex({ locale }: { locale: Locale }) {
                       sizes="(max-width: 767px) 100vw, (max-width: 1200px) 58vw, 54vw"
                       eager={index === 0}
                     />
-                    <span className={styles.cardNumber}>{String(index + 1).padStart(2, '0')} / {String(PHOTOGRAPHY_SERIES.length).padStart(2, '0')}</span>
                   </div>
                   <div className={styles.cardText}>
-                    <p className={styles.eyebrow}>{isSpanish ? 'Serie fotográfica' : 'Photo series'} · {String(series.photos.length).padStart(2, '0')} {isSpanish ? 'imágenes' : 'images'}</p>
-                    <h3>{series.title[locale]}</h3>
+                    <h2>{series.title[locale]}</h2>
                     <p>{series.deck[locale]}</p>
-                    <span className={styles.cardAction}>{isSpanish ? 'Abrir serie' : 'Open series'}</span>
                   </div>
                 </Link>
               )

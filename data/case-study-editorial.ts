@@ -25,19 +25,7 @@ export const CASE_STUDY_ORDER = [
   'opstwin',
   'local-ai-coding-agent',
   'demandos',
-  'searchsignal',
-  'data-brief-ai',
-  'relay',
-  'website-auditor',
-  'campaign-sandbox',
-  'campaign-pulse',
-  'benchmark-dashboard',
-  'blogagent',
-  'territoryops-spain',
-  'ai-sports',
   'remoria',
-  'raul-portfolio',
-  'bi-notebook-lab',
 ] as const
 
 export const caseStudyEditorial: Record<string, EditorialMeta> = {

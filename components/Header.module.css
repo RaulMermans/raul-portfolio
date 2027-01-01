@@ -10,12 +10,60 @@
   gap: var(--space-5);
   min-height: 68px;
   padding-inline: var(--section-inline-padding);
-  background: rgba(236, 236, 236, 0.9);
-  color: #111111;
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border-bottom: 1px solid rgba(17, 17, 17, 0.08);
-  transition: transform var(--transition-base) var(--ease-out);
+  background: rgba(245, 245, 243, 0.9);
+  color: #0e0f12;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(14, 15, 18, 0.08);
+  transition:
+    background-color 0.35s var(--ease-out),
+    color 0.35s var(--ease-out),
+    border-color 0.35s var(--ease-out),
+    transform var(--transition-base) var(--ease-out);
+}
+
+.headerBar[data-fade-in='true'] {
+  animation: headerFadeIn 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.25s both;
+}
+
+@keyframes headerFadeIn {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.headerBar[data-over-dark='true'] {
+  background: rgba(10, 11, 14, 0.22);
+  color: #f8f8f6;
+  border-bottom-color: rgba(248, 248, 246, 0.08);
+}
+
+.headerBar[data-over-dark='true'] .nav a,
+.headerBar[data-over-dark='true'] .languageToggle a,
+.headerBar[data-over-dark='true'] .searchButton {
+  color: rgba(248, 248, 246, 0.78);
+}
+
+.headerBar[data-over-dark='true'] .nav a:hover,
+.headerBar[data-over-dark='true'] .nav a[aria-current='page'],
+.headerBar[data-over-dark='true'] .languageToggle a:hover,
+.headerBar[data-over-dark='true'] .searchButton:hover,
+.headerBar[data-over-dark='true'] .logo:hover,
+.headerBar[data-over-dark='true'] .compactCv,
+.headerBar[data-over-dark='true'] .menuButton,
+.headerBar[data-over-dark='true'] .languageToggleActive {
+  color: #ffffff !important;
+}
+
+.headerBar[data-over-dark='true'] .logo:hover {
+  opacity: 0.78;
+}
+
+.headerBar[data-over-dark='true'] .origin :global(.ui-back-link) {
+  color: rgba(248, 248, 246, 0.72);
+}
+
+.headerBar[data-over-dark='true'] .origin :global(.ui-back-link):hover {
+  color: #ffffff;
 }
 
 /*
