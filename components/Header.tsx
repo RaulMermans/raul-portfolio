@@ -7,7 +7,6 @@ import { getSiteCopy } from '@/data/site-copy'
 import { getProjectExperience } from '@/data/portfolio-experience'
 import { type Locale, localizePath, stripLocaleFromPath, switchLocalePath } from '@/lib/i18n'
 import BackLink from './BackLink'
-import SearchButton from './search/SearchButton'
 import styles from './Header.module.css'
 
 interface HeaderProps {
@@ -37,10 +36,11 @@ export default function Header({ locale = 'en' }: HeaderProps) {
   const currentRoute = stripLocaleFromPath(activePath)
   const backPath = getBackPath(activePath)
   const isHome = currentRoute === '/'
+  const isDarkTop = isHome || currentRoute === '/case-studies'
   const [scrolledPastHero, setScrolledPastHero] = useState(false)
 
   useEffect(() => {
-    if (!isHome) return
+    if (!isDarkTop) return
     const update = () => {
       setScrolledPastHero(window.scrollY >= window.innerHeight * 0.72)
     }
@@ -51,9 +51,9 @@ export default function Header({ locale = 'en' }: HeaderProps) {
       window.removeEventListener('scroll', update)
       window.removeEventListener('resize', update)
     }
-  }, [isHome])
+  }, [isDarkTop])
 
-  const overDarkHero = isHome && !scrolledPastHero
+  const overDarkHero = isDarkTop && !scrolledPastHero
 
   const links = copy.nav.map(({ label, href }) => (
     <li key={href}>
@@ -96,7 +96,6 @@ export default function Header({ locale = 'en' }: HeaderProps) {
 
       <div className={styles.utilities}>
         <Link href={localizePath('/cv', locale)} className={styles.compactCv}>CV</Link>
-        <SearchButton locale={locale} className={styles.searchButton} shortcut />
         {languages}
         <button ref={menuButton} type="button" className={styles.menuButton} popoverTarget="site-menu">{copy.menuLabel}</button>
       </div>
@@ -104,7 +103,6 @@ export default function Header({ locale = 'en' }: HeaderProps) {
       {/* A native popover: light dismiss, Escape and focus return come from the platform. */}
       <div id="site-menu" ref={menu} popover="auto" className={styles.menu} data-theme="architecture">
         <nav aria-label={copy.menuNavLabel}><ul>{links}</ul></nav>
-        <SearchButton locale={locale} className={styles.menuSearch} onOpen={() => menu.current?.hidePopover?.()} onClosed={() => menuButton.current?.focus()} />
         {languages}
         <button type="button" className={styles.menuButton} popoverTarget="site-menu" popoverTargetAction="hide">{copy.closeMenu}</button>
       </div>

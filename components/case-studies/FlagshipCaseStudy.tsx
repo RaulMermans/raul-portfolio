@@ -9,6 +9,7 @@ import CaseStudyMiniNav from '@/components/case-studies/CaseStudyMiniNav'
 import CaseStudyNext from '@/components/case-studies/CaseStudyNext'
 import { CaseStudyHeroLabel } from '@/components/case-studies/CommercialCaseStudySections'
 import FlagshipArchitectureVisual from '@/components/case-studies/FlagshipArchitectures'
+import ReeprovStoryStepper from '@/components/case-studies/ReeprovStoryStepper'
 import { getDomain } from '@/data/living-architecture'
 import { getPresentationFamilyForProject } from '@/data/portfolio-experience'
 import { type FlagshipEvidenceId, STAGES, getProjectEvidence } from '@/data/project-evidence'
@@ -196,6 +197,7 @@ export default function FlagshipCaseStudy({ id }: { id: FlagshipEvidenceId }) {
               <h2 id="architecture-title">{c.architecture}</h2>
             </div>
             <FlagshipArchitectureVisual id={id} locale={locale} />
+            {id === 'reeprov' && <ReeprovStoryStepper locale={locale} />}
           </div>
         </section>
 

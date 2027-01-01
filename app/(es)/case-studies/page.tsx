@@ -1,54 +1,47 @@
 'use client'
 
-import Image from 'next/image'
+import { useMemo, useRef, useState } from 'react'
 import Link from 'next/link'
+import Image from 'next/image'
 import { usePathname } from 'next/navigation'
+import { motion, useReducedMotion } from 'framer-motion'
 import Footer from '@/components/Footer'
 import Header from '@/components/Header'
-import { useMemo, useState } from 'react'
+import { MOTION_DURATION, MOTION_EASE } from '@/components/motion/motion-tokens'
 import { getCaseStudies } from '@/data/case-studies'
-import {
-  CASE_STUDY_CATEGORIES,
-  PROJECT_EXPERIENCE,
-  type CaseStudyCategory,
-} from '@/data/portfolio-experience'
-import { type Locale, getLocaleFromPath, localizePath } from '@/lib/i18n'
-import { absoluteRouteUrl, siteConfig } from '@/lib/metadata'
+import { CASE_STUDY_CATEGORIES, PROJECT_EXPERIENCE, type CaseStudyCategory } from '@/data/portfolio-experience'
+import { getLocaleFromPath } from '@/lib/i18n'
+import { siteConfig } from '@/lib/metadata'
+import styles from './CaseStudiesCarousel.module.css'
 
-function getSchemas(locale: Locale) {
+function getSchemas(locale: 'en' | 'es') {
   const isSpanish = locale === 'es'
-  const localizedHome = localizePath('/', locale)
-  const localizedCaseStudies = localizePath('/case-studies', locale)
+  const pageUrl = `${siteConfig.url}${isSpanish ? '/case-studies/' : '/en/case-studies/'}`
+  const items = getCaseStudies(locale)
+    .filter((study) => PROJECT_EXPERIENCE.some((p) => p.slug === study.slug))
+    .map((study, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      url: `${siteConfig.url}${study.href}`,
+      name: study.title,
+    }))
 
   return {
     collection: {
       '@context': 'https://schema.org',
       '@type': 'CollectionPage',
-      '@id': `${siteConfig.url}/#case-studies-page`,
-      name: isSpanish ? 'Casos de estudio' : 'Case Studies',
-      description: isSpanish
-        ? 'Casos de estudio de sistemas propios de IA, inteligencia de negocio, productos digitales y trabajo creativo de Raúl Mermans.'
-        : 'Case studies of independent AI systems, business intelligence, digital products, and creative work by Raúl Mermans.',
-      url: absoluteRouteUrl(localizedCaseStudies),
-      isPartOf: { '@type': 'WebSite', '@id': `${siteConfig.url}/#website` },
-      about: { '@type': 'Person', '@id': `${siteConfig.url}/#person` },
+      '@id': `${pageUrl}#collection`,
+      url: pageUrl,
+      name: isSpanish ? 'Casos de estudio | Raúl Mermans' : 'Case Studies | Raúl Mermans',
+      inLanguage: isSpanish ? 'es-ES' : 'en-US',
+      mainEntity: { '@type': 'ItemList', itemListElement: items },
     },
     breadcrumb: {
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
       itemListElement: [
-        {
-          '@type': 'ListItem',
-          position: 1,
-          name: isSpanish ? 'Inicio' : 'Home',
-          item: absoluteRouteUrl(localizedHome),
-        },
-        {
-          '@type': 'ListItem',
-          position: 2,
-          name: isSpanish ? 'Casos de estudio' : 'Case Studies',
-          item: absoluteRouteUrl(localizedCaseStudies),
-        },
+        { '@type': 'ListItem', position: 1, name: isSpanish ? 'Inicio' : 'Home', item: `${siteConfig.url}${isSpanish ? '/' : '/en/'}` },
+        { '@type': 'ListItem', position: 2, name: isSpanish ? 'Casos de estudio' : 'Case Studies', item: pageUrl },
       ],
     },
   }
@@ -57,6 +50,9 @@ function getSchemas(locale: Locale) {
 export default function CaseStudiesPage() {
   const pathname = usePathname()
   const locale = getLocaleFromPath(pathname)
+  const prefersReduced = useReducedMotion()
+  const railRef = useRef<HTMLDivElement>(null)
+
   const categoryBySlug = useMemo(
     () => new Map(PROJECT_EXPERIENCE.map((project) => [project.slug, project.caseStudyCategory])),
     [],
@@ -65,143 +61,174 @@ export default function CaseStudiesPage() {
     () => getCaseStudies(locale).filter((study) => categoryBySlug.has(study.slug)),
     [locale, categoryBySlug],
   )
+
   const [activeCategory, setActiveCategory] = useState<CaseStudyCategory | 'all'>('all')
+  const [focusedSlug, setFocusedSlug] = useState<string>(caseStudies[0]?.slug ?? '')
+
   const schemas = getSchemas(locale)
   const isSpanish = locale === 'es'
-  const heading = isSpanish ? 'Casos de estudio' : 'Case Studies'
-  const intro = isSpanish
-    ? 'Sistemas propios de IA, productos de datos y trabajo creativo. Cada caso muestra lo construido, la evidencia disponible y sus límites.'
-    : 'Independent AI systems, data products, and creative work. Each case shows what was built, the available evidence, and its limits.'
-  const groups = CASE_STUDY_CATEGORIES.map((category, index) => ({
-    ...category,
-    index: String(index + 1).padStart(2, '0'),
-    studies: caseStudies.filter((study) => categoryBySlug.get(study.slug) === category.id),
-  }))
+  const heading = isSpanish ? 'Proyectos' : 'Projects'
+
   const visibleStudies = activeCategory === 'all'
     ? caseStudies
     : caseStudies.filter((study) => categoryBySlug.get(study.slug) === activeCategory)
-  const visibleCount = visibleStudies.length
 
+  const spotlight =
+    visibleStudies.find((study) => study.slug === focusedSlug) ??
+    visibleStudies[0] ??
+    caseStudies[0]
+
+  const scrollRail = (dir: -1 | 1) => {
+    const rail = railRef.current
+    if (!rail) return
+    rail.scrollBy({ left: dir * Math.max(rail.clientWidth * 0.72, 340), behavior: prefersReduced ? 'auto' : 'smooth' })
+  }
 
   return (
     <>
       <Header locale={locale} />
       <main
-        data-theme="architecture" data-type="migrating"
-        data-paper-tokens="remapped"
         id="main-content"
         role="main"
-        className="case-studies-index case-studies-index--gallery"
+        data-theme="architecture"
+        className={styles.page}
       >
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(schemas.collection),
-          }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(schemas.breadcrumb),
-          }}
-        />
-        <section className="ui-page-intro" aria-labelledby="case-studies-heading">
-          <div className="ui-page-intro__container">
-            <div className="ui-page-intro__content">
-              <p className="ui-eyebrow">
-                {isSpanish ? 'Trabajo seleccionado' : 'Selected work'}
-              </p>
-              <h1 id="case-studies-heading">{heading}</h1>
-              <p>{intro}</p>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemas.collection) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemas.breadcrumb) }} />
+
+        {/* 1. Cinematic Featured Spotlight */}
+        {spotlight && (
+          <section className={styles.spotlight} aria-labelledby="case-studies-heading">
+            <div className={styles.container}>
+              <div className={styles.spotlightTop}>
+                <div className="ui-page-intro" style={{ padding: 0, minHeight: 'auto', background: 'transparent' }}>
+                  <h1 id="case-studies-heading">{heading}</h1>
+                </div>
+
+                <div className={styles.filterBar} role="group" aria-label={isSpanish ? 'Filtrar por área' : 'Filter by area'}>
+                  <button
+                    type="button"
+                    className={activeCategory === 'all' ? `${styles.filterBtn} ${styles.filterBtnActive}` : styles.filterBtn}
+                    onClick={() => setActiveCategory('all')}
+                    aria-pressed={activeCategory === 'all'}
+                  >
+                    {isSpanish ? 'Todos' : 'All'} ({caseStudies.length})
+                  </button>
+                  {CASE_STUDY_CATEGORIES.map((category) => {
+                    const count = caseStudies.filter((s) => categoryBySlug.get(s.slug) === category.id).length
+                    if (count === 0) return null
+                    const isActive = activeCategory === category.id
+                    return (
+                      <button
+                        key={category.id}
+                        type="button"
+                        className={isActive ? `${styles.filterBtn} ${styles.filterBtnActive}` : styles.filterBtn}
+                        onClick={() => setActiveCategory(category.id)}
+                        aria-pressed={isActive}
+                      >
+                        {category.label[locale]} ({count})
+                      </button>
+                    )
+                  })}
+                </div>
+              </div>
+
+              <motion.div
+                key={spotlight.slug}
+                className={styles.spotlightStage}
+                initial={prefersReduced ? false : { opacity: 0.72, y: 6 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: MOTION_DURATION.state, ease: MOTION_EASE.craft }}
+              >
+                <div className={styles.spotlightCopy}>
+                  <span className={styles.spotlightCategory}>
+                    {CASE_STUDY_CATEGORIES.find((cat) => cat.id === categoryBySlug.get(spotlight.slug))?.label[locale]}
+                  </span>
+                  <h2 className={styles.spotlightTitle}>{spotlight.title}</h2>
+                  <p className={styles.spotlightDesc}>{spotlight.description}</p>
+                  <Link href={spotlight.href} className={styles.spotlightCta}>
+                    {isSpanish ? 'Abrir caso de estudio →' : 'Open case study →'}
+                  </Link>
+                </div>
+
+                <Link href={spotlight.href} className={styles.spotlightMedia} aria-label={spotlight.title}>
+                  <Image
+                    src={spotlight.image}
+                    alt={spotlight.title}
+                    width={spotlight.imageWidth}
+                    height={spotlight.imageHeight}
+                    sizes="(max-width: 960px) 100vw, 56vw"
+                    priority
+                  />
+                </Link>
+              </motion.div>
+            </div>
+          </section>
+        )}
+
+        {/* 2. Netflix-Style Horizontal Carousel Selector */}
+        <section className={`${styles.railSection} case-study-gallery-group`} aria-labelledby="case-study-grid-title">
+          <div className={styles.container}>
+            <div className={styles.railHeader}>
+              <h2 id="case-study-grid-title">
+                {activeCategory === 'all'
+                  ? (isSpanish ? 'Sistemas seleccionados y archivo' : 'Selected systems and archive')
+                  : CASE_STUDY_CATEGORIES.find((c) => c.id === activeCategory)?.label[locale]}
+              </h2>
+
+              <div className={styles.railControls}>
+                <button
+                  type="button"
+                  className={styles.railArrow}
+                  onClick={() => scrollRail(-1)}
+                  aria-label={isSpanish ? 'Anterior' : 'Previous'}
+                >
+                  ←
+                </button>
+                <button
+                  type="button"
+                  className={styles.railArrow}
+                  onClick={() => scrollRail(1)}
+                  aria-label={isSpanish ? 'Siguiente' : 'Next'}
+                >
+                  →
+                </button>
+              </div>
             </div>
           </div>
-        </section>
-        <section
-          id="case-study-grid"
-          className="case-study-thumbnail-gallery"
-          aria-labelledby="case-studies-heading"
-          data-mobile-audit="case-study-grid"
-        >
-          <div className="case-studies-index__toolbar">
-            <p className="case-studies-index__browse-label">{isSpanish ? 'Explorar por área' : 'Browse by practice'}</p>
-            <div className="case-studies-index__browse-meta">
-              <button
-                type="button"
-                className="case-studies-index__all"
-                onClick={() => setActiveCategory('all')}
-                aria-pressed={activeCategory === 'all'}
-                aria-controls="case-study-results"
-              >
-                {isSpanish ? 'Ver todos' : 'View all'}
-              </button>
-              <p className="case-studies-index__count" aria-live="polite">
-                {visibleCount} {isSpanish ? 'proyectos' : 'projects'}
-              </p>
-            </div>
-          </div>
-          <div className="case-studies-index__categories" role="group" aria-label={isSpanish ? 'Categorías de casos de estudio' : 'Case study categories'}>
-            {groups.map((group) => (
-              <button
-                key={group.id}
-                type="button"
-                className={`case-studies-index__category${activeCategory === group.id ? ' is-active' : ''}`}
-                onClick={() => setActiveCategory(group.id)}
-                aria-pressed={activeCategory === group.id}
-                aria-controls="case-study-results"
-                data-category-selector={group.id}
-              >
-                <span className="case-studies-index__category-index">{group.index} / 04</span>
-                <span className="case-studies-index__category-title">{group.label[locale]}</span>
-                <span className="case-studies-index__category-count">{group.studies.length} {isSpanish ? 'proyectos' : 'projects'}</span>
-              </button>
-            ))}
-          </div>
-          <div id="case-study-results" className="case-studies-index__results">
-          <section className="case-study-gallery-group" aria-labelledby="case-study-grid-title">
-            <header className="case-study-gallery-group__header">
-              <p>{isSpanish ? '01 / Trabajo' : '01 / Work'}</p>
-              <h2 id="case-study-grid-title">{activeCategory === 'all' ? (isSpanish ? 'Sistemas seleccionados y archivo' : 'Selected systems and archive') : CASE_STUDY_CATEGORIES.find((category) => category.id === activeCategory)?.label[locale]}</h2>
-              <span>{isSpanish ? 'Ordenados por la evidencia que aportan al perfil.' : 'Ordered by the evidence each project brings to the profile.'}</span>
-            </header>
-            <div className="case-study-project-grid">
-              {visibleStudies.map((study, index) => {
+
+          <div ref={railRef} className={styles.rail} data-mobile-audit="case-study-grid">
+            {visibleStudies.map((study, index) => {
+              const isSelected = spotlight?.slug === study.slug
               return (
                 <Link
                   key={study.href}
                   href={study.href}
-                  className="case-study-project-tile"
-                  aria-label={
-                    isSpanish
-                      ? `Ver caso de estudio: ${study.title}`
-                      : `View case study: ${study.title}`
-                  }
+                  className={isSelected ? `${styles.card} ${styles.cardActive}` : styles.card}
+                  aria-label={isSpanish ? `Ver caso de estudio: ${study.title}` : `View case study: ${study.title}`}
                   data-mobile-audit="case-study-card"
                   data-project-category={categoryBySlug.get(study.slug)}
+                  onMouseEnter={() => setFocusedSlug(study.slug)}
+                  onFocus={() => setFocusedSlug(study.slug)}
                 >
-                  <span className="case-study-project-tile__frame">
+                  <span className={styles.cardFrame}>
                     <Image
                       src={study.image}
                       alt=""
                       width={study.imageWidth}
                       height={study.imageHeight}
-                      sizes="(max-width: 560px) 100vw, (max-width: 980px) 50vw, 33vw"
-                      className="case-study-project-tile__image"
-                      priority={index < 2}
+                      sizes="(max-width: 720px) 82vw, 380px"
+                      priority={index < 3}
                     />
                   </span>
-                  <span className="case-study-project-tile__caption">
-                    <span className="case-study-project-tile__eyebrow">{CASE_STUDY_CATEGORIES.find((category) => category.id === categoryBySlug.get(study.slug))?.label[locale]}</span>
-                    <span className="case-study-project-tile__title">
-                      {study.title}
-                    </span>
-                    <span className="case-study-project-tile__description">{study.description}</span>
-                    <span className="case-study-project-tile__action">{isSpanish ? 'Ver caso' : 'View case study'}</span>
+                  <span className={styles.cardMeta}>
+                    <span className={styles.cardIndex}>{String(index + 1).padStart(2, '0')}</span>
+                    <strong className={styles.cardTitle}>{study.title}</strong>
+                    <span className={styles.cardDesc}>{study.description}</span>
                   </span>
                 </Link>
               )
-              })}
-            </div>
-          </section>
+            })}
           </div>
         </section>
       </main>

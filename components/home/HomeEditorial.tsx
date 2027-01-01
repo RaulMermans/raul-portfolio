@@ -8,6 +8,7 @@ import { motion, useReducedMotion } from 'framer-motion'
 import { FLAGSHIPS, STAGES, getSystem, getSystemHref } from '@/data/living-architecture'
 import { KineticTitle } from '@/components/motion/KineticTitle'
 import { Magnetic } from '@/components/motion/Magnetic'
+import { ScrollRevealPlate } from '@/components/motion/ScrollRevealPlate'
 import { GITHUB_URL, LINKEDIN_URL, PUBLIC_CONTACT_EMAIL, PUBLIC_CONTACT_MAILTO } from '@/lib/contact'
 import { type Locale, localizePath } from '@/lib/i18n'
 import styles from './HomeEditorial.module.css'
@@ -186,7 +187,11 @@ export default function HomeEditorial({ locale }: { locale: Locale }) {
                   className={idx === 0 ? `${styles.projectCard} ${styles.projectHero}` : styles.projectCard}
                 >
                   <Link href={localizePath(dest.href, locale)} className={styles.projectMediaLink}>
-                    <div className={idx === 0 ? `${styles.projectMedia} ${styles.projectMediaHero}` : styles.projectMedia}>
+                    <ScrollRevealPlate
+                      className={idx === 0 ? `${styles.projectMedia} ${styles.projectMediaHero}` : styles.projectMedia}
+                      scaleFrom={1.04}
+                      yRange={[12, -12]}
+                    >
                       <Image
                         src={item.image.src}
                         alt={item.image.alt[locale]}
@@ -195,7 +200,7 @@ export default function HomeEditorial({ locale }: { locale: Locale }) {
                         sizes={idx === 0 ? '(max-width: 900px) 100vw, 88vw' : '(max-width: 900px) 100vw, 44vw'}
                         priority={idx === 0}
                       />
-                    </div>
+                    </ScrollRevealPlate>
                   </Link>
 
                   <div className={styles.projectMeta}>

@@ -1,0 +1,293 @@
+.page {
+  background: #0a0b0e;
+  color: #f8f8f6;
+  font-family: var(--font-ui);
+  min-height: 100svh;
+}
+
+.container {
+  max-width: 82rem;
+  margin: 0 auto;
+  padding: 0 var(--section-inline-padding);
+}
+
+/* 1. Featured Spotlight */
+.spotlight {
+  min-height: auto;
+  padding: calc(68px + clamp(2rem, 4vh, 3.25rem)) 0 clamp(2rem, 4vh, 3rem);
+  background: radial-gradient(ellipse 75% 65% at 65% 40%, #171b24 0%, #0a0b0e 74%);
+}
+
+.spotlightTop {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  margin-bottom: clamp(1.75rem, 3.5vh, 2.75rem);
+}
+
+.spotlightTop h1 {
+  margin: 0;
+  color: #ffffff;
+  font-family: var(--font-ui) !important;
+  font-size: clamp(1.85rem, 3.2vw, 2.6rem);
+  font-weight: 500 !important;
+  letter-spacing: -0.04em !important;
+  line-height: 1 !important;
+}
+
+.filterBar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.filterBtn {
+  min-height: 38px;
+  padding: 0 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: var(--radius-button);
+  background: transparent;
+  color: rgba(248, 248, 246, 0.78);
+  font-family: var(--font-ui);
+  font-size: 0.84rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.filterBtn:hover,
+.filterBtnActive {
+  background: #ffffff;
+  border-color: #ffffff;
+  color: #0a0b0e;
+}
+
+.spotlightStage {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  align-items: center;
+  gap: clamp(1.5rem, 3.5vw, 3.5rem);
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.spotlightCopy {
+  display: grid;
+  gap: 0.9rem;
+  justify-items: start;
+}
+
+.spotlightCategory {
+  color: rgba(248, 248, 246, 0.68);
+  font-family: var(--font-code);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.spotlightTitle {
+  margin: 0;
+  color: #ffffff;
+  font-family: var(--font-ui) !important;
+  font-size: clamp(2rem, 3.8vw, 3.25rem);
+  font-weight: 500 !important;
+  letter-spacing: -0.04em !important;
+  line-height: 1.02 !important;
+}
+
+.spotlightDesc {
+  margin: 0;
+  max-width: 32rem;
+  color: rgba(248, 248, 246, 0.78);
+  font-size: 0.98rem;
+  line-height: 1.58;
+}
+
+.spotlightCta {
+  display: inline-flex;
+  align-items: center;
+  min-height: 46px;
+  padding: 0 1.5rem;
+  margin-top: 0.35rem;
+  border: 1px solid #ffffff;
+  border-radius: var(--radius-button);
+  background: #ffffff;
+  color: #0a0b0e;
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.spotlightCta:hover,
+.spotlightCta:focus-visible {
+  background: transparent;
+  color: #ffffff;
+}
+
+.spotlightMedia {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 16 / 10;
+  padding: 0.9rem;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #0d0f14;
+}
+
+.spotlightMedia img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* 2. Netflix-Style Horizontal Rail */
+.railSection {
+  min-height: auto;
+  padding: clamp(1.5rem, 3vh, 2.5rem) 0 clamp(4.5rem, 8vh, 6.5rem);
+}
+
+.railHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.railHeader h2 {
+  margin: 0;
+  color: rgba(248, 248, 246, 0.88);
+  font-family: var(--font-ui) !important;
+  font-size: 1.05rem !important;
+  font-weight: 500 !important;
+  letter-spacing: -0.015em !important;
+}
+
+.railControls {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.railArrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: var(--radius-button);
+  background: transparent;
+  color: #ffffff;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.railArrow:hover,
+.railArrow:focus-visible {
+  background: #ffffff;
+  color: #0a0b0e;
+}
+
+.rail {
+  display: flex;
+  gap: 1.25rem;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  padding: 0.5rem var(--section-inline-padding) 1.5rem;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.25) transparent;
+}
+
+.card {
+  flex: 0 0 min(82vw, 24rem);
+  scroll-snap-align: start;
+  display: grid;
+  gap: 0.85rem;
+  padding: 0.85rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 14px;
+  background: #12151c;
+  color: #f8f8f6;
+  text-decoration: none;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.card:hover,
+.card:focus-visible,
+.cardActive {
+  transform: translateY(-4px);
+  border-color: rgba(255, 255, 255, 0.65);
+  background: #181c26;
+}
+
+.cardFrame {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 16 / 10;
+  padding: 0.6rem;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #090a0d;
+}
+
+.cardFrame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.card:hover .cardFrame img {
+  transform: scale(1.04);
+}
+
+.cardMeta {
+  display: grid;
+  gap: 0.3rem;
+}
+
+.cardIndex {
+  color: rgba(248, 248, 246, 0.56);
+  font-family: var(--font-code);
+  font-size: 0.72rem;
+}
+
+.cardTitle {
+  color: #ffffff;
+  font-size: 1.05rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.cardDesc {
+  color: rgba(248, 248, 246, 0.72);
+  font-size: 0.85rem;
+  line-height: 1.45;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+@media (max-width: 960px) {
+  .spotlightStage {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .spotlightMedia {
+    order: -1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .cardFrame img { transition: none; }
+}

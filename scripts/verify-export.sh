@@ -144,9 +144,9 @@ function assertCaseStudyLinkOrder(file, localePrefix, slugs) {
   )
   const hrefs = [...html.matchAll(/href="([^"]+)"/g)].map(match => match[1])
   const caseStudiesPath = `${localePrefix}/case-studies/`
-  const actualHrefs = hrefs.filter(
+  const actualHrefs = [...new Set(hrefs.filter(
     href => href !== caseStudiesPath && href.startsWith(caseStudiesPath)
-  )
+  ))]
 
   if (JSON.stringify(actualHrefs) !== JSON.stringify(expectedHrefs)) {
     throw new Error(

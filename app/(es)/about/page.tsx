@@ -1,158 +1,129 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
 import Image from 'next/image'
+import Link from 'next/link'
 import { usePathname } from 'next/navigation'
+import { motion, useReducedMotion, useScroll, useSpring } from 'framer-motion'
 import Footer from '@/components/Footer'
 import Header from '@/components/Header'
-import PortfolioIntro from '@/components/PortfolioIntro'
-import { PUBLIC_CONTACT_EMAIL, PUBLIC_CONTACT_MAILTO } from '@/lib/contact'
-import { getLocaleFromPath } from '@/lib/i18n'
+import { GITHUB_URL, LINKEDIN_URL, PUBLIC_CONTACT_EMAIL, PUBLIC_CONTACT_MAILTO } from '@/lib/contact'
+import { getLocaleFromPath, localizePath } from '@/lib/i18n'
 import styles from './AboutPage.module.css'
 
 const copy = {
   en: {
-    title: 'About me', identity: 'Raúl Mermans / Málaga → Madrid',
-    opening: 'I build where business and technology have to work together.',
-    introduction: 'I came to software through marketing, customers, and the day-to-day work of getting something out into the world. That context still shapes what I build.',
-    scroll: 'Keep reading', storyLabel: 'The route here',
-    storyTitle: 'The work changed. The questions stayed.', storyIntro: 'Six chapters behind the projects on this site.',
+    identity: 'Raúl Mermans · Málaga, Spain',
+    opening: 'I build where business, engineering, and design have to work as one.',
+    paragraphs: [
+      'I came to software through business, customers, and the daily discipline of shipping something real. That background still shapes every technical decision I make.',
+      'Whether it is an agentic workflow, a governed data pipeline, or an editorial interface, I care about clarity: understanding the real decision first, making the system inspectable, and removing everything that gets in the way.',
+    ],
+    routeHeading: 'The route here',
     chapters: [
-      { place: 'Madrid', title: 'Learning the business side.', context: 'IE University · BBA Marketing', body: 'Marketing and analytics gave me a way to read what people do, what a business needs, and where those two things diverge.' },
-      { place: 'Teams', title: 'Learning to deliver.', context: 'IE Marketing Lab', body: 'Working with deadlines, partners, and other people taught me that a good idea only matters once it survives the handoff.' },
-      { place: 'Orlando', title: 'Seeing service from another angle.', context: 'University of Central Florida · exchange', body: 'A semester in a different market changed how I notice service, retail, and the expectations people bring to an experience.' },
-      { place: 'Independent work', title: 'Making the tools myself.', context: 'Campaigns · data · interfaces', body: 'I started turning recurring problems into working prototypes: campaign tools, data products, and interfaces people could actually use.' },
-      { place: 'Commercial systems', title: 'Working at scale.', context: 'CRM · lifecycle · partner programmes', body: 'Large audiences, segmentation, and operational constraints made the gap between a promising demo and a useful system impossible to ignore.' },
-      { place: 'Now', title: 'Bringing the pieces together.', context: 'Product · AI · visual practice', body: 'I work across the brief, the workflow, the interface, and the test. I want the result to make sense to the people who have to use it.' },
+      { period: 'IE University · Madrid', title: 'Learning the business side', body: 'Marketing and analytics gave me a lens for how people behave, what a business actually needs, and where the two drift apart.' },
+      { period: 'Orlando · Exchange', title: 'Seeing service from another angle', body: 'A semester at UCF sharpened how I observe retail, service design, and the unspoken expectations people bring to any product.' },
+      { period: 'Perfumerías Primor · Málaga', title: 'Operating at scale', body: 'Running lifecycle CRM across four European markets and 8M+ users made the distance between an impressive demo and a reliable system unmistakable.' },
+      { period: 'Hammam Al Ándalus · Málaga', title: 'Applied AI in real operations', body: 'Architecting an internal AI operational intelligence platform across five business domains, forecasting models, and end-to-end internal software.' },
+      { period: 'Independent systems & Fujifilm', title: 'Engineering and visual craft together', body: 'Building Reeprov, Cortex Aion, and HALO alongside architectural and coastal photography—the same eye for proportion guides both.' },
     ],
-    methodLabel: 'How I work', methodTitle: 'A useful system leaves room for judgment.',
-    methodIntro: 'I start with the decision someone needs to make. Then I map the work around it, build the interface, and check what happens when the answer is incomplete or wrong.',
-    method: [
-      { number: '01', title: 'Understand the decision', body: 'Who needs to act, and what do they need to know?' },
-      { number: '02', title: 'Make the workflow visible', body: 'Inputs, handoffs, constraints, and the places where context disappears.' },
-      { number: '03', title: 'Build and test', body: 'A working surface, real states, and a way to question the result.' },
-    ],
-    endTitle: 'Have something in mind?', endBody: 'Tell me what you are trying to make work.', linkedin: 'LinkedIn', github: 'GitHub',
+    closingHeading: 'Let’s talk.',
+    cvLink: 'Curriculum vitae',
+    workLink: 'Selected work',
   },
   es: {
-    title: 'Sobre mí', identity: 'Raúl Mermans / Málaga → Madrid',
-    opening: 'Construyo donde negocio y tecnología tienen que entenderse.',
-    introduction: 'Llegué al software desde el marketing, los clientes y el trabajo diario de sacar algo adelante. Ese contexto sigue marcando lo que construyo.',
-    scroll: 'Seguir leyendo', storyLabel: 'El recorrido',
-    storyTitle: 'Cambió el trabajo. Las preguntas siguieron.', storyIntro: 'Seis capítulos detrás de los proyectos de esta web.',
+    identity: 'Raúl Mermans · Málaga, España',
+    opening: 'Construyo donde negocio, ingeniería y diseño tienen que funcionar como uno solo.',
+    paragraphs: [
+      'Llegué al software desde el negocio, los clientes y la disciplina diaria de sacar algo real al mundo. Ese origen sigue guiando cada decisión técnica que tomo.',
+      'Sea un flujo agéntico, un pipeline de datos gobernado o una interfaz editorial, busco siempre claridad: entender primero la decisión real, hacer el sistema inspeccionable y eliminar todo lo que estorba.',
+    ],
+    routeHeading: 'El recorrido',
     chapters: [
-      { place: 'Madrid', title: 'Aprender el lado del negocio.', context: 'IE University · BBA Marketing', body: 'Marketing y analítica me enseñaron a leer lo que hace la gente, lo que necesita un negocio y dónde dejan de coincidir.' },
-      { place: 'Equipos', title: 'Aprender a entregar.', context: 'IE Marketing Lab', body: 'Trabajar con plazos, partners y otras personas me enseñó que una buena idea solo cuenta cuando sobrevive al traspaso.' },
-      { place: 'Orlando', title: 'Mirar el servicio desde otro ángulo.', context: 'University of Central Florida · intercambio', body: 'Un semestre en otro mercado cambió mi manera de observar el servicio, el retail y las expectativas con las que llega cada persona.' },
-      { place: 'Práctica independiente', title: 'Construir las herramientas.', context: 'Campañas · datos · interfaces', body: 'Empecé a convertir problemas recurrentes en prototipos funcionales: herramientas de campaña, productos de datos e interfaces que se podían usar.' },
-      { place: 'Sistemas comerciales', title: 'Trabajar a escala.', context: 'CRM · lifecycle · programas de partners', body: 'Las grandes audiencias, la segmentación y las restricciones operativas hicieron imposible ignorar la distancia entre una demo prometedora y un sistema útil.' },
-      { place: 'Ahora', title: 'Juntar las piezas.', context: 'Producto · IA · práctica visual', body: 'Trabajo desde el brief hasta el workflow, la interfaz y la prueba. Quiero que el resultado tenga sentido para quien tiene que usarlo.' },
+      { period: 'IE University · Madrid', title: 'Entender el lado del negocio', body: 'El marketing y la analítica me dieron criterio para leer cómo actúa la gente, qué necesita un negocio y dónde dejan de coincidir.' },
+      { period: 'Orlando · Intercambio', title: 'Mirar el servicio desde otro ángulo', body: 'Un semestre en UCF afinó mi forma de observar el servicio, el retail y las expectativas silenciosas con las que llega cualquier usuario.' },
+      { period: 'Perfumerías Primor · Málaga', title: 'Operar a escala real', body: 'Gestionar CRM de ciclo de vida en cuatro mercados europeos con más de 8 millones de usuarios dejó clara la distancia entre una demo y un sistema fiable.' },
+      { period: 'Hammam Al Ándalus · Málaga', title: 'IA aplicada en operaciones reales', body: 'Arquitectura y entrega de una plataforma interna de inteligencia operativa con IA en cinco dominios de negocio, previsión y software interno de principio a fin.' },
+      { period: 'Sistemas propios y Fujifilm', title: 'Ingeniería y criterio visual juntos', body: 'Construyendo Reeprov, Cortex Aion y HALO en paralelo a la fotografía de arquitectura y costa: el mismo ojo para la proporción guía ambos mundos.' },
     ],
-    methodLabel: 'Cómo trabajo', methodTitle: 'Un sistema útil deja espacio para el criterio.',
-    methodIntro: 'Empiezo por la decisión que alguien necesita tomar. Después mapeo el trabajo que la rodea, construyo la interfaz y compruebo qué ocurre cuando la respuesta es incompleta o incorrecta.',
-    method: [
-      { number: '01', title: 'Entender la decisión', body: '¿Quién tiene que actuar y qué necesita saber?' },
-      { number: '02', title: 'Hacer visible el workflow', body: 'Inputs, traspasos, límites y los puntos donde se pierde el contexto.' },
-      { number: '03', title: 'Construir y probar', body: 'Una superficie funcional, estados reales y una forma de cuestionar el resultado.' },
-    ],
-    endTitle: '¿Tienes algo entre manos?', endBody: 'Cuéntame qué estás intentando sacar adelante.', linkedin: 'LinkedIn', github: 'GitHub',
+    closingHeading: 'Hablemos.',
+    cvLink: 'Ver CV completo',
+    workLink: 'Ver proyectos',
   },
 } as const
 
 export default function AboutPage() {
   const locale = getLocaleFromPath(usePathname())
-  const page = copy[locale]
-  const [activeChapter, setActiveChapter] = useState(0)
-  const chapterList = useRef<HTMLOListElement>(null)
-
-  useEffect(() => {
-    const chapters = chapterList.current?.querySelectorAll('[data-about-chapter]')
-    if (!chapters?.length) return
-    const observer = new IntersectionObserver((entries) => {
-      const visible = entries.filter((entry) => entry.isIntersecting)
-      if (visible.length) setActiveChapter(Number(visible[0].target.getAttribute('data-about-chapter')))
-    }, { rootMargin: '-25% 0px -45% 0px' })
-    chapters.forEach((chapter) => observer.observe(chapter))
-    return () => observer.disconnect()
-  }, [])
+  const c = copy[locale]
+  const prefersReduced = useReducedMotion()
+  const { scrollYProgress } = useScroll()
+  const smoothProgress = useSpring(scrollYProgress, { stiffness: 140, damping: 28, mass: 0.3 })
 
   return (
     <>
       <Header locale={locale} />
-      <main id="main-content" className={styles.page} data-theme="architecture" data-type="migrating">
-        <PortfolioIntro title={page.title} />
+      <main id="main-content" className={styles.page} data-theme="architecture">
+        {/* Quiet reading progress line */}
+        {!prefersReduced && (
+          <motion.div
+            className={styles.readingBar}
+            style={{ scaleX: smoothProgress }}
+            aria-hidden="true"
+          />
+        )}
 
-        <section className={styles.opening} aria-labelledby="about-opening-title">
-          <div className={styles.openingGrid}>
-            <figure className={styles.portrait}>
-              <Image src="/images/about/profile.webp" alt={locale === 'es' ? 'Raúl Mermans con una cámara' : 'Raúl Mermans holding a camera'} fill priority sizes="(max-width: 900px) 100vw, 45vw" />
-            </figure>
-            <div className={styles.openingCopy}>
-              <p className={styles.eyebrow}>{page.identity}</p>
-              <h2 id="about-opening-title">{page.opening}</h2>
-              <p>{page.introduction}</p>
-              <a className={styles.textLink} href="#about-story">{page.scroll}</a>
+        <article className={styles.flow}>
+          {/* 1. Calm Opening */}
+          <header className={styles.opening}>
+            <p className={styles.identity}>{c.identity}</p>
+            <h1 className={styles.headline}>{c.opening}</h1>
+            <div className={styles.leadCopy}>
+              {c.paragraphs.map((text) => (
+                <p key={text}>{text}</p>
+              ))}
             </div>
-          </div>
-        </section>
+          </header>
 
-        <section className={styles.story} id="about-story" aria-labelledby="about-story-title">
-          <div className={styles.container}>
-            <div className={styles.storyGrid}>
-              <div className={styles.storyAside}>
-                <p className={styles.eyebrow}>{page.storyLabel}</p>
-                <h2 id="about-story-title">{page.storyTitle}</h2>
-                <p>{page.storyIntro}</p>
-                <div className={styles.storyProgress} aria-hidden="true">
-                  <span>{String(activeChapter + 1).padStart(2, '0')}</span>
-                  <span className={styles.storyProgressTrack}><span style={{ width: `${((activeChapter + 1) / page.chapters.length) * 100}%` }} /></span>
-                  <span>{String(page.chapters.length).padStart(2, '0')}</span>
-                </div>
-              </div>
-              <ol className={styles.chapters} ref={chapterList}>
-                {page.chapters.map((chapter, index) => (
-                  <li key={chapter.place} className={styles.chapter} data-about-chapter={index}>
-                    <div className={styles.chapterTop}><span>{String(index + 1).padStart(2, '0')}</span><span>{chapter.place}</span></div>
+          {/* 2. Serene Editorial Portrait */}
+          <figure className={styles.portraitWrap}>
+            <Image
+              src="/images/about/profile.webp"
+              alt={locale === 'es' ? 'Raúl Mermans con cámara' : 'Raúl Mermans holding a camera'}
+              width={1400}
+              height={1000}
+              sizes="(max-width: 900px) 100vw, 68rem"
+              priority
+            />
+          </figure>
+
+          {/* 3. Continuous Narrative Timeline */}
+          <section className={styles.narrative} aria-labelledby="about-route-heading">
+            <h2 id="about-route-heading" className={styles.sectionTitle}>{c.routeHeading}</h2>
+
+            <ol className={styles.timeline}>
+              {c.chapters.map((chapter) => (
+                <li key={chapter.period} className={styles.timelineItem}>
+                  <span className={styles.period}>{chapter.period}</span>
+                  <div className={styles.chapterContent}>
                     <h3>{chapter.title}</h3>
-                    <p className={styles.chapterContext}>{chapter.context}</p>
-                    <p className={styles.chapterBody}>{chapter.body}</p>
-                  </li>
-                ))}
-              </ol>
-            </div>
-          </div>
-        </section>
-
-        <section className={styles.method} aria-labelledby="about-method-title">
-          <div className={styles.container}>
-            <p className={styles.eyebrow}>{page.methodLabel}</p>
-            <div className={styles.methodIntro}>
-              <h2 id="about-method-title">{page.methodTitle}</h2>
-              <p>{page.methodIntro}</p>
-            </div>
-            <ol className={styles.methodList}>
-              {page.method.map((step) => (
-                <li key={step.number}>
-                  <span className={styles.eyebrow}>{step.number}</span>
-                  <h3>{step.title}</h3>
-                  <p>{step.body}</p>
+                    <p>{chapter.body}</p>
+                  </div>
                 </li>
               ))}
             </ol>
-          </div>
-        </section>
+          </section>
 
-        <section className={styles.contact} aria-labelledby="about-contact-title">
-          <div className={styles.container}>
-            <h2 id="about-contact-title">{page.endTitle}</h2>
-            <p>{page.endBody}</p>
-            <div className={styles.contactLinks}>
-              <a className={styles.textLink} href={PUBLIC_CONTACT_MAILTO}>{PUBLIC_CONTACT_EMAIL}</a>
-              <a className={styles.textLink} href="https://linkedin.com/in/raulmermans" target="_blank" rel="noopener noreferrer">{page.linkedin}</a>
-              <a className={styles.textLink} href="https://github.com/RaulMermans" target="_blank" rel="noopener noreferrer">{page.github}</a>
-            </div>
-          </div>
-        </section>
+          {/* 4. Quiet Closing */}
+          <section className={styles.closing} aria-labelledby="about-closing-heading">
+            <h2 id="about-closing-heading">{c.closingHeading}</h2>
+            <a href={PUBLIC_CONTACT_MAILTO} className={styles.emailLink}>{PUBLIC_CONTACT_EMAIL} ↗</a>
+            <nav className={styles.links} aria-label="Links">
+              <Link href={localizePath('/cv', locale)}>{c.cvLink}</Link>
+              <Link href={localizePath('/case-studies', locale)}>{c.workLink}</Link>
+              <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+              <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            </nav>
+          </section>
+        </article>
       </main>
       <Footer locale={locale} />
     </>
